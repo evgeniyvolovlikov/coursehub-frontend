@@ -1,0 +1,55 @@
+<div
+    class="lesson-card"
+    [class.lesson-card--active]="isActive()"
+    [class.lesson-card--locked]="disabled()"
+>
+    <button
+        type="button"
+        class="lesson-card__button"
+        [attr.aria-current]="isActive() ? 'step' : null"
+        [disabled]="disabled()"
+        (click)="onSelect()"
+    >
+        <span class="lesson-card__title">{{ lesson().sequenceOrder }}. {{ lesson().title }}</span>
+        @if (lesson().articles.length) {
+            <span class="visually-hidden">{{ "lessonUi.card.articles" | transloco: { codes: codesLabel() } }}</span>
+            <span
+                class="lesson-card__codes"
+                aria-hidden="true"
+            >
+                @for (ref of lesson().articles; track ref.code) {
+                    <app-article-code-badge
+                        [code]="ref.code"
+                        [kind]="ref.kind"
+                        [planned]="!ref.published"
+                        [hintText]="ref.title"
+                    />
+                }
+            </span>
+        }
+    </button>
+
+    <span
+        class="lesson-card__status"
+        [class.lesson-card__status--free]="!isPending() && !isPaid() && !isCompleted()"
+        [class.lesson-card__status--completed]="isCompleted()"
+    >
+        @if (isPending()) {
+            {{ "lessonUi.card.pending" | transloco }}
+        } @else if (isCompleted()) {
+            <app-icon
+                name="check"
+                size="s"
+                [description]="'lessonUi.card.completed' | transloco"
+            />
+        } @else if (!isPaid()) {
+            {{ demoMode ? "DEMO" : "FREE" }}
+        } @else {
+            <app-icon
+                name="lock"
+                size="s"
+                [description]="'lessonUi.card.paid' | transloco"
+            />
+        }
+    </span>
+</div>

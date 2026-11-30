@@ -1,0 +1,56 @@
+<div class="management-container">
+    <header class="management-header">
+        <div class="management-header__content">
+            <h2 class="management-header__title">{{ "navAdmin.management.title" | transloco }}</h2>
+        </div>
+    </header>
+
+    <!-- СЕКЦИИ -->
+    @if (sectionStore.treeError()) {
+        <p
+            class="error-text"
+            role="alert"
+        >
+            {{ sectionStore.treeError() }}
+        </p>
+    }
+
+    <app-section-manager
+        #sectionManager
+        [sections]="sectionStore.sectionsAdmin()"
+        [selectedSectionId]="selectedSectionId()"
+        [sectionToEdit]="editingSection()"
+        [isMutating]="sectionStore.isMutating()"
+        [error]="sectionStore.mutationError()"
+        (sectionSelect)="selectSection($event)"
+        (requestEdit)="handleRequestEditSection($event)"
+        (cancelEdit)="handleCancelEditSection()"
+        (createSection)="handleCreateSection($event)"
+        (updateSection)="handleUpdateSection($event)"
+        (deleteSection)="handleDeleteSection($event)"
+    />
+
+    <!-- КАТЕГОРИИ -->
+    @if (categoryStore.treeError()) {
+        <p
+            class="error-text"
+            role="alert"
+        >
+            {{ categoryStore.treeError() }}
+        </p>
+    }
+
+    <app-category-manager
+        #categoryManager
+        [categories]="filteredCategories()"
+        [sections]="sectionStore.sectionsAdmin()"
+        [categoryToEdit]="editingCategory()"
+        [isMutating]="categoryStore.isMutating()"
+        [error]="categoryStore.mutationError()"
+        (requestEdit)="handleRequestEditCategory($event)"
+        (cancelEdit)="handleCancelEditCategory()"
+        (createCategory)="handleCreateCategory($event)"
+        (updateCategory)="handleUpdateCategory($event)"
+        (deleteCategory)="handleDeleteCategory($event)"
+    />
+</div>

@@ -1,0 +1,138 @@
+:host {
+    display: block;
+    width: 100%;
+}
+
+.filter-bar {
+    display: flex;
+    flex-direction: column;
+    gap: var(--unit-3);
+
+    &__scopes {
+        display: flex;
+        gap: var(--unit-1);
+        padding: var(--unit-1);
+        border-radius: var(--radius-md);
+        background-color: var(--brand-light);
+    }
+
+    &__scope {
+        flex: 1;
+        padding: var(--unit-1) var(--unit-2);
+        border-radius: var(--radius-sm);
+        color: var(--text-secondary);
+        font-size: var(--font-size-sm);
+        cursor: pointer;
+        transition: background-color var(--transition-fast);
+        font-weight: var(--font-weight-medium);
+        white-space: nowrap;
+
+        &:focus-visible {
+            outline: var(--focus-ring-width) solid var(--border-focus);
+            outline-offset: var(--focus-ring-offset);
+        }
+
+        &--active {
+            color: var(--brand-primary);
+            box-shadow: var(--shadow-sm);
+            background-color: var(--bg-card);
+        }
+    }
+
+    &__search-label {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+        white-space: nowrap;
+    }
+
+    &__search-input {
+        width: 100%;
+        padding: var(--unit-2) var(--unit-3);
+        border: 1px solid var(--border-light);
+        border-radius: var(--radius-md);
+        color: var(--text-primary);
+        font-size: var(--font-size-sm);
+        background-color: var(--bg-card);
+
+        &::placeholder {
+            color: var(--text-muted);
+        }
+
+        /* Только цвет рамки: глобальное кольцо фокуса поверх неё давало двойной контур */
+        &:focus {
+            outline: none;
+            border-color: var(--border-focus);
+        }
+    }
+
+    &__kinds {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: var(--unit-1);
+    }
+
+    &__kind {
+        display: inline-flex;
+        align-items: center;
+        gap: var(--unit-1);
+        padding: 2px var(--unit-2);
+        border: 1px solid var(--border-light);
+        border-radius: var(--radius-full);
+        color: var(--text-secondary);
+        font-family: var(--font-family-mono);
+        font-size: var(--font-size-xs);
+        cursor: pointer;
+        font-weight: var(--font-weight-semibold);
+
+        &:focus-visible {
+            outline: var(--focus-ring-width) solid var(--border-focus);
+            outline-offset: var(--focus-ring-offset);
+        }
+
+        &--glossary.filter-bar__kind--active {
+            color: var(--brand-primary);
+            border-color: currentcolor;
+            background-color: var(--brand-light);
+        }
+
+        &--cheatsheet.filter-bar__kind--active {
+            color: var(--status-success);
+            border-color: currentcolor;
+            background-color: var(--status-success-bg);
+        }
+
+        &--algorithm.filter-bar__kind--active {
+            color: var(--status-warning);
+            border-color: currentcolor;
+            background-color: var(--status-warning-bg);
+        }
+
+        &--interview-task.filter-bar__kind--active {
+            color: var(--status-error);
+            border-color: currentcolor;
+            background-color: var(--status-error-bg);
+        }
+    }
+
+    &__count {
+        color: var(--text-muted);
+        font-weight: var(--font-weight-medium);
+    }
+
+    &__reset {
+        padding: 2px var(--unit-2);
+        color: var(--text-muted);
+        font-size: var(--font-size-xs);
+        cursor: pointer;
+        margin-left: auto;
+        text-decoration: underline;
+
+        &:hover {
+            color: var(--text-primary);
+        }
+    }
+}

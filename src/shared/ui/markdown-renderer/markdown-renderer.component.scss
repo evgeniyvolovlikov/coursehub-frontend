@@ -1,0 +1,145 @@
+:host {
+    display: block;
+    width: 100%;
+}
+
+.markdown-body {
+    color: var(--text-primary);
+    font-size: var(--font-size-base);
+    line-height: var(--line-height-relaxed);
+
+    /* ::ng-deep оправдан: HTML статьи/урока вставляется через innerHTML и не получает
+       атрибутов инкапсуляции. Стили не утекают — они под .markdown-body */
+    ::ng-deep {
+        h1,
+        h2,
+        h3,
+        h4,
+        h5,
+        h6 {
+            color: var(--text-primary);
+            line-height: var(--line-height-tight);
+            margin-top: var(--unit-8);
+            margin-bottom: var(--unit-4);
+            font-weight: var(--font-weight-bold);
+
+            &:first-child {
+                margin-top: 0;
+            }
+        }
+
+        h1 {
+            font-size: var(--font-size-xxxl);
+        }
+
+        h2 {
+            font-size: var(--font-size-xxl);
+            padding-bottom: var(--unit-2);
+            border-bottom: 1px solid var(--border-light);
+        }
+
+        h3 {
+            font-size: var(--font-size-xl);
+        }
+
+        h4 {
+            font-size: var(--font-size-lg);
+        }
+
+        p,
+        ul,
+        ol {
+            margin-top: 0;
+            margin-bottom: var(--unit-4);
+        }
+
+        ul,
+        ol {
+            padding-left: var(--unit-6);
+
+            li {
+                margin-bottom: var(--unit-2);
+            }
+        }
+
+        a {
+            color: var(--brand-primary);
+            transition: opacity var(--transition-fast);
+            text-decoration: underline;
+            text-underline-offset: 2px;
+
+            &:hover {
+                opacity: var(--opacity-hover);
+            }
+        }
+
+        code {
+            padding: 0.2em 0.4em;
+            border-radius: var(--radius-sm);
+            color: var(--brand-primary);
+            font-family: var(--font-family-mono);
+            font-size: var(--font-size-sm);
+            background-color: var(--bg-main);
+        }
+
+        pre {
+            padding: var(--unit-4);
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-md);
+            margin-top: 0;
+            margin-bottom: var(--unit-4);
+            background-color: var(--bg-code);
+            overflow-x: auto;
+
+            code {
+                padding: 0;
+                border-radius: 0;
+                color: var(--text-on-dark);
+                background-color: transparent;
+            }
+        }
+
+        blockquote {
+            margin: 0 0 var(--unit-4) 0;
+            padding: var(--unit-3) var(--unit-4);
+            border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+            color: var(--text-secondary);
+            background-color: var(--brand-light);
+            border-left: var(--unit-1) solid var(--brand-primary);
+
+            p:last-child {
+                margin-bottom: 0;
+            }
+        }
+
+        table {
+            width: 100%;
+            margin-bottom: var(--unit-4);
+            border-collapse: collapse;
+
+            th,
+            td {
+                padding: var(--unit-3);
+                border: 1px solid var(--border-light);
+                text-align: left;
+            }
+
+            th {
+                color: var(--text-primary);
+                background-color: var(--bg-main);
+                font-weight: var(--font-weight-bold);
+            }
+
+            td {
+                color: var(--text-secondary);
+            }
+        }
+
+        hr {
+            height: 1px;
+            margin: var(--unit-8) 0;
+            border: none;
+            background-color: var(--border-light);
+        }
+    }
+}

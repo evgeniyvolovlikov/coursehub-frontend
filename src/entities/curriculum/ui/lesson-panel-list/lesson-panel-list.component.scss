@@ -1,0 +1,119 @@
+:host {
+    display: block;
+    width: 100%;
+}
+
+.panel-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--unit-2);
+
+    &__heading {
+        margin: 0;
+        color: var(--text-muted);
+        font-size: var(--font-size-sm);
+        letter-spacing: 0.05em;
+        font-weight: var(--font-weight-bold);
+        text-transform: uppercase;
+    }
+
+    &__hint {
+        margin: 0;
+        color: var(--text-secondary);
+        font-size: var(--font-size-sm);
+        line-height: var(--line-height-normal);
+    }
+
+    &__items {
+        display: flex;
+        flex-direction: column;
+        gap: var(--unit-1);
+        margin: 0;
+        padding: 0;
+        list-style: none;
+    }
+
+    &__item {
+        display: flex;
+        flex-direction: column;
+        gap: var(--unit-1);
+    }
+
+    &__article {
+        display: flex;
+        align-items: center;
+        gap: var(--unit-2);
+        width: 100%;
+        padding: var(--unit-2);
+        border-radius: var(--radius-sm);
+        color: var(--text-primary);
+        text-align: left;
+        cursor: pointer;
+        transition: background-color var(--transition-fast);
+
+        &:hover {
+            background-color: var(--brand-light);
+        }
+
+        &:focus-visible {
+            outline: var(--focus-ring-width) solid var(--border-focus);
+            outline-offset: var(--focus-ring-offset);
+        }
+
+        &.is-selected {
+            color: var(--brand-primary);
+            background-color: var(--brand-light);
+        }
+    }
+
+    &__title {
+        flex: 1;
+        min-width: 0;
+        font-size: var(--font-size-sm);
+        line-height: var(--line-height-tight);
+        font-weight: var(--font-weight-medium);
+    }
+
+    &__draft {
+        color: var(--text-muted);
+        font-size: var(--font-size-xs);
+    }
+
+    &__lessons {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: var(--unit-1);
+        padding-left: var(--unit-2);
+    }
+
+    &__lessons-label {
+        color: var(--text-muted);
+        font-size: var(--font-size-xs);
+    }
+
+    &__lesson {
+        padding: 0 var(--unit-2);
+        border: 1px solid var(--border-light);
+        border-radius: var(--radius-full);
+        color: var(--text-secondary);
+        font-size: var(--font-size-xs);
+        cursor: pointer;
+
+        &:hover {
+            color: var(--brand-primary);
+            border-color: var(--brand-primary);
+        }
+
+        &:focus-visible {
+            outline: var(--focus-ring-width) solid var(--border-focus);
+            outline-offset: var(--focus-ring-offset);
+        }
+    }
+
+    &__empty {
+        padding: var(--unit-2);
+        color: var(--text-muted);
+        font-size: var(--font-size-sm);
+    }
+}

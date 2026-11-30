@@ -1,0 +1,26 @@
+@use 'media' as m;
+
+.manage-course-container {
+    width: 100%;
+
+    &__title {
+        padding-bottom: var(--unit-4);
+
+        @include m.media-below('md') {
+            font-size: var(--font-size-xl);
+            padding-bottom: var(--unit-3);
+        }
+    }
+}
+
+.lesson-filter {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--unit-2);
+    margin-bottom: var(--unit-2);
+}
+
+.error-text {
+    padding: var(--unit-4) 0;
+    color: var(--status-error);
+}

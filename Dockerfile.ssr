@@ -1,0 +1,31 @@
+# ==========================================
+# SSR-сервер фронтенда (Angular SSR + Express).
+# Серверный бандл самодостаточен: express и зависимости уже внутри server.mjs,
+# поэтому node_modules в финальный образ не копируются.
+# ==========================================
+# Node 24 = npm 11, как локально (packageManager npm@11): npm 10 из node:22 иначе
+# разбирает package-lock.json и падал «Missing: typescript@5.9.3 from lock file»
+FROM node:24-alpine AS deps
+# husky (prepare) в контейнере не нужен: git-хуков там нет
+ENV HUSKY=0
+WORKDIR /app
+COPY package.json package-lock.json ./
+RUN npm ci
+
+FROM deps AS build
+ARG SITE_URL=https://example.com
+COPY . .
+RUN SITE_URL="$SITE_URL" npm run build:prod
+RUN test -f dist/ngalg/server/server.mjs
+
+FROM node:24-alpine AS production
+ENV NODE_ENV=production
+ENV PORT=4000
+WORKDIR /app
+COPY --from=build --chown=node:node /app/dist/ngalg ./dist/ngalg
+USER node
+EXPOSE 4000
+# Статический файл: проверяем сам SSR-сервер, а не бэкенд (robots.txt проксируется в API)
+HEALTHCHECK --interval=30s --timeout=5s --start-period=10s --retries=3 \
+  CMD wget --no-verbose --tries=1 --spider http://localhost:4000/icons/ngalg-logo.svg || exit 1
+CMD ["node", "dist/ngalg/server/server.mjs"]

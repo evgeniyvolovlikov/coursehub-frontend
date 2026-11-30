@@ -1,0 +1,179 @@
+name: CI
+
+on:
+    push:
+        branches: [main, master]
+    pull_request:
+        branches: [main, master]
+
+concurrency:
+    group: ${{ github.workflow }}-${{ github.ref }}
+    cancel-in-progress: true
+
+# Workflow только читает репозиторий — минимальные права токена
+permissions:
+    contents: read
+
+# Пять независимых job'ов идут параллельно: общее время = самый долгий из них,
+# а в PR видно, что именно упало (типы, тесты, сборка или сторис).
+jobs:
+    quality:
+        name: Typecheck & Lint
+        runs-on: ubuntu-latest
+        timeout-minutes: 15
+        steps:
+            - uses: actions/checkout@v7
+            - uses: ./.github/actions/setup
+
+            - name: Typecheck (app, tests, stories)
+              run: npm run typecheck
+
+            - name: Check formatting (Prettier)
+              run: npm run format:check
+
+            - name: Lint (ESLint & Stylelint)
+              run: npm run lint
+
+    test:
+        name: Unit tests
+        runs-on: ubuntu-latest
+        timeout-minutes: 15
+        steps:
+            - uses: actions/checkout@v7
+            - uses: ./.github/actions/setup
+
+            - name: Unit tests with coverage
+              run: npm run test:ci
+
+            - name: Upload coverage report
+              if: always()
+              uses: actions/upload-artifact@v7
+              with:
+                  name: coverage
+                  path: coverage
+                  retention-days: 7
+                  if-no-files-found: ignore
+
+    build:
+        name: Build application
+        runs-on: ubuntu-latest
+        timeout-minutes: 15
+        steps:
+            - uses: actions/checkout@v7
+            - uses: ./.github/actions/setup
+
+            - name: Build (production)
+              run: npm run build:prod
+
+            - name: Upload build
+              uses: actions/upload-artifact@v7
+              with:
+                  name: dist-app
+                  path: dist/ngalg
+                  retention-days: 7
+
+    e2e:
+        name: E2E (Playwright)
+        runs-on: ubuntu-latest
+        timeout-minutes: 20
+        steps:
+            - uses: actions/checkout@v7
+            - uses: ./.github/actions/setup
+
+            - name: Build (production)
+              run: npm run build:prod
+
+            - name: Install Chromium
+              run: npx playwright install --with-deps chromium
+
+            # Мок-API и SSR-сервер из dist запускает сам Playwright (webServer в конфиге)
+            - name: E2E
+              run: npm run e2e
+
+            - name: Upload Playwright report
+              if: failure()
+              uses: actions/upload-artifact@v7
+              with:
+                  name: playwright-report
+                  path: playwright-report
+                  retention-days: 7
+
+    demo:
+        name: Build & test demo SPA
+        runs-on: ubuntu-latest
+        timeout-minutes: 20
+        steps:
+            - uses: actions/checkout@v7
+            - uses: ./.github/actions/setup
+
+            - name: Build (demo)
+              run: npm run build:demo
+
+            - name: Verify SPA entrypoint
+              run: test -s dist/coursehub-demo/browser/index.html
+
+            - name: Install Chromium
+              run: npx playwright install --with-deps chromium
+
+            - name: Demo smoke test
+              run: npm run e2e:demo
+
+            - name: Upload demo Playwright report
+              if: failure()
+              uses: actions/upload-artifact@v7
+              with:
+                  name: demo-playwright-report
+                  path: playwright-report
+                  retention-days: 7
+                  if-no-files-found: ignore
+
+            - name: Upload demo build
+              uses: actions/upload-artifact@v7
+              with:
+                  name: dist-demo
+                  path: dist/coursehub-demo/browser
+                  retention-days: 7
+
+    storybook:
+        name: Build Storybook
+        runs-on: ubuntu-latest
+        timeout-minutes: 15
+        steps:
+            - uses: actions/checkout@v7
+            - uses: ./.github/actions/setup
+
+            # Сборка ловит сломанные истории: неверные импорты, шаблоны, стили
+            - name: Build Storybook
+              run: npm run storybook:build
+
+            # Скачать из вкладки Summary и открыть index.html — ревью UI без локального запуска
+            - name: Upload Storybook
+              uses: actions/upload-artifact@v7
+              with:
+                  name: storybook
+                  path: dist/storybook
+                  retention-days: 7
+
+    security:
+        name: Secrets & dependencies
+        runs-on: ubuntu-latest
+        timeout-minutes: 10
+        permissions:
+            contents: read
+            # gitleaks-action читает список коммитов pull request
+            pull-requests: read
+        steps:
+            - uses: actions/checkout@v7
+              with:
+                  # gitleaks проверяет всю историю, а не только последний коммит
+                  fetch-depth: 0
+
+            - name: Secrets scan (gitleaks)
+              uses: gitleaks/gitleaks-action@v3
+              env:
+                  GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+            # Только зависимости, которые попадают в прод-сборку; падает на high и critical.
+            # Установка не нужна: npm audit читает package-lock.json
+            - name: Audit production dependencies
+              run: npm audit --omit=dev --audit-level=high

@@ -1,0 +1,58 @@
+:host {
+    display: block;
+}
+
+.funnel-chart {
+    display: flex;
+    flex-direction: column;
+    gap: var(--unit-3);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    &__row {
+        display: flex;
+        flex-direction: column;
+        gap: var(--unit-1);
+    }
+
+    &__meta {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: var(--unit-1) var(--unit-3);
+        font-size: var(--font-size-sm);
+    }
+
+    &__label {
+        color: var(--text-primary);
+    }
+
+    &__value {
+        display: inline-flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        gap: var(--unit-1);
+        color: var(--text-primary);
+    }
+
+    &__share {
+        color: var(--text-secondary);
+        font-size: var(--font-size-xs);
+    }
+
+    &__track {
+        display: block;
+        height: var(--unit-2);
+        border-radius: var(--radius-sm);
+        background-color: var(--brand-light);
+    }
+
+    &__bar {
+        display: block;
+        min-width: 2px;
+        height: 100%;
+        border-radius: var(--radius-sm);
+        background-color: var(--brand-primary);
+    }
+}

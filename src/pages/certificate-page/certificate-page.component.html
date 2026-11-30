@@ -1,0 +1,164 @@
+<div class="certificate-page">
+    @switch (state()) {
+        @case ("loading") {
+            <div class="certificate-page__state">
+                <app-loader
+                    [isGlobal]="false"
+                    [label]="'certificate.page.loading' | transloco"
+                />
+            </div>
+        }
+        @case ("not-found") {
+            <div
+                class="certificate-page__state"
+                role="alert"
+            >
+                <h1 class="certificate-page__state-title">
+                    {{ "certificate.page.notFoundTitle" | transloco }}
+                </h1>
+                <p>{{ "certificate.page.notFound" | transloco: { code: code() } }}</p>
+            </div>
+        }
+        @case ("error") {
+            <div
+                class="certificate-page__state"
+                role="alert"
+            >
+                <p>{{ "certificate.page.loadError" | transloco }}</p>
+                <button
+                    app-button
+                    type="button"
+                    variant="outline"
+                    size="s"
+                    (click)="retry()"
+                >
+                    {{ "certificate.page.retry" | transloco }}
+                </button>
+            </div>
+        }
+        @case ("ready") {
+            @if (certificate(); as item) {
+                <header class="certificate-page__header">
+                    @if (demoMode) {
+                        <p role="status">{{ "demoFeatures.certificate" | transloco }}</p>
+                    }
+                    <p class="certificate-page__verified">
+                        <app-icon
+                            name="circle-check"
+                            size="s"
+                            aria-hidden="true"
+                        />
+                        {{ "certificate.page.verified" | transloco: { date: issuedAt() } }}
+                    </p>
+                    <h1 class="certificate-page__title">
+                        {{
+                            "certificate.page.heading"
+                                | transloco: { name: item.recipientName, course: item.courseTitle }
+                        }}
+                    </h1>
+                </header>
+
+                <div class="certificate-page__sheet">
+                    <app-certificate-card
+                        [certificate]="item"
+                        [verifyUrl]="verifyUrl()"
+                    />
+                </div>
+
+                <div
+                    class="certificate-page__actions"
+                    role="group"
+                    [attr.aria-label]="'certificate.page.actions' | transloco"
+                >
+                    <button
+                        app-button
+                        type="button"
+                        color="primary"
+                        size="s"
+                        [loading]="exporting()"
+                        (click)="downloadPng()"
+                    >
+                        <app-icon
+                            name="download"
+                            size="s"
+                            aria-hidden="true"
+                        />
+                        {{ "certificate.page.downloadPng" | transloco }}
+                    </button>
+                    <button
+                        app-button
+                        type="button"
+                        variant="outline"
+                        size="s"
+                        (click)="print()"
+                    >
+                        <app-icon
+                            name="printer"
+                            size="s"
+                            aria-hidden="true"
+                        />
+                        {{ "certificate.page.print" | transloco }}
+                    </button>
+                    <button
+                        app-button
+                        type="button"
+                        variant="outline"
+                        size="s"
+                        (click)="copyLink()"
+                    >
+                        <app-icon
+                            name="link"
+                            size="s"
+                            aria-hidden="true"
+                        />
+                        {{ "certificate.page.copyLink" | transloco }}
+                    </button>
+                    @if (linkedInUrl(); as url) {
+                        <a
+                            app-button
+                            variant="outline"
+                            size="s"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            [href]="url"
+                            (click)="onLinkedInClick()"
+                        >
+                            {{ "certificate.page.linkedIn" | transloco }}
+                        </a>
+                    }
+                </div>
+
+                <dl class="certificate-page__details">
+                    <div class="certificate-page__detail">
+                        <dt>{{ "certificate.page.recipient" | transloco }}</dt>
+                        <dd>{{ item.recipientName }}</dd>
+                    </div>
+                    <div class="certificate-page__detail">
+                        <dt>{{ "certificate.page.course" | transloco }}</dt>
+                        <dd>
+                            @if (courseLink(); as link) {
+                                <a
+                                    class="certificate-page__link"
+                                    [routerLink]="link"
+                                    >{{ item.courseTitle }}</a
+                                >
+                            } @else {
+                                {{ item.courseTitle }}
+                            }
+                        </dd>
+                    </div>
+                    <div class="certificate-page__detail">
+                        <dt>{{ "certificate.page.lessons" | transloco }}</dt>
+                        <dd>{{ item.lessonsCount }}</dd>
+                    </div>
+                    <div class="certificate-page__detail">
+                        <dt>{{ "certificate.page.code" | transloco }}</dt>
+                        <dd>
+                            <code>{{ item.code }}</code>
+                        </dd>
+                    </div>
+                </dl>
+            }
+        }
+    }
+</div>

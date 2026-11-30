@@ -1,0 +1,163 @@
+:root {
+    /* --- ШРИФТЫ --- */
+    --font-family-sans: 'Geist', system-ui, -apple-system, 'Segoe UI', roboto, sans-serif;
+    --font-weight-regular: 400;
+    --font-weight-medium: 500;
+    --font-weight-semibold: 600;
+    --font-weight-bold: 700;
+
+    /* --- БАЗОВЫЕ ЦВЕТА И ФОНЫ --- */
+    --bg-main: #f6f9fc;
+    --bg-card: #fff;
+    --bg-code: #0f172a;
+
+    /* --- ТЕКСТ --- */
+    --text-primary: #1e293b;
+    --text-secondary: #64748b;
+    --text-muted: #94a3b8;
+    --text-on-dark: #f8fafc;
+    --text-light: #fff;
+
+    /* --- БРЕНД И АКЦЕНТЫ --- */
+    --brand-primary: #6366f1;
+    --brand-hover: #4f46e5;
+
+    /*
+     * Заливка кнопок и акцентный текст на --brand-light. Отдельно от --brand-primary:
+     * белый на #6366f1 даёт 4.47:1 — чуть ниже WCAG AA (4.5:1)
+     */
+    --brand-fill: #4f46e5;
+    --brand-fill-hover: #4338ca;
+    --brand-strong: #4f46e5;
+    --brand-light: #eef2ff;
+    --social-github: #24292e;
+    --social-github-hover: #1b1f23;
+    --social-google: #4285f4;
+    --social-google-hover: #357ae8;
+
+    /* Яндекс ID: кнопка по гайдлайну — чёрная со знаком Яндекса */
+    --social-yandex: #000;
+    --social-yandex-hover: #1f1f1f;
+
+    /* --- СТАТУСЫ И ТЕСТЫ --- */
+    --status-success: #10b981;
+    --status-success-bg: #ecfdf5;
+    --status-error: #ef4444;
+    --status-error-bg: #fef2f2;
+    --status-warning: #f59e0b;
+    --status-warning-bg: #fffbeb;
+
+    /* --- ГРАНИЦЫ И РАЗДЕЛИТЕЛИ --- */
+    --border-light: #e2e8f0;
+    --border-focus: #a5b4fc;
+
+    /* --- ЭФФЕКТЫ ОБЪЕМА --- */
+    --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 5%);
+    --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 5%), 0 2px 4px -1px rgb(0 0 0 / 3%);
+
+    /* --- ПОДЛОЖКИ ОВЕРЛЕЕВ --- */
+    --overlay-backdrop: rgb(0 0 0 / 40%);
+    --overlay-backdrop-light: rgb(0 0 0 / 20%);
+    --overlay-light: rgb(246 249 252 / 75%);
+    --overlay-dark: rgb(15 23 42 / 75%);
+
+    /* --- РАЗМЕР ШРИФТОВ --- */
+    --font-size-xs: 0.75rem;
+    --font-size-sm: 0.875rem;
+    --font-size-base: 1rem;
+    --font-size-lg: 1.125rem;
+    --font-size-xl: 1.25rem;
+    --font-size-xxl: 1.5rem;
+    --font-size-xxxl: 2rem;
+
+    /* --- ВЫСОТА СТРОКИ --- */
+    --line-height-none: 1;
+    --line-height-tight: 1.25;
+    --line-height-normal: 1.4;
+    --line-height-base: 1.5;
+    --line-height-relaxed: 1.6;
+    --line-height-loose: 1.75;
+
+    /* --- ЮНИТЫ (Отступы) --- */
+    --unit-1: 0.25rem;
+    --unit-2: 0.5rem;
+    --unit-3: 0.75rem;
+    --unit-4: 1rem;
+    --unit-5: 1.25rem;
+    --unit-6: 1.5rem;
+    --unit-8: 2rem;
+    --unit-10: 2.5rem;
+    --unit-12: 3rem;
+    --unit-14: 3.5rem;
+    --unit-16: 4rem;
+
+    /* --- СКРУГЛЕНИЯ --- */
+    --radius-xs: 2px;
+    --radius-sm: 4px;
+    --radius-md: 8px;
+    --radius-lg: 12px;
+    --radius-xl: 16px;
+    --radius-full: 9999px;
+
+    /* --- СЛОИ --- */
+    --z-negative: -1;
+    --z-elevate: 1;
+    --z-dropdown: 1000;
+    --z-sticky: 1020;
+    --z-fixed: 1030;
+    --z-modal-backdrop: 1040;
+    --z-modal: 1050;
+    --z-popover: 1060;
+    --z-tooltip: 1070;
+    --z-toast: 1080;
+
+    /* --- АНИМАЦИЯ --- */
+    --transition-fast: 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-base: 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-slow: 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+
+    /* Сильный ease-out для появления/исчезновения: быстрый старт, мягкая остановка.
+       Это только кривая — длительность задаётся рядом: animation: x 0.2s var(--ease-out) */
+    --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+
+    /* --- ПРОЗРАЧНОСТЬ --- */
+    --opacity-disabled: 0.5;
+    --opacity-hover: 0.8;
+
+    /* --- СЕТКА И БРЕЙКПОИНТЫ --- */
+    --breakpoint-xs: 320px;
+    --breakpoint-sm: 576px;
+    --breakpoint-md: 768px;
+    --breakpoint-lg: 1024px;
+    --breakpoint-xl: 1280px;
+    --breakpoint-xxl: 1440px;
+    --breakpoint-xxxl: 1920px;
+
+    /* Ограничители ширины для контейнеров */
+    --container-md: 720px;
+    --container-lg: 960px;
+    --container-xl: 1200px;
+    --container-xxl: 1400px;
+
+    /* --- ФОКУС --- */
+    --focus-ring: 0 0 0 4px rgb(99 102 241 / 15%);
+    --focus-ring-width: 2px;
+    --focus-ring-offset: 2px;
+
+    /* --- ШИРИНА САЙДБАРА --- */
+    --sidebar-width: 18rem;
+
+    /* --- МОНОШИРИННЫЙ ШРИФТ --- */
+    --font-family-mono: ui-monospace, 'SFMono-Regular', menlo, consolas, monospace;
+
+    /* --- ФОКУС  --- */
+    --focus-ring-soft: 0 0 0 3px var(--brand-light);
+
+    /* --- КОД-БЛОК (хардкод из article-block-code) --- */
+    --bg-code-header: rgb(255 255 255 / 3%);
+    --border-code-header: rgb(226 232 240 / 10%);
+
+    /* --- ПРОЧЕЕ (вынос хардкодов) --- */
+    --track-height: 0.5rem;
+    --letter-spacing-wide: 0.5px;
+}

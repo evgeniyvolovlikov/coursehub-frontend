@@ -1,0 +1,165 @@
+<section class="newsletter-admin">
+    <header class="newsletter-admin__header">
+        <h1 class="newsletter-admin__title">{{ "newsletterAdmin.title" | transloco }}</h1>
+        <p class="newsletter-admin__lead">
+            {{ "newsletterAdmin.lead" | transloco }}
+        </p>
+    </header>
+
+    @if (demoMode) {
+        <p role="status">{{ "demoFeatures.newsletter" | transloco }}</p>
+    }
+    @if (error(); as message) {
+        <div
+            class="newsletter-admin__state"
+            role="alert"
+        >
+            <p>{{ message }}</p>
+            <button
+                app-button
+                type="button"
+                variant="outline"
+                size="s"
+                (click)="retry()"
+            >
+                {{ "newsletterAdmin.retry" | transloco }}
+            </button>
+        </div>
+    } @else if (summary(); as data) {
+        @if (!data.deliveryConfigured) {
+            <p
+                class="newsletter-admin__warning"
+                role="alert"
+            >
+                {{ "newsletterAdmin.smtpWarning" | transloco }}
+            </p>
+        }
+
+        <ul class="newsletter-admin__tiles">
+            <li class="newsletter-admin__tile">
+                <span class="newsletter-admin__tile-label">{{ "newsletterAdmin.tiles.confirmed" | transloco }}</span>
+                <strong class="newsletter-admin__tile-value">{{ data.subscribers.confirmed }}</strong>
+                <span class="newsletter-admin__tile-hint">{{ "newsletterAdmin.tiles.confirmedHint" | transloco }}</span>
+            </li>
+            <li class="newsletter-admin__tile">
+                <span class="newsletter-admin__tile-label">{{ "newsletterAdmin.tiles.pending" | transloco }}</span>
+                <strong class="newsletter-admin__tile-value">{{ data.subscribers.pending }}</strong>
+                <span class="newsletter-admin__tile-hint">{{ "newsletterAdmin.tiles.pendingHint" | transloco }}</span>
+            </li>
+            <li class="newsletter-admin__tile">
+                <span class="newsletter-admin__tile-label">{{ "newsletterAdmin.tiles.unsubscribed" | transloco }}</span>
+                <strong class="newsletter-admin__tile-value">{{ data.subscribers.unsubscribed }}</strong>
+                <span class="newsletter-admin__tile-hint">{{
+                    "newsletterAdmin.tiles.unsubscribedHint" | transloco
+                }}</span>
+            </li>
+        </ul>
+
+        <form
+            class="newsletter-admin__compose"
+            [formGroup]="form"
+            novalidate
+        >
+            <h2 class="newsletter-admin__subtitle">{{ "newsletterAdmin.form.title" | transloco }}</h2>
+            <app-input
+                formControlName="subject"
+                [label]="'newsletterAdmin.form.subject' | transloco"
+                [placeholder]="'newsletterAdmin.form.subjectPlaceholder' | transloco"
+            />
+            <app-textarea
+                formControlName="body"
+                [label]="'newsletterAdmin.form.body' | transloco"
+                [placeholder]="'newsletterAdmin.form.bodyPlaceholder' | transloco"
+                [rows]="10"
+            />
+            <p class="newsletter-admin__hint">
+                {{ "newsletterAdmin.form.hint" | transloco }}
+            </p>
+            <div class="newsletter-admin__actions">
+                <button
+                    app-button
+                    type="button"
+                    variant="outline"
+                    [loading]="busy() === 'test'"
+                    [disabled]="busy() !== null"
+                    (click)="sendTest()"
+                >
+                    {{ "newsletterAdmin.form.test" | transloco }}
+                </button>
+                <button
+                    app-button
+                    type="button"
+                    color="primary"
+                    variant="filled"
+                    [loading]="busy() === 'send'"
+                    [disabled]="busy() !== null || confirmed() === 0"
+                    (click)="sendAll()"
+                >
+                    {{ "newsletterAdmin.form.sendAll" | transloco: { count: confirmed() } }}
+                </button>
+            </div>
+        </form>
+
+        <section
+            class="newsletter-admin__history"
+            [attr.aria-busy]="loading() || null"
+        >
+            <h2 class="newsletter-admin__subtitle">{{ "newsletterAdmin.campaigns.title" | transloco }}</h2>
+            @if (data.campaigns.length === 0) {
+                <p class="newsletter-admin__empty">{{ "newsletterAdmin.campaigns.empty" | transloco }}</p>
+            } @else {
+                <ul class="newsletter-admin__campaigns">
+                    @for (campaign of data.campaigns; track campaign.id) {
+                        <li class="newsletter-admin__campaign">
+                            <div class="newsletter-admin__campaign-head">
+                                <strong class="newsletter-admin__campaign-subject">{{ campaign.subject }}</strong>
+                                <span
+                                    class="newsletter-admin__status"
+                                    [attr.data-status]="campaign.status"
+                                    >{{ statusLabelKey[campaign.status] | transloco }}</span
+                                >
+                            </div>
+                            <p class="newsletter-admin__campaign-meta">
+                                {{
+                                    "newsletterAdmin.campaigns.meta"
+                                        | transloco
+                                            : {
+                                                  date: formatDate(campaign.createdAt),
+                                                  sent: campaign.sentCount,
+                                                  total: campaign.recipientsTotal,
+                                              }
+                                }}
+                                @if (campaign.failedCount > 0) {
+                                    {{
+                                        "newsletterAdmin.campaigns.failed" | transloco: { count: campaign.failedCount }
+                                    }}
+                                }
+                            </p>
+                            @if (campaign.status === "SENDING") {
+                                <app-progress-bar
+                                    [value]="progress(campaign)"
+                                    [ariaLabel]="'newsletterAdmin.campaigns.progress' | transloco"
+                                />
+                            }
+                            @if (campaign.status === "FAILED") {
+                                <p class="newsletter-admin__campaign-error">
+                                    {{ campaign.lastError ?? ("newsletterAdmin.campaigns.error" | transloco) }}
+                                </p>
+                                <button
+                                    app-button
+                                    type="button"
+                                    variant="outline"
+                                    size="s"
+                                    [loading]="resuming() === campaign.id"
+                                    (click)="resume(campaign)"
+                                >
+                                    {{ "newsletterAdmin.campaigns.resume" | transloco }}
+                                </button>
+                            }
+                        </li>
+                    }
+                </ul>
+            }
+        </section>
+    }
+</section>

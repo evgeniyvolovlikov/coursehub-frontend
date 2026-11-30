@@ -1,0 +1,34 @@
+<div class="course-section-manager">
+    <app-course-section-list
+        [sections]="sections()"
+        [selectedSectionId]="selectedSectionId()"
+        [isMutating]="isMutating()"
+        (addSection)="openCreateModal()"
+        (editRanges)="openRanges()"
+        (sectionSelect)="sectionSelect.emit($event)"
+        (requestEdit)="requestEdit.emit($event)"
+        (deleteSection)="deleteSection.emit($event)"
+    />
+
+    <app-course-section-form-modal
+        [sectionToEdit]="sectionToEdit()"
+        [nextOrderIndex]="nextOrderIndex()"
+        [isMutating]="isMutating()"
+        [error]="error()"
+        [isOpen]="isModalOpen()"
+        (isOpenChange)="onModalOpenChange($event)"
+        (createSection)="createSection.emit($event)"
+        (updateSection)="updateSection.emit($event)"
+        (cancelEdit)="cancelEdit.emit()"
+    />
+
+    <app-course-module-ranges-form-modal
+        [sections]="sections()"
+        [maxLessonNumber]="maxLessonNumber()"
+        [isMutating]="isMutating()"
+        [error]="error()"
+        [isOpen]="isRangesOpen()"
+        (isOpenChange)="onRangesOpenChange($event)"
+        (save)="replaceModuleRanges.emit($event)"
+    />
+</div>

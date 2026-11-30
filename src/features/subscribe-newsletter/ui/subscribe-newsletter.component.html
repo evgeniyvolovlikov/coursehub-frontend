@@ -1,0 +1,108 @@
+@if (state() === "sent") {
+    <div
+        class="subscribe subscribe--sent"
+        role="status"
+    >
+        <app-icon
+            class="subscribe__sent-icon"
+            name="envelope"
+            size="l"
+        />
+        @if (demoMode) {
+            <p class="subscribe__sent-title">{{ "demoFeatures.newsletter" | transloco }}</p>
+            <a
+                app-button
+                routerLink="/newsletter/confirm"
+                [queryParams]="{ token: demoToken }"
+            >
+                {{ "demoFeatures.confirm" | transloco }}
+            </a>
+        } @else {
+            <p class="subscribe__sent-title">{{ "newsletter.form.sentTitle" | transloco }}</p>
+            <p class="subscribe__sent-text">
+                {{ "newsletter.form.sentText" | transloco: { email: sentTo() } }}
+            </p>
+        }
+        <button
+            app-button
+            type="button"
+            variant="outline"
+            size="s"
+            (click)="reset()"
+        >
+            {{ "newsletter.form.another" | transloco }}
+        </button>
+    </div>
+} @else {
+    <form
+        class="subscribe"
+        [formGroup]="form"
+        novalidate
+        (ngSubmit)="submit()"
+    >
+        <!-- Подпись вне app-input: в ряду остаются только поле и кнопка одной высоты,
+             и текст ошибки под полем не сдвигает кнопку -->
+        @if (demoMode) {
+            <p>{{ "demoFeatures.newsletter" | transloco }}</p>
+            <a
+                routerLink="/newsletter/unsubscribe"
+                [queryParams]="{ id: demoId, token: demoToken }"
+            >
+                {{ "demoFeatures.unsubscribe" | transloco }}
+            </a>
+        }
+        <label
+            class="subscribe__label"
+            [for]="emailId"
+        >
+            {{ "newsletter.form.emailLabel" | transloco }}
+        </label>
+        <div class="subscribe__row">
+            <app-input
+                class="subscribe__email"
+                type="email"
+                [autocomplete]="demoMode ? 'off' : 'email'"
+                [readonly]="demoMode"
+                formControlName="email"
+                [id]="emailId"
+                [placeholder]="'newsletter.form.emailPlaceholder' | transloco"
+                [errorMessage]="emailError()"
+            />
+            <button
+                app-button
+                class="subscribe__submit"
+                type="submit"
+                color="primary"
+                variant="filled"
+                [loading]="loading()"
+            >
+                {{ "newsletter.form.submit" | transloco }}
+            </button>
+        </div>
+
+        <app-checkbox
+            class="subscribe__consent"
+            formControlName="consent"
+        >
+            {{ "newsletter.form.consent" | transloco }}
+        </app-checkbox>
+        @if (consentMissing()) {
+            <p
+                class="subscribe__error"
+                role="alert"
+            >
+                {{ "newsletter.form.consentRequired" | transloco }}
+            </p>
+        }
+
+        @if (error(); as message) {
+            <p
+                class="subscribe__error"
+                role="alert"
+            >
+                {{ message }}
+            </p>
+        }
+        <p class="subscribe__hint">{{ "newsletter.form.hint" | transloco }}</p>
+    </form>
+}

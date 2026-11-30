@@ -1,0 +1,199 @@
+@use 'media' as m;
+
+:host {
+    display: block;
+    padding: var(--unit-6) 0;
+}
+
+.article-form {
+    display: flex;
+    flex-direction: column;
+    gap: var(--unit-6);
+    max-width: var(--container-xxl);
+    margin: 0 auto;
+
+    &__header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: var(--unit-3);
+        padding-bottom: var(--unit-4);
+        border-bottom: 1px solid var(--border-light);
+
+        @include m.media-below('sm') {
+            flex-direction: column;
+            gap: var(--unit-4);
+        }
+    }
+
+    &__title {
+        margin: 0;
+        color: var(--text-primary);
+        font-size: var(--font-size-xxl);
+        line-height: var(--line-height-tight);
+        font-weight: var(--font-weight-bold);
+
+        @include m.media-below('sm') {
+            width: 100%;
+            font-size: var(--font-size-lg);
+            text-align: left;
+        }
+    }
+
+    &__actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--unit-3);
+
+        @include m.media-below('sm') {
+            flex-direction: column;
+            width: 100%;
+        }
+    }
+}
+
+/* --- Секции формы (Fieldsets) --- */
+.form-section {
+    display: flex;
+    flex-direction: column;
+    gap: var(--unit-4);
+    min-width: 0;
+    margin: 0;
+    padding: var(--unit-6);
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-lg);
+    background-color: var(--bg-card);
+
+    &__title {
+        width: 100%;
+        margin: 0 0 var(--unit-4);
+        padding: 0;
+        color: var(--text-primary);
+        font-size: var(--font-size-lg);
+        line-height: var(--line-height-tight);
+        font-weight: var(--font-weight-bold);
+    }
+}
+
+/* --- Сетка формы --- */
+.form-row {
+    display: grid;
+    gap: var(--unit-4);
+    grid-template-columns: minmax(0, 1fr);
+
+    &--2-cols {
+        @include m.media-above('md') {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+    }
+
+    &--3-cols {
+        @include m.media-above('md') {
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+    }
+}
+
+/* --- Контентные блоки --- */
+.block-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--unit-2);
+}
+
+.blocks-container {
+    display: flex;
+    flex-direction: column;
+    gap: var(--unit-4);
+}
+
+.block-card {
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    background-color: var(--bg-card);
+
+    &__header {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: center;
+        gap: var(--unit-2);
+        padding: var(--unit-3) var(--unit-4);
+        background-color: var(--bg-main);
+        border-bottom: 1px solid var(--border-light);
+    }
+
+    &__type {
+        color: var(--text-muted);
+        font-size: var(--font-size-sm);
+        font-weight: var(--font-weight-bold);
+        text-transform: uppercase;
+    }
+
+    &__body {
+        display: flex;
+        flex-direction: column;
+        gap: var(--unit-3);
+        padding: var(--unit-4);
+    }
+}
+
+.empty-state {
+    padding: var(--unit-6);
+    border: 1px dashed var(--border-light);
+    border-radius: var(--radius-md);
+    color: var(--text-secondary);
+    font-size: var(--font-size-sm);
+    text-align: center;
+}
+
+.form-section__hint {
+    margin: 0 0 var(--unit-3);
+    color: var(--text-secondary);
+    font-size: var(--font-size-sm);
+    line-height: var(--line-height-normal);
+}
+
+.form-section__error {
+    margin: var(--unit-2) 0 0;
+    color: var(--status-error);
+    font-size: var(--font-size-sm);
+}
+
+.lessons-preview {
+    display: flex;
+    flex-direction: column;
+    gap: var(--unit-1);
+    margin: var(--unit-2) 0 0;
+    padding: 0;
+    list-style: none;
+
+    &__item {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        gap: var(--unit-2);
+        font-size: var(--font-size-sm);
+
+        &--missing {
+            color: var(--status-error);
+        }
+    }
+
+    &__number {
+        min-width: 2.5em;
+        color: var(--brand-primary);
+        font-weight: var(--font-weight-semibold);
+        font-variant-numeric: tabular-nums;
+    }
+
+    &__item--missing &__number {
+        color: inherit;
+    }
+
+    &__module {
+        color: var(--text-muted);
+        font-size: var(--font-size-xs);
+    }
+}

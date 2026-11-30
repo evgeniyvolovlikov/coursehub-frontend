@@ -1,0 +1,9 @@
+@use 'floating-button' as fb;
+
+:host {
+    display: block;
+}
+
+.theme-toggle {
+    @include fb.floating-button;
+}

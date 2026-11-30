@@ -1,0 +1,37 @@
+<app-card *transloco="let t; prefix: 'preferences'">
+    <section
+        class="app-preferences"
+        aria-labelledby="app-preferences-title"
+    >
+        <header class="app-preferences__header">
+            <app-icon
+                class="app-preferences__icon"
+                name="monitor"
+                size="m"
+            />
+            <h2
+                id="app-preferences-title"
+                class="app-preferences__title"
+            >
+                {{ t("title") }}
+            </h2>
+            <p class="app-preferences__subtitle">{{ t("subtitle") }}</p>
+        </header>
+
+        @if (languages.canSwitch) {
+            <app-setting-row
+                [label]="t('language.label')"
+                [description]="t('language.description')"
+            >
+                <app-language-switcher />
+            </app-setting-row>
+        }
+
+        <app-setting-row
+            [label]="t('theme.label')"
+            [description]="t('theme.description')"
+        >
+            <app-theme-switcher />
+        </app-setting-row>
+    </section>
+</app-card>

@@ -1,0 +1,185 @@
+@let data = coverage();
+
+<div class="coverage">
+    <div class="coverage__scroll">
+        <!-- role у строк и ячеек: на телефоне таблица перестраивается в карточки (display: block), роли сохраняют её семантику для скринридеров -->
+        <table
+            class="coverage__table"
+            role="table"
+        >
+            <caption class="coverage__caption">
+                {{
+                    "coverage.caption" | transloco
+                }}
+            </caption>
+            <thead role="rowgroup">
+                <tr role="row">
+                    <th
+                        scope="col"
+                        role="columnheader"
+                    >
+                        {{ "coverage.module" | transloco }}
+                    </th>
+                    <th
+                        scope="col"
+                        role="columnheader"
+                    >
+                        {{ "coverage.lessons" | transloco }}
+                    </th>
+                    <th
+                        scope="col"
+                        role="columnheader"
+                        class="coverage__num"
+                    >
+                        {{ "coverage.withArticles" | transloco }}
+                    </th>
+                    <th
+                        scope="col"
+                        role="columnheader"
+                        class="coverage__num"
+                    >
+                        {{ "coverage.articles" | transloco }}
+                    </th>
+                    <th
+                        scope="col"
+                        role="columnheader"
+                    >
+                        {{ "coverage.codes" | transloco }}
+                    </th>
+                </tr>
+            </thead>
+            <tbody role="rowgroup">
+                @for (row of data.modules; track row.module.id) {
+                    <tr role="row">
+                        <th
+                            scope="row"
+                            role="rowheader"
+                            class="coverage__module"
+                        >
+                            <span class="coverage__module-number">{{ row.module.number }}</span>
+                            {{ row.module.title }}
+                        </th>
+                        <td
+                            role="cell"
+                            class="coverage__lessons"
+                            [attr.data-label]="'coverage.lessons' | transloco"
+                        >
+                            {{ row.module.lessonFrom }}–{{ row.module.lessonTo }}
+                            @if (isAdmin() && row.lessonsCreated < row.lessonsTotal) {
+                                <span class="coverage__warn">{{
+                                    "coverage.created"
+                                        | transloco: { created: row.lessonsCreated, total: row.lessonsTotal }
+                                }}</span>
+                            }
+                        </td>
+                        <td
+                            role="cell"
+                            class="coverage__num"
+                            [attr.data-label]="'coverage.withArticles' | transloco"
+                        >
+                            {{ row.lessonsWithArticles }}
+                        </td>
+                        <td
+                            role="cell"
+                            class="coverage__num"
+                            [attr.data-label]="'coverage.articles' | transloco"
+                        >
+                            {{ row.articlesCount }}
+                        </td>
+                        <td
+                            role="cell"
+                            class="coverage__codes-cell"
+                        >
+                            <div class="coverage__codes">
+                                @for (ref of row.articles; track ref.code) {
+                                    @if (canOpen(ref)) {
+                                        <button
+                                            type="button"
+                                            class="coverage__code-btn"
+                                            [attr.aria-label]="
+                                                ref.title
+                                                    ? ('coverage.openArticleTitled'
+                                                      | transloco: { code: ref.code, title: ref.title })
+                                                    : ('coverage.openArticle' | transloco: { code: ref.code })
+                                            "
+                                            (click)="open(ref)"
+                                        >
+                                            <app-article-code-badge
+                                                [code]="ref.code"
+                                                [kind]="ref.kind"
+                                                [planned]="!ref.published"
+                                                [hintText]="ref.title"
+                                            />
+                                        </button>
+                                    } @else {
+                                        <app-article-code-badge
+                                            [code]="ref.code"
+                                            [kind]="ref.kind"
+                                            [planned]="true"
+                                        />
+                                    }
+                                }
+                            </div>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+            <tfoot role="rowgroup">
+                <tr
+                    role="row"
+                    class="coverage__total"
+                >
+                    <th
+                        scope="row"
+                        role="rowheader"
+                        class="coverage__module"
+                    >
+                        {{ "coverage.total" | transloco }}
+                    </th>
+                    <td
+                        role="cell"
+                        class="coverage__lessons"
+                        [attr.data-label]="'coverage.lessons' | transloco"
+                    >
+                        {{ data.totals.lessons }}
+                    </td>
+                    <td
+                        role="cell"
+                        class="coverage__num"
+                        [attr.data-label]="'coverage.withArticles' | transloco"
+                    >
+                        {{ data.totals.lessonsWithArticles }}
+                    </td>
+                    <td
+                        role="cell"
+                        class="coverage__num"
+                        [attr.data-label]="'coverage.articles' | transloco"
+                    >
+                        {{ data.totals.articles }}
+                    </td>
+                    <td
+                        role="cell"
+                        class="coverage__codes-cell coverage__codes-cell--empty"
+                    ></td>
+                </tr>
+            </tfoot>
+        </table>
+    </div>
+
+    @if (hasCrossModuleArticles()) {
+        <p class="coverage__note">
+            {{ "coverage.note" | transloco: { sum: data.totals.articlesAcrossModules } }}
+        </p>
+    }
+
+    @if (isAdmin() && problems().length) {
+        <ul
+            class="coverage__problems"
+            role="alert"
+        >
+            @for (problem of problems(); track problem) {
+                <li>{{ problem }}</li>
+            }
+        </ul>
+    }
+</div>

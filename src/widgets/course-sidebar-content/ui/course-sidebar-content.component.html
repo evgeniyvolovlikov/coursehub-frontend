@@ -1,0 +1,70 @@
+<!-- nav, а не aside: блок уже лежит в <aside> раскладки, а по смыслу это навигация по урокам -->
+<nav
+    class="sidebar"
+    [attr.aria-label]="'course.sidebar.aria' | transloco"
+>
+    @if (store.isLoading()) {
+        <div
+            class="sidebar__state"
+            role="status"
+        >
+            {{ "course.sidebar.loading" | transloco }}
+        </div>
+    } @else if (store.error(); as message) {
+        <p
+            class="sidebar__state sidebar__state--error"
+            role="alert"
+        >
+            {{ message }}
+        </p>
+    } @else {
+        <app-course-progress [progress]="store.progress()" />
+
+        <div class="lessons-container">
+            @for (section of store.sections(); track section.id) {
+                <h2 class="section-title">
+                    @if (section.moduleNumber) {
+                        <span class="section-title__number">{{ section.moduleNumber }}</span>
+                    }
+                    {{ section.title }}
+                    @if (store.isInDevelopment(section)) {
+                        <span class="section-title__badge">{{ "course.sidebar.moduleInDevelopment" | transloco }}</span>
+                    }
+                </h2>
+                <ul class="lessons-list">
+                    @for (lesson of section.lessons; track lesson.id) {
+                        <li>
+                            <app-lesson-card
+                                [lesson]="lesson"
+                                [isActive]="lesson.id === store.activeLessonId()"
+                                [disabled]="!store.canOpen(lesson)"
+                                (selectLesson)="store.selectLesson($event)"
+                            />
+                        </li>
+                    }
+                </ul>
+            }
+
+            <!-- unsectionedLessons: раньше эти уроки бекенд отдавал, а фронт не показывал -->
+            @if (store.unsectionedLessons().length) {
+                <h2 class="section-title">{{ "course.sidebar.unsectioned" | transloco }}</h2>
+                <ul class="lessons-list">
+                    @for (lesson of store.unsectionedLessons(); track lesson.id) {
+                        <li>
+                            <app-lesson-card
+                                [lesson]="lesson"
+                                [isActive]="lesson.id === store.activeLessonId()"
+                                [disabled]="!store.canOpen(lesson)"
+                                (selectLesson)="store.selectLesson($event)"
+                            />
+                        </li>
+                    }
+                </ul>
+            }
+
+            @if (!store.hasLessons()) {
+                <p class="empty-state">{{ "course.sidebar.empty" | transloco }}</p>
+            }
+        </div>
+    }
+</nav>

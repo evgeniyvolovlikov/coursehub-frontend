@@ -1,0 +1,82 @@
+@use 'media' as m;
+@use '../../landing' as l;
+
+:host {
+    display: block;
+}
+
+.cta {
+    @include l.section;
+}
+
+.cta__container {
+    @include l.container;
+}
+
+.cta__panel {
+    padding: var(--unit-10) var(--unit-6);
+    border: 1px solid var(--border-focus);
+    border-radius: var(--radius-xl);
+    background: var(--brand-light);
+    text-align: center;
+
+    @include m.media-above('md') {
+        padding: var(--unit-16) var(--unit-12);
+    }
+}
+
+.cta__title {
+    max-width: 40rem;
+    margin: 0 auto var(--unit-4);
+    color: var(--text-primary);
+    font-size: clamp(1.75rem, 3.6vw, 2.75rem);
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    font-weight: var(--font-weight-bold);
+    text-wrap: balance;
+}
+
+.cta__lead {
+    max-width: 36rem;
+    margin: 0 auto var(--unit-8);
+    color: var(--text-secondary);
+    font-size: var(--font-size-lg);
+}
+
+.cta__actions {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: var(--unit-3);
+
+    @include m.media-above('sm') {
+        flex-flow: row wrap;
+    }
+}
+
+.cta__note {
+    margin: var(--unit-5) 0 0;
+    color: var(--text-secondary);
+    font-size: var(--font-size-sm);
+}
+
+/* Подписка — под кнопками, отделена линией: вторичное действие не спорит с главным */
+.cta__subscribe {
+    max-width: 34rem;
+    margin: var(--unit-10) auto 0;
+    padding-top: var(--unit-8);
+    border-top: 1px solid var(--border-light);
+}
+
+.cta__subscribe-title {
+    margin: 0 0 var(--unit-2);
+    color: var(--text-primary);
+    font-size: var(--font-size-lg);
+    font-weight: var(--font-weight-semibold);
+}
+
+.cta__subscribe-lead {
+    margin: 0 0 var(--unit-5);
+    color: var(--text-secondary);
+    font-size: var(--font-size-sm);
+}

@@ -1,0 +1,49 @@
+@use 'media' as m;
+@use '../../landing' as l;
+
+:host {
+    display: block;
+}
+
+.landing-header {
+    @include l.container;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--unit-6);
+    height: var(--unit-16);
+}
+
+.landing-header__nav {
+    display: none;
+    gap: var(--unit-8);
+
+    @include m.media-above('lg') {
+        display: flex;
+    }
+}
+
+/* Ширина по содержимому («RU», «EN», «中文»): кнопка не прыгает при смене языка в ряду с навигацией */
+.landing-header__lang {
+    flex-shrink: 0;
+}
+
+.landing-header__link {
+    color: var(--text-secondary);
+    font-size: var(--font-size-sm);
+    transition: color var(--transition-fast);
+    white-space: nowrap;
+    font-weight: var(--font-weight-medium);
+    text-decoration: none;
+
+    &:hover {
+        color: var(--text-primary);
+    }
+
+    &:focus-visible {
+        border-radius: var(--radius-sm);
+        outline: var(--focus-ring-width) solid var(--border-focus);
+        outline-offset: var(--focus-ring-offset);
+    }
+}

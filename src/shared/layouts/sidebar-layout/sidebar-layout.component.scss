@@ -1,0 +1,55 @@
+@use 'media' as m;
+
+:host {
+    display: block;
+    width: 100%;
+    background-color: var(--bg-main);
+}
+
+.sidebar-layout {
+    display: grid;
+
+    /* Убираем flex-grow, так как мы внутри grid */
+    align-items: start;
+    gap: var(--unit-4);
+    width: 100%;
+    grid-template-columns: var(--sidebar-width) minmax(0, 1fr);
+
+    @include m.media-below('lg') {
+        gap: var(--unit-4);
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    &__sidebar {
+        @include m.media-above('lg') {
+            position: sticky;
+            top: var(--unit-4);
+        }
+
+        @include m.media-below('lg') {
+            overflow-y: visible;
+        }
+
+        scrollbar-width: thin;
+        scrollbar-color: var(--text-muted) transparent;
+
+        &::-webkit-scrollbar {
+            width: var(--unit-1);
+        }
+
+        &::-webkit-scrollbar-thumb {
+            border-radius: var(--radius-full);
+            background-color: var(--text-muted);
+
+            &:hover {
+                background-color: var(--text-secondary);
+            }
+        }
+    }
+
+    &__content {
+        display: flex;
+        flex-direction: column;
+        min-width: 0;
+    }
+}

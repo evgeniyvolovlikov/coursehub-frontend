@@ -1,0 +1,89 @@
+<app-modal
+    [isOpen]="isOpen()"
+    (isOpenChange)="onModalOpenChange($event)"
+    [closeOnBackdropClick]="false"
+    size="l"
+    [ariaLabel]="'courseAdmin.ranges.title' | transloco"
+>
+    <form
+        class="ranges-form"
+        [formGroup]="form"
+        (ngSubmit)="submitRanges()"
+    >
+        <h2 class="ranges-form__title">{{ "courseAdmin.ranges.title" | transloco }}</h2>
+        <p class="ranges-form__hint">
+            {{ "courseAdmin.ranges.hint" | transloco }}
+        </p>
+
+        <div
+            class="ranges-form__rows"
+            formArrayName="rows"
+        >
+            @for (section of rowSections(); track section.id; let index = $index) {
+                <div
+                    class="ranges-form__row"
+                    [formGroupName]="index"
+                >
+                    <span class="ranges-form__module">
+                        <span class="ranges-form__number">{{ moduleNumber(section) }}</span>
+                        {{ section.title }}
+                    </span>
+                    <app-input
+                        formControlName="from"
+                        type="number"
+                        [label]="'courseAdmin.ranges.from' | transloco"
+                    />
+                    <app-input
+                        formControlName="to"
+                        type="number"
+                        [label]="'courseAdmin.ranges.to' | transloco"
+                    />
+                </div>
+            } @empty {
+                <p class="ranges-form__empty">{{ "courseAdmin.ranges.empty" | transloco }}</p>
+            }
+        </div>
+
+        @if (problems().length) {
+            <ul
+                class="ranges-form__problems"
+                aria-live="polite"
+            >
+                @for (problem of problems(); track problem) {
+                    <li>{{ problem }}</li>
+                }
+            </ul>
+        }
+
+        @if (saveErrors().length) {
+            <ul
+                class="ranges-form__error"
+                role="alert"
+            >
+                @for (message of saveErrors(); track message) {
+                    <li>{{ message }}</li>
+                }
+            </ul>
+        }
+
+        <div class="ranges-form__actions">
+            <button
+                app-button
+                type="button"
+                variant="outline"
+                [disabled]="isMutating()"
+                (click)="close()"
+            >
+                {{ "courseAdmin.ranges.cancel" | transloco }}
+            </button>
+            <button
+                app-button
+                type="submit"
+                variant="filled"
+                [disabled]="!canSave()"
+            >
+                {{ (isMutating() ? "common.states.saving" : "courseAdmin.ranges.save") | transloco }}
+            </button>
+        </div>
+    </form>
+</app-modal>

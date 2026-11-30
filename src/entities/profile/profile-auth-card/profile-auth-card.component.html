@@ -1,0 +1,25 @@
+<!-- impeccable-disable broken-image -- src задаётся Angular-биндингом [src]/[ngSrc], статический анализ его не видит -->
+<div class="avatar">
+    @if (avatarUrl()) {
+        <img
+            [src]="avatarUrl()"
+            alt=""
+            class="avatar__img"
+            (error)="photoFailed.set(true)"
+        />
+    } @else {
+        <span aria-hidden="true">{{ initial() }}</span>
+    }
+</div>
+
+<div class="info">
+    <h1 class="name">{{ name() }}</h1>
+    @if (accounts().length > 0) {
+        <p class="account-type">
+            {{ "profile.accountType" | transloco }}
+            @for (account of accounts(); track account.provider) {
+                <span class="account-type__provider">{{ getProviderLabel(account) | transloco }}</span>
+            }
+        </p>
+    }
+</div>

@@ -1,0 +1,21 @@
+# Контекст сборки Docker: без этого `COPY . .` в Dockerfile.ssr затёр бы node_modules,
+# установленные `npm ci` внутри образа (Linux), папкой с хоста (macOS): бинарники
+# esbuild/sass под другую платформу — и `ng build` в контейнере падает.
+node_modules
+dist
+.angular
+coverage
+.git
+.github
+.husky
+.vscode
+.idea
+.env
+.env.*
+!.env.example
+*.log
+repomix-output.*
+
+storybook-static
+*.stories.ts
+config/storybook

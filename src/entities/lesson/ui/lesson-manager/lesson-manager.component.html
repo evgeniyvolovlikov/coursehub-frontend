@@ -1,0 +1,24 @@
+<div class="lesson-manager">
+    <app-lesson-list
+        [lessons]="lessons()"
+        [sections]="sections()"
+        [isMutating]="isMutating()"
+        (addLesson)="openCreateModal()"
+        (requestEdit)="requestEdit.emit($event)"
+        (deleteLesson)="deleteLesson.emit($event)"
+    />
+
+    <app-lesson-form-modal
+        [sections]="sections()"
+        [defaultSectionId]="defaultSectionId()"
+        [lessonToEdit]="lessonToEdit()"
+        [isMutating]="isMutating()"
+        [error]="error()"
+        [isOpen]="isModalOpen()"
+        [nextOrder]="nextOrder()"
+        (isOpenChange)="onModalOpenChange($event)"
+        (createLesson)="createLesson.emit($event)"
+        (updateLesson)="updateLesson.emit($event)"
+        (cancelEdit)="cancelEdit.emit()"
+    />
+</div>

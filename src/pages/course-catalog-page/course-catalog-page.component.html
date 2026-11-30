@@ -1,0 +1,188 @@
+<section class="catalog">
+    <div class="catalog__header">
+        <div>
+            @if (moderation()) {
+                <h1>{{ "marketplace.moderation" | transloco }}</h1>
+                <p>{{ "marketplace.moderationLead" | transloco }}</p>
+            } @else if (demoAdmin()) {
+                <h1>{{ "marketplace.manageCourses" | transloco }}</h1>
+                <p>{{ "marketplace.manageCoursesLead" | transloco }}</p>
+            } @else if (library()) {
+                <h1>{{ "marketplace.library" | transloco }}</h1>
+                <p>{{ "marketplace.libraryLead" | transloco }}</p>
+            } @else {
+                <h1>{{ (owned() ? "marketplace.owned" : "marketplace.catalog") | transloco }}</h1>
+                <p>{{ (owned() ? "marketplace.ownedLead" : "marketplace.catalogLead") | transloco }}</p>
+            }
+        </div>
+        @if (owned() && canCreate) {
+            <a
+                app-button
+                color="primary"
+                [routerLink]="routes.COURSE_CREATE()"
+            >
+                {{ "marketplace.create" | transloco }}
+            </a>
+        }
+    </div>
+
+    @if (mutationError(); as message) {
+        <p role="alert">{{ message }}</p>
+    }
+
+    @if (showPurchase() && eligibilityFailed()) {
+        <div role="alert">
+            <p>{{ "marketplace.purchaseError" | transloco }}</p>
+            <button
+                app-button
+                type="button"
+                variant="outline"
+                (click)="loadEligibility()"
+            >
+                {{ "marketplace.retry" | transloco }}
+            </button>
+        </div>
+    }
+
+    @if (loading()) {
+        <p role="status">{{ "marketplace.loading" | transloco }}</p>
+    } @else if (failed()) {
+        <div role="alert">
+            <p>{{ "marketplace.error" | transloco }}</p>
+            <button
+                app-button
+                type="button"
+                variant="outline"
+                (click)="load()"
+            >
+                {{ "marketplace.retry" | transloco }}
+            </button>
+        </div>
+    } @else if (!courses().length) {
+        @if (moderation()) {
+            <p>{{ "marketplace.moderationEmpty" | transloco }}</p>
+        } @else if (library()) {
+            <p>{{ "marketplace.libraryEmpty" | transloco }}</p>
+        } @else {
+            <p>{{ (owned() ? "marketplace.ownedEmpty" : "marketplace.empty") | transloco }}</p>
+        }
+    } @else {
+        <div class="catalog__grid">
+            @for (course of courses(); track course.id) {
+                <article class="catalog__card">
+                    <p class="catalog__status">
+                        @switch (statusOf(course)) {
+                            @case ("PUBLISHED") {
+                                {{ "marketplace.published" | transloco }}
+                            }
+                            @case ("PENDING_REVIEW") {
+                                {{ "marketplace.pendingReview" | transloco }}
+                            }
+                            @case ("REJECTED") {
+                                {{ "marketplace.rejected" | transloco }}
+                            }
+                            @default {
+                                {{ "marketplace.draft" | transloco }}
+                            }
+                        }
+                    </p>
+                    <h2>{{ course.title }}</h2>
+                    <p>{{ course.description }}</p>
+                    @if (course.priceMinor !== undefined) {
+                        <p>
+                            <strong>{{ formatPrice(course.priceMinor) }}</strong>
+                        </p>
+                    }
+                    <div class="catalog__actions">
+                        <a
+                            app-button
+                            variant="outline"
+                            [routerLink]="routes.COURSE_DETAILS(course.slug)"
+                        >
+                            {{ "marketplace.open" | transloco }}
+                        </a>
+                        @if (canPurchase(course)) {
+                            <button
+                                app-button
+                                color="primary"
+                                [disabled]="mutating()"
+                                (click)="purchase(course)"
+                            >
+                                {{ "marketplace.demoPurchase" | transloco }}
+                            </button>
+                        }
+                        @if (showPurchase() && acquired().has(course.id)) {
+                            <a
+                                app-button
+                                variant="outline"
+                                [routerLink]="routes.ACCOUNT_LIBRARY()"
+                            >
+                                {{ "marketplace.inLibrary" | transloco }}
+                            </a>
+                        }
+                        @if (owned() && canCreate && (demoAdmin() || canAuthorEdit(course))) {
+                            <a
+                                app-button
+                                color="primary"
+                                [routerLink]="routes.COURSE_EDIT(course.slug)"
+                            >
+                                {{ "marketplace.edit" | transloco }}
+                            </a>
+                        }
+                        @if (demoAdmin()) {
+                            <button
+                                app-button
+                                type="button"
+                                variant="outline"
+                                color="error"
+                                [disabled]="mutating()"
+                                (click)="deleteDemoCourse(course)"
+                            >
+                                {{ "common.actions.delete" | transloco }}
+                            </button>
+                        }
+                        @if (owned() && !demoAdmin() && canAuthorEdit(course)) {
+                            <button
+                                app-button
+                                color="primary"
+                                [disabled]="mutating()"
+                                (click)="moderate(course, 'SUBMIT')"
+                            >
+                                {{ "marketplace.submitReview" | transloco }}
+                            </button>
+                        }
+                        @if (owned() && !demoAdmin() && statusOf(course) === "PENDING_REVIEW") {
+                            <button
+                                app-button
+                                variant="outline"
+                                [disabled]="mutating()"
+                                (click)="moderate(course, 'WITHDRAW')"
+                            >
+                                {{ "marketplace.withdrawReview" | transloco }}
+                            </button>
+                        }
+                        @if (moderation() && statusOf(course) === "PENDING_REVIEW") {
+                            <button
+                                app-button
+                                color="success"
+                                [disabled]="mutating()"
+                                (click)="moderate(course, 'APPROVE')"
+                            >
+                                {{ "marketplace.approve" | transloco }}
+                            </button>
+                            <button
+                                app-button
+                                color="error"
+                                variant="outline"
+                                [disabled]="mutating()"
+                                (click)="moderate(course, 'REJECT')"
+                            >
+                                {{ "marketplace.reject" | transloco }}
+                            </button>
+                        }
+                    </div>
+                </article>
+            }
+        </div>
+    }
+</section>

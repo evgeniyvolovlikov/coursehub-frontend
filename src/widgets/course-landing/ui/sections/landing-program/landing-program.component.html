@@ -1,0 +1,170 @@
+@let tr = t().program;
+<section
+    class="program"
+    [id]="anchors.program"
+    aria-labelledby="program-title"
+>
+    <div class="program__container">
+        @if (template; as model) {
+            <app-section-heading
+                headingId="program-title"
+                [heading]="tr.heading"
+                [lead]="tr.lead"
+            >
+                @if (model.course()) {
+                    <ul class="program__summary">
+                        <li>{{ tr.moduleMeta(model.totals().lessons, model.totals().durationSeconds / 3600) }}</li>
+                    </ul>
+                }
+            </app-section-heading>
+            @if (model.loading()) {
+                <p>{{ "marketplace.loading" | transloco }}</p>
+            } @else if (model.failed()) {
+                <p role="alert">{{ "marketplace.error" | transloco }}</p>
+                <button
+                    app-button
+                    type="button"
+                    variant="outline"
+                    (click)="model.load()"
+                >
+                    {{ "marketplace.retry" | transloco }}
+                </button>
+            } @else if (model.course()) {
+                <ul class="program__modules">
+                    @for (group of model.groups(); track group.id) {
+                        @let isOpen = openSection() === group.id;
+                        <li class="program__module">
+                            <app-accordion
+                                [isOpen]="isOpen"
+                                (isOpenChange)="openSection.set($event ? group.id : null)"
+                            >
+                                <span
+                                    class="program__row"
+                                    accordion-title
+                                >
+                                    <span class="program__num">{{ group.number ?? "—" }}</span>
+                                    <span class="program__module-title">
+                                        {{ group.title || ("templateLanding.unsectioned" | transloco) }}
+                                    </span>
+                                    <span class="program__meta">
+                                        {{ tr.moduleMeta(group.lessons.length, group.durationSeconds / 3600) }}
+                                    </span>
+                                    <app-icon
+                                        class="program__chevron"
+                                        [class.is-rotated]="isOpen"
+                                        name="chevron-down"
+                                        size="s"
+                                    />
+                                </span>
+                                <div class="program__body">
+                                    <ul class="program__topics">
+                                        @for (lesson of group.lessons; track lesson.id) {
+                                            <li>
+                                                <app-icon
+                                                    class="program__topic-icon"
+                                                    name="circle-play"
+                                                    size="s"
+                                                />
+                                                {{ lesson.sequenceOrder }}. {{ lesson.title }}
+                                                @for (article of lesson.articles; track article.code) {
+                                                    · {{ article.code }}
+                                                }
+                                            </li>
+                                        } @empty {
+                                            <li>{{ "templateLanding.emptyLessons" | transloco }}</li>
+                                        }
+                                    </ul>
+                                </div>
+                            </app-accordion>
+                        </li>
+                    } @empty {
+                        <li>{{ "templateLanding.emptyLessons" | transloco }}</li>
+                    }
+                </ul>
+            } @else {
+                <p>{{ "templateLanding.unavailable" | transloco }}</p>
+            }
+        } @else {
+            <app-section-heading
+                headingId="program-title"
+                [heading]="tr.heading"
+                [lead]="tr.lead"
+            >
+                <ul class="program__summary">
+                    @for (item of tr.summary; track $index) {
+                        <li>{{ item }}</li>
+                    }
+                </ul>
+            </app-section-heading>
+
+            <app-tabs
+                #phaseTabs
+                [ariaLabel]="tr.tabsLabel"
+                [items]="tabs()"
+                [value]="activePhaseId()"
+                (valueChange)="selectPhase($event)"
+            />
+
+            @if (activePhase(); as phase) {
+                <div
+                    class="program__panel"
+                    role="tabpanel"
+                    tabindex="0"
+                    [id]="phaseTabs.panelId(phase.id)"
+                    [attr.aria-labelledby]="phaseTabs.tabId(phase.id)"
+                >
+                    <div class="program__phase-head">
+                        <h3 class="program__phase-title">{{ phase.title }}</h3>
+                        <p class="program__phase-text">{{ phase.text }}</p>
+                    </div>
+
+                    <ul class="program__modules">
+                        @for (module of phase.modules; track module.num) {
+                            @let isOpen = openModule() === module.num;
+                            <li class="program__module">
+                                <app-accordion
+                                    [isOpen]="isOpen"
+                                    (isOpenChange)="toggleModule(module.num, $event)"
+                                >
+                                    <span
+                                        class="program__row"
+                                        accordion-title
+                                    >
+                                        <span class="program__num">{{ module.num }}</span>
+                                        <span class="program__module-title">{{ module.title }}</span>
+                                        <span class="program__meta">{{ module.meta }}</span>
+                                        <app-icon
+                                            class="program__chevron"
+                                            [class.is-rotated]="isOpen"
+                                            name="chevron-down"
+                                            size="s"
+                                        />
+                                    </span>
+
+                                    <div class="program__body">
+                                        <ul class="program__topics">
+                                            @for (topic of module.topics; track $index) {
+                                                <li>
+                                                    <app-icon
+                                                        class="program__topic-icon"
+                                                        name="circle-play"
+                                                        size="s"
+                                                    />
+                                                    {{ topic }}
+                                                </li>
+                                            }
+                                        </ul>
+                                        <p class="program__project">
+                                            <b>{{ tr.inProject }}</b>
+                                            {{ module.project }}
+                                        </p>
+                                    </div>
+                                </app-accordion>
+                            </li>
+                        }
+                    </ul>
+                </div>
+            }
+        }
+    </div>
+</section>

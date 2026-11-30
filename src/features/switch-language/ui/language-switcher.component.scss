@@ -1,0 +1,116 @@
+/*
+ * Компактная панель: дефолтные 280px dropdown'а рассчитаны на меню профиля.
+ * --language-switcher-width задаёт контекст: в шапке — по содержимому,
+ * в настройках — ширина поля = ширина панели, и меню встаёт ровно под кнопкой
+ * при любом выравнивании (на мобильном строка настройки складывается в столбец).
+ */
+.language-switcher {
+    --dropdown-panel-min-width: var(--language-switcher-width, 11rem);
+}
+
+.language-switcher__trigger {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: var(--unit-2);
+    min-width: var(--language-switcher-width, auto);
+    padding: var(--unit-1) var(--unit-2);
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-md);
+    background: var(--bg-card);
+    color: var(--text-primary);
+    font-size: var(--font-size-sm);
+    transition: border-color var(--transition-fast);
+    font-weight: var(--font-weight-medium);
+
+    &:hover {
+        border-color: var(--border-focus);
+    }
+
+    &--busy {
+        opacity: var(--opacity-disabled);
+        cursor: progress;
+    }
+}
+
+/*
+ * Флаги разных пропорций (RU/CN 3:2, GB 2:1) — одна рамка 4:3 и object-fit: cover,
+ * чтобы в списке они стояли ровной колонкой. Тонкая обводка: белая полоса RU не сливается с фоном.
+ */
+.language-switcher__flag {
+    flex-shrink: 0;
+    width: 20px;
+    height: 15px;
+    border-radius: var(--radius-xs);
+    box-shadow: 0 0 0 1px var(--border-light);
+    object-fit: cover;
+}
+
+.language-switcher__chevron {
+    color: var(--text-secondary);
+    margin-left: auto;
+}
+
+/* Текст только для скринридеров: в проекте нет глобальной утилиты visually-hidden */
+.language-switcher__sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    border: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+.language-switcher__menu {
+    display: flex;
+    flex-direction: column;
+    gap: var(--unit-1);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.language-switcher__item {
+    display: flex;
+    align-items: center;
+    gap: var(--unit-3);
+    width: 100%;
+    padding: var(--unit-2) var(--unit-3);
+    border-radius: var(--radius-sm);
+    color: var(--text-primary);
+    font-size: var(--font-size-sm);
+    text-align: left;
+    cursor: pointer;
+    transition: background-color var(--transition-fast);
+
+    &:hover,
+    &:focus-visible {
+        background-color: var(--bg-main);
+    }
+
+    &:focus-visible {
+        outline: var(--focus-ring-width) solid var(--border-focus);
+        outline-offset: calc(-1 * var(--focus-ring-width));
+    }
+
+    &:disabled {
+        opacity: var(--opacity-disabled);
+        cursor: progress;
+    }
+
+    &--active {
+        color: var(--brand-primary);
+        font-weight: var(--font-weight-semibold);
+    }
+}
+
+.language-switcher__label {
+    flex-grow: 1;
+}
+
+.language-switcher__check {
+    color: var(--brand-primary);
+}

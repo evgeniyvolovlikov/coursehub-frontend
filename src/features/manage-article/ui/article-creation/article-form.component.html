@@ -1,0 +1,282 @@
+<form
+    class="article-form"
+    [formGroup]="form()"
+    (ngSubmit)="onSubmit()"
+>
+    <header class="article-form__header">
+        <h1 class="article-form__title">
+            {{ (isEditMode() ? "articleForm.titleEdit" : "articleForm.titleNew") | transloco }}
+        </h1>
+        <div class="article-form__actions">
+            <button
+                app-button
+                type="button"
+                variant="outline"
+                (click)="onCancel()"
+            >
+                {{ "articleForm.cancel" | transloco }}
+            </button>
+            <button
+                app-button
+                type="submit"
+                variant="filled"
+                [loading]="isSubmitting()"
+                [disabled]="isSubmitting() || form().invalid || missingLessons().length > 0"
+            >
+                {{ "articleForm.save" | transloco }}
+            </button>
+        </div>
+    </header>
+
+    <!-- ОСНОВНАЯ ИНФОРМАЦИЯ -->
+    <fieldset class="form-section">
+        <legend class="form-section__title">{{ "articleForm.main.legend" | transloco }}</legend>
+
+        <div class="form-row form-row--2-cols">
+            <app-input
+                formControlName="title"
+                [label]="'articleForm.main.title' | transloco"
+            />
+            <app-input
+                formControlName="slug"
+                [label]="'articleForm.main.slug' | transloco"
+            />
+        </div>
+
+        <!-- <div class="form-row form-row--3-cols"> -->
+        <app-select
+            formControlName="categoryId"
+            [label]="'articleForm.main.category' | transloco"
+            [placeholder]="'articleForm.main.categoryPlaceholder' | transloco"
+            [groups]="categoryGroups()"
+        />
+
+        <app-select
+            formControlName="status"
+            [label]="'articleForm.main.status' | transloco"
+            [options]="statusOptions()"
+        />
+
+        <app-select
+            formControlName="level"
+            [label]="'articleForm.main.level' | transloco"
+            [options]="levelOptions"
+        />
+        <!-- </div> -->
+
+        <div class="form-row form-row--2-cols">
+            <app-input
+                formControlName="problemId"
+                [label]="'articleForm.main.problemId' | transloco"
+            />
+            <app-input
+                type="number"
+                formControlName="readingTimeMinutes"
+                [label]="'articleForm.main.readingTime' | transloco"
+            />
+        </div>
+
+        <div class="form-row">
+            <app-textarea
+                formControlName="leadText"
+                [label]="'articleForm.main.lead' | transloco"
+                [rows]="2"
+            ></app-textarea>
+        </div>
+
+        <div class="form-row">
+            <app-textarea
+                formControlName="description"
+                [label]="'articleForm.main.description' | transloco"
+                [rows]="4"
+            ></app-textarea>
+        </div>
+    </fieldset>
+
+    <!-- КОД СТАТЬИ И УРОКИ: модуль не выбирается — сервер вычисляет его по номерам уроков -->
+    <fieldset
+        class="form-section"
+        formGroupName="code"
+    >
+        <legend class="form-section__title">{{ "articleForm.code.legend" | transloco }}</legend>
+        <p class="form-section__hint">
+            {{ "articleForm.code.hint" | transloco }}
+        </p>
+
+        <div class="form-row form-row--3-cols">
+            <app-select
+                formControlName="kind"
+                [label]="'articleForm.code.kind' | transloco"
+                [placeholder]="'articleForm.code.kindPlaceholder' | transloco"
+                [options]="kindOptions()"
+            />
+            <app-input
+                formControlName="kindNumber"
+                type="number"
+                [label]="'articleForm.code.number' | transloco"
+            />
+            <app-select
+                formControlName="priority"
+                [label]="'articleForm.code.priority' | transloco"
+                [placeholder]="'articleForm.code.priorityPlaceholder' | transloco"
+                [options]="priorityOptions()"
+            />
+        </div>
+
+        <app-input
+            formControlName="lessons"
+            [label]="'articleForm.code.lessons' | transloco"
+        />
+
+        @if (lessonsPreview().length) {
+            <ul
+                class="lessons-preview"
+                [attr.aria-label]="'articleForm.code.lessonsAria' | transloco"
+            >
+                @for (item of lessonsPreview(); track item.number) {
+                    <li
+                        class="lessons-preview__item"
+                        [class.lessons-preview__item--missing]="!item.lessonId"
+                    >
+                        <span class="lessons-preview__number">{{ item.number }}</span>
+                        @if (item.lessonId) {
+                            <span class="lessons-preview__title">{{ item.title }}</span>
+                            @if (item.module) {
+                                <span class="lessons-preview__module">{{
+                                    "articleForm.code.module" | transloco: { number: item.module }
+                                }}</span>
+                            }
+                        } @else if (isCourseLoading()) {
+                            <span class="lessons-preview__title">{{ "articleForm.code.checking" | transloco }}</span>
+                        } @else {
+                            <span class="lessons-preview__title">{{ "articleForm.code.missing" | transloco }}</span>
+                        }
+                    </li>
+                }
+            </ul>
+        }
+
+        @for (message of codeErrors(); track message) {
+            <p
+                class="form-section__error"
+                role="alert"
+            >
+                {{ message }}
+            </p>
+        }
+    </fieldset>
+
+    <!-- ОБЛОЖКА -->
+    <fieldset
+        formGroupName="coverImage"
+        class="form-section"
+    >
+        <legend class="form-section__title">{{ "articleForm.cover.legend" | transloco }}</legend>
+        @if (demoMode) {
+            <app-content-placeholder kind="image" />
+        }
+        <div class="form-row">
+            <app-input
+                formControlName="url"
+                [label]="'articleForm.cover.url' | transloco"
+                [readonly]="demoMode"
+            />
+        </div>
+        <div class="form-row form-row--2-cols">
+            <app-input
+                formControlName="alt"
+                [label]="'articleForm.cover.alt' | transloco"
+            />
+            <app-input
+                formControlName="caption"
+                [label]="'articleForm.cover.caption' | transloco"
+            />
+        </div>
+    </fieldset>
+
+    <!-- ТЕГИ И СЕО -->
+    <div class="form-row form-row--2-cols">
+        <fieldset class="form-section">
+            <legend class="form-section__title">{{ "articleForm.tags.legend" | transloco }}</legend>
+            <app-tags-input
+                formControlName="tags"
+                [placeholder]="'articleForm.tags.placeholder' | transloco"
+            ></app-tags-input>
+        </fieldset>
+
+        <fieldset
+            class="form-section"
+            formGroupName="seo"
+        >
+            <legend class="form-section__title">{{ "articleForm.seo.legend" | transloco }}</legend>
+            <app-textarea
+                formControlName="description"
+                [label]="'articleForm.seo.description' | transloco"
+                [rows]="2"
+            ></app-textarea>
+
+            <app-tags-input
+                formControlName="keywords"
+                [placeholder]="'articleForm.seo.keywords' | transloco"
+            ></app-tags-input>
+        </fieldset>
+    </div>
+
+    <!-- КОНТЕНТНЫЕ БЛОКИ -->
+    <fieldset class="form-section">
+        <legend class="form-section__title">{{ "articleForm.blocks.legend" | transloco }}</legend>
+
+        <div class="block-toolbar">
+            @for (block of availableBlocks(); track block.type) {
+                <button
+                    app-button
+                    type="button"
+                    size="m"
+                    variant="outline"
+                    (click)="addBlock(block.type)"
+                >
+                    {{ "articleForm.blocks.add" | transloco: { label: block.label } }}
+                </button>
+            }
+        </div>
+
+        <div
+            formArrayName="blocks"
+            class="blocks-container"
+        >
+            @for (block of blocksFormArray.controls; track block; let blockIndex = $index) {
+                <div
+                    class="block-card"
+                    [formGroupName]="blockIndex"
+                >
+                    <div class="block-card__header">
+                        <span class="block-card__type">{{ block.controls.type.value | uppercase }}</span>
+                        <button
+                            app-button
+                            type="button"
+                            variant="clear"
+                            size="m"
+                            (click)="removeBlock(blockIndex)"
+                        >
+                            {{ "articleForm.blocks.remove" | transloco }}
+                        </button>
+                    </div>
+
+                    <div
+                        formGroupName="data"
+                        class="block-card__body"
+                    >
+                        <app-article-block-form-renderer
+                            [type]="block.controls.type.value"
+                            [dataFormGroup]="block.controls.data"
+                        />
+                    </div>
+                </div>
+            }
+
+            @if (blocksFormArray.length === 0) {
+                <div class="empty-state">{{ "articleForm.blocks.empty" | transloco }}</div>
+            }
+        </div>
+    </fieldset>
+</form>

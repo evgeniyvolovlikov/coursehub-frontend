@@ -1,0 +1,197 @@
+/* stylelint-disable color-named */
+@use 'media' as m;
+
+/*
+ * Кнопка строится на CSS-переменных: вариант и цвет меняют только переменные, а свойства
+ * объявлены один раз на :host. Поэтому родитель может перекрасить кнопку, задав
+ * --btn-* на своём классе, — без ::ng-deep и !important (раньше селекторы вариантов
+ * весили 0-3-0 и перебить их можно было только так).
+ */
+:host {
+    --btn-color: var(--text-primary);
+    --btn-bg: transparent;
+    --btn-border: transparent;
+    --btn-color-hover: var(--btn-color);
+    --btn-bg-hover: var(--btn-bg);
+    --btn-border-hover: var(--btn-border);
+    --btn-height: var(--unit-10);
+    --btn-padding-x: var(--unit-4);
+    --btn-font-size: var(--font-size-base);
+
+    position: relative;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    height: var(--btn-height);
+    padding: 0 var(--btn-padding-x);
+    border: 1px solid var(--btn-border);
+    border-radius: var(--radius-md);
+    color: var(--btn-color);
+    font: inherit;
+    font-size: var(--btn-font-size);
+    cursor: pointer;
+    transition:
+        color var(--transition-fast),
+        background-color var(--transition-fast),
+        border-color var(--transition-fast),
+        transform var(--transition-fast);
+    background-color: var(--btn-bg);
+    -webkit-tap-highlight-color: transparent;
+}
+
+/* Hover — только у устройств с настоящим наведением: на телефоне он «залипал» после тапа */
+@include m.media-hover {
+    :host(:hover) {
+        color: var(--btn-color-hover);
+        border-color: var(--btn-border-hover);
+        background-color: var(--btn-bg-hover);
+    }
+}
+
+/* Нажатие: лёгкий сдвиг вниз — отклик на тап без смены цвета */
+:host(:active) {
+    transform: translateY(1px);
+}
+
+:host(:focus-visible) {
+    outline: var(--focus-ring-width) solid var(--border-focus);
+    outline-offset: var(--focus-ring-offset);
+}
+
+:host([disabled]),
+:host([aria-disabled='true']),
+:host(.app-button--disabled) {
+    opacity: var(--opacity-disabled);
+    cursor: not-allowed;
+    pointer-events: none;
+}
+
+:host(.app-button--full-width) {
+    width: 100%;
+}
+
+/* ---------- Размеры ---------- */
+
+:host(.app-button--size-s) {
+    --btn-height: var(--unit-8);
+    --btn-font-size: var(--font-size-sm);
+}
+
+:host(.app-button--size-m) {
+    --btn-height: var(--unit-10);
+    --btn-font-size: var(--font-size-base);
+}
+
+:host(.app-button--size-l) {
+    --btn-height: var(--unit-12);
+    --btn-font-size: var(--font-size-lg);
+}
+
+:host(.app-button--size-xl) {
+    --btn-height: var(--unit-14);
+    --btn-font-size: var(--font-size-xl);
+}
+
+/* ---------- Варианты и цвета ---------- */
+
+:host(.app-button--variant-filled.app-button--color-default) {
+    --btn-color: var(--text-primary);
+    --btn-bg: var(--bg-card);
+    --btn-border: var(--border-light);
+    --btn-bg-hover: var(--bg-main);
+}
+
+:host(.app-button--variant-filled.app-button--color-primary) {
+    /* --text-on-dark в тёмной теме белый: на светлом индиго это 2.9:1, ниже WCAG AA */
+    --btn-color: var(--brand-on-primary);
+    --btn-bg: var(--brand-fill);
+    --btn-bg-hover: var(--brand-fill-hover);
+}
+
+:host(.app-button--variant-filled.app-button--color-error) {
+    --btn-color: var(--status-on-error);
+    --btn-bg: var(--status-error);
+    --btn-bg-hover: color-mix(in srgb, var(--status-error) 88%, black);
+}
+
+:host(.app-button--variant-filled.app-button--color-success) {
+    --btn-color: var(--status-on-success);
+    --btn-bg: var(--status-success);
+    --btn-bg-hover: color-mix(in srgb, var(--status-success) 88%, black);
+}
+
+:host(.app-button--variant-outline) {
+    --btn-color: var(--text-primary);
+    --btn-border: var(--border-light);
+    --btn-border-hover: var(--border-focus);
+}
+
+:host(.app-button--variant-outline.app-button--color-primary) {
+    /* Текст темнее рамки: --brand-primary на белом — 4.47:1, ниже AA */
+    --btn-color: var(--brand-strong);
+    --btn-border: var(--brand-primary);
+    --btn-bg-hover: var(--brand-light);
+}
+
+:host(.app-button--variant-outline.app-button--color-error) {
+    --btn-color: var(--status-error);
+    --btn-border: var(--status-error);
+    --btn-bg-hover: color-mix(in srgb, var(--status-error) 8%, transparent);
+}
+
+/* «Прозрачная» кнопка (крестик закрытия и т. п.): цвет текста — от родителя */
+:host(.app-button--variant-clear) {
+    --btn-color: currentcolor;
+    --btn-bg-hover: color-mix(in srgb, currentcolor 8%, transparent);
+}
+
+/* Круглая кнопка: ширина = высоте выбранного размера */
+:host(.app-button--variant-fab) {
+    --btn-color: var(--brand-on-primary);
+    --btn-bg: var(--brand-fill);
+    --btn-bg-hover: var(--brand-fill-hover);
+    --btn-padding-x: 0;
+
+    width: var(--btn-height);
+    border: none;
+    border-radius: var(--radius-full);
+}
+
+/* ---------- Содержимое и загрузка ---------- */
+
+/* Растягивается на всю кнопку: содержимое центрируется и в кнопке на всю ширину,
+   а сложная разметка внутри (иконка слева + подпись) может занять всю ширину */
+.app-button__content {
+    display: flex;
+    flex: 1 1 auto;
+    justify-content: center;
+    align-items: center;
+    gap: var(--unit-1);
+
+    &--hidden {
+        visibility: hidden;
+    }
+}
+
+.app-button__loader {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: var(--unit-4);
+    height: var(--unit-4);
+    border: 2px solid currentcolor;
+    border-radius: var(--radius-full);
+    animation: spin 0.75s linear infinite;
+    transform: translate(-50%, -50%);
+    border-right-color: transparent;
+}
+
+@keyframes spin {
+    from {
+        transform: translate(-50%, -50%) rotate(0deg);
+    }
+
+    to {
+        transform: translate(-50%, -50%) rotate(360deg);
+    }
+}

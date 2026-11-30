@@ -1,0 +1,89 @@
+<app-card>
+    <section
+        class="username-card"
+        aria-labelledby="username-card-title"
+    >
+        <header class="username-card__header">
+            <app-icon
+                class="username-card__icon"
+                name="person"
+                aria-hidden="true"
+            />
+            <h3
+                id="username-card-title"
+                class="username-card__title"
+            >
+                {{ "account.username.title" | transloco }}
+            </h3>
+        </header>
+
+        <p class="username-card__description">{{ "account.username.description" | transloco }}</p>
+
+        <div class="username-card__content">
+            @if (!isEditing()) {
+                <div class="username-card__view">
+                    <p class="username-card__value">{{ userStore.profile()?.username }}</p>
+                    <button
+                        app-button
+                        type="button"
+                        variant="outline"
+                        (click)="onEdit()"
+                    >
+                        <app-icon
+                            name="pencil-to-square"
+                            aria-hidden="true"
+                        />
+                        <span>{{ "account.username.edit" | transloco }}</span>
+                    </button>
+                </div>
+            } @else {
+                <form
+                    class="username-card__form"
+                    [formGroup]="form"
+                    (ngSubmit)="onSave()"
+                >
+                    <div class="username-card__field">
+                        <app-input
+                            formControlName="username"
+                            [label]="'account.username.label' | transloco"
+                            autocomplete="username"
+                        />
+                    </div>
+
+                    <div class="username-card__actions">
+                        <button
+                            app-button
+                            type="submit"
+                            [loading]="isSaving()"
+                            [disabled]="form.invalid || isSaving()"
+                        >
+                            <app-icon
+                                name="floppy-disk"
+                                aria-hidden="true"
+                            />
+                            <span>{{ "account.username.save" | transloco }}</span>
+                        </button>
+                        <button
+                            app-button
+                            type="button"
+                            variant="outline"
+                            [disabled]="isSaving()"
+                            (click)="onCancel()"
+                        >
+                            {{ "account.username.cancel" | transloco }}
+                        </button>
+                    </div>
+
+                    @if (errorMessage()) {
+                        <p
+                            class="username-card__error"
+                            role="alert"
+                        >
+                            {{ errorMessage() }}
+                        </p>
+                    }
+                </form>
+            }
+        </div>
+    </section>
+</app-card>

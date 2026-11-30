@@ -1,0 +1,51 @@
+<!-- eslint-disable @angular-eslint/template/click-events-have-key-events -->
+@if (isOpen()) {
+    <button
+        type="button"
+        class="drawer-backdrop"
+        (click)="close()"
+        [attr.aria-label]="'a11y.close' | transloco"
+        tabindex="-1"
+    ></button>
+}
+
+<aside
+    #panelRef
+    class="drawer-panel"
+    [class.drawer-panel--open]="isOpen()"
+    [class.drawer-panel--left]="side() === 'left'"
+    role="dialog"
+    aria-modal="true"
+    [attr.aria-label]="ariaLabel() ?? ('a11y.panel' | transloco)"
+    [inert]="!isOpen()"
+    tabindex="-1"
+    (click)="onOverlayClick($event)"
+>
+    @if (showCloseBtn()) {
+        <button
+            app-button
+            type="button"
+            variant="clear"
+            color="default"
+            size="s"
+            (click)="close()"
+            class="drawer-panel__close"
+            [class.drawer-panel__close--left]="closeBtnPosition() === 'left'"
+            [class.drawer-panel__close--right]="closeBtnPosition() === 'right'"
+            [attr.aria-label]="'a11y.closePanel' | transloco"
+        >
+            <app-icon
+                name="xmark"
+                size="l"
+            />
+        </button>
+    }
+
+    <header class="drawer-panel__header">
+        <ng-content select="[drawer-header]"></ng-content>
+    </header>
+
+    <div class="drawer-panel__content">
+        <ng-content />
+    </div>
+</aside>

@@ -1,0 +1,53 @@
+:host {
+    display: block;
+    width: 100%;
+    min-width: 0;
+}
+
+.callout-box {
+    display: flex;
+    gap: var(--unit-3);
+    width: 100%;
+    min-width: 0;
+    padding: var(--unit-4);
+    border-radius: var(--radius-sm) var(--radius-md) var(--radius-md) var(--radius-sm);
+    box-shadow: var(--shadow-sm);
+    border-left: var(--unit-1) solid var(--border-light);
+
+    &[data-variant='INFO'] {
+        color: var(--status-success);
+        background-color: var(--status-success-bg);
+        border-left-color: var(--status-success);
+    }
+
+    &[data-variant='WARNING'] {
+        color: var(--status-warning);
+        background-color: var(--status-warning-bg);
+        border-left-color: var(--status-warning);
+    }
+
+    &[data-variant='ERROR'] {
+        color: var(--status-error);
+        background-color: var(--status-error-bg);
+        border-left-color: var(--status-error);
+    }
+
+    &__icon {
+        display: flex;
+        flex-shrink: 0;
+        align-items: center;
+        width: var(--font-size-xl);
+        height: var(--font-size-xl);
+    }
+
+    &__content {
+        flex-grow: 1;
+        min-width: 0;
+        color: var(--text-primary);
+        font-size: var(--font-size-base);
+        line-height: var(--line-height-relaxed);
+        /* stylelint-disable-next-line declaration-property-value-keyword-no-deprecated */
+        word-break: break-word;
+        overflow-wrap: anywhere;
+    }
+}

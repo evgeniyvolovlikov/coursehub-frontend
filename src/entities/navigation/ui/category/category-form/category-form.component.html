@@ -1,0 +1,67 @@
+<app-modal
+    [isOpen]="isOpen()"
+    (isOpenChange)="onModalOpenChange($event)"
+    [closeOnBackdropClick]="false"
+    size="m"
+    [ariaLabel]="(editingCategoryId() ? 'navAdmin.category.titleEdit' : 'navAdmin.category.titleNew') | transloco"
+>
+    <form
+        [formGroup]="categoryForm"
+        (ngSubmit)="submitCategory()"
+        class="category-form"
+    >
+        <div class="category-form__body">
+            <h2 class="category-form__title">
+                {{ (editingCategoryId() ? "navAdmin.category.titleEdit" : "navAdmin.category.titleNew") | transloco }}
+            </h2>
+
+            <app-select
+                formControlName="sectionId"
+                [label]="'navAdmin.category.section' | transloco"
+                [options]="sectionOptions()"
+                [placeholder]="'navAdmin.category.sectionPlaceholder' | transloco"
+            />
+
+            <app-input
+                formControlName="title"
+                [label]="'navAdmin.category.name' | transloco"
+            />
+
+            <app-input
+                formControlName="orderIndex"
+                type="number"
+                [label]="'navAdmin.order' | transloco"
+            />
+        </div>
+
+        @if (saveError()) {
+            <p
+                class="category-form__error"
+                role="alert"
+            >
+                {{ saveError() }}
+            </p>
+        }
+
+        <div class="actions">
+            <button
+                app-button
+                type="button"
+                variant="outline"
+                [disabled]="isMutating()"
+                (click)="closeModal()"
+            >
+                {{ "navAdmin.cancel" | transloco }}
+            </button>
+
+            <button
+                app-button
+                type="submit"
+                variant="filled"
+                [disabled]="categoryForm.invalid || isMutating()"
+            >
+                {{ (isMutating() ? "common.states.saving" : "navAdmin.save") | transloco }}
+            </button>
+        </div>
+    </form>
+</app-modal>

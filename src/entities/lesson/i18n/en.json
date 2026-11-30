@@ -1,0 +1,10 @@
+{
+    "duration": "{count, plural, one {# minute} other {# minutes}}",
+    "progress": "{completed} of {total} completed",
+    "markWatched": {
+        "label": "Watched",
+        "aria": "Mark lesson “{title}” as watched"
+    },
+    "next": "Next lesson",
+    "paid": "Paid lesson"
+}

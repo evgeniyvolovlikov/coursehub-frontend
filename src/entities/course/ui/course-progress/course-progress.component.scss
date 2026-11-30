@@ -1,0 +1,56 @@
+@use 'media' as m;
+
+:host {
+    display: block;
+    width: 100%;
+}
+
+.course-progress {
+    display: flex;
+    flex-direction: column;
+    gap: var(--unit-3);
+    padding: var(--unit-4) var(--unit-6);
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-md);
+    background-color: var(--bg-card);
+
+    @include m.media-below('lg') {
+        padding: var(--unit-4);
+        border: unset;
+        border-radius: unset;
+        background-color: unset;
+    }
+
+    &__title {
+        display: flex;
+        justify-content: flex-start;
+        color: var(--text-primary);
+        font-size: var(--font-size-lg);
+        font-weight: var(--font-weight-bold);
+
+        @include m.media-below('lg') {
+            justify-content: center;
+        }
+    }
+
+    &__chart {
+        display: flex;
+        justify-content: center;
+        width: 100%;
+    }
+
+    &__stats {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        color: var(--text-secondary);
+        font-size: var(--font-size-sm);
+        padding-top: var(--unit-4);
+        border-top: 1px solid var(--border-light);
+    }
+
+    &__stats-value {
+        color: var(--text-primary);
+        font-weight: var(--font-weight-bold);
+    }
+}

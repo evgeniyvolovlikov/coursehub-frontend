@@ -1,0 +1,18 @@
+<!-- B10: БЫЛО [disabled]="!next.isFree && !next.isCompleted" — та же ошибочная блокировка, что в lesson-card -->
+<div class="lesson-nav-controls">
+    @if (nextLesson(); as next) {
+        <button
+            app-button
+            type="button"
+            variant="filled"
+            (click)="nextLessonSelect.emit(next.id)"
+            class="lesson-nav-controls__button"
+        >
+            {{ "lessonUi.view.next" | transloco }}
+            <app-icon
+                name="arrow-right"
+                size="s"
+            />
+        </button>
+    }
+</div>

@@ -1,0 +1,153 @@
+<section class="support-admin">
+    @if (demoMode) {
+        <p role="status">{{ "demoFeatures.local" | transloco }}</p>
+    }
+    <header class="support-admin__header">
+        <h1 class="support-admin__title">{{ "supportAdmin.title" | transloco }}</h1>
+        <p class="support-admin__lead">{{ "supportAdmin.lead" | transloco }}</p>
+    </header>
+
+    <app-tabs
+        #tabs
+        [items]="tabItems()"
+        [value]="filter()"
+        (valueChange)="changeFilter($event)"
+        [ariaLabel]="'supportAdmin.filter.aria' | transloco"
+    />
+
+    <div
+        role="tabpanel"
+        class="support-admin__panel"
+        tabindex="0"
+        [id]="tabs.panelId(filter())"
+        [attr.aria-labelledby]="tabs.tabId(filter())"
+        [attr.aria-busy]="loading() || null"
+    >
+        @if (error(); as message) {
+            <div
+                class="support-admin__state"
+                role="alert"
+            >
+                <p>{{ message }}</p>
+                <button
+                    app-button
+                    type="button"
+                    variant="outline"
+                    size="s"
+                    (click)="retry()"
+                >
+                    {{ "supportAdmin.retry" | transloco }}
+                </button>
+            </div>
+        } @else if (page(); as data) {
+            @if (data.items.length === 0) {
+                <p class="support-admin__empty">{{ "supportAdmin.empty" | transloco }}</p>
+            } @else {
+                <ul class="support-admin__tickets">
+                    @for (ticket of data.items; track ticket.id) {
+                        <li class="support-admin__ticket">
+                            <div class="support-admin__ticket-head">
+                                <strong class="support-admin__ticket-subject">{{ ticket.subject }}</strong>
+                                <span
+                                    class="support-admin__status"
+                                    [attr.data-status]="ticket.status"
+                                    >{{ statusLabelKey[ticket.status] | transloco }}</span
+                                >
+                            </div>
+                            <p class="support-admin__meta">
+                                #{{ ticket.number }} · {{ categoryLabelKey[ticket.category] | transloco }} ·
+                                {{ formatDate(ticket.createdAt) }}
+                            </p>
+                            <p class="support-admin__meta">
+                                {{ ticket.author.username }}
+                                @if (ticket.author.email; as email) {
+                                    ·
+                                    <a
+                                        class="support-admin__email"
+                                        [href]="'mailto:' + email"
+                                        >{{ email }}</a
+                                    >
+                                }
+                            </p>
+                            <p class="support-admin__body">{{ ticket.body }}</p>
+
+                            @if (ticket.reply && editingId() !== ticket.id) {
+                                <div class="support-admin__reply">
+                                    <p class="support-admin__reply-label">
+                                        {{ "supportAdmin.reply" | transloco }}
+                                        @if (ticket.repliedAt) {
+                                            · {{ formatDate(ticket.repliedAt) }}
+                                        }
+                                    </p>
+                                    <p class="support-admin__body">{{ ticket.reply }}</p>
+                                </div>
+                            }
+
+                            @if (editingId() === ticket.id) {
+                                <div class="support-admin__compose">
+                                    <app-textarea
+                                        [formControl]="replyControl"
+                                        [label]="'supportAdmin.form.label' | transloco"
+                                        [placeholder]="'supportAdmin.form.placeholder' | transloco"
+                                        [rows]="6"
+                                    />
+                                    <div class="support-admin__actions">
+                                        <button
+                                            app-button
+                                            type="button"
+                                            color="primary"
+                                            variant="filled"
+                                            size="s"
+                                            [loading]="busyId() === ticket.id"
+                                            [disabled]="busyId() !== null"
+                                            (click)="sendReply(ticket)"
+                                        >
+                                            {{ "supportAdmin.form.send" | transloco }}
+                                        </button>
+                                        <button
+                                            app-button
+                                            type="button"
+                                            variant="clear"
+                                            size="s"
+                                            [disabled]="busyId() === ticket.id"
+                                            (click)="cancelReply()"
+                                        >
+                                            {{ "supportAdmin.form.cancel" | transloco }}
+                                        </button>
+                                    </div>
+                                </div>
+                            } @else if (ticket.status !== "CLOSED") {
+                                <div class="support-admin__actions">
+                                    <button
+                                        app-button
+                                        type="button"
+                                        variant="outline"
+                                        size="s"
+                                        [disabled]="busyId() !== null"
+                                        (click)="startReply(ticket)"
+                                    >
+                                        {{
+                                            (ticket.reply ? "supportAdmin.editReply" : "supportAdmin.answer")
+                                                | transloco
+                                        }}
+                                    </button>
+                                    <button
+                                        app-button
+                                        type="button"
+                                        variant="clear"
+                                        size="s"
+                                        [loading]="busyId() === ticket.id"
+                                        [disabled]="busyId() !== null"
+                                        (click)="close(ticket)"
+                                    >
+                                        {{ "supportAdmin.close" | transloco }}
+                                    </button>
+                                </div>
+                            }
+                        </li>
+                    }
+                </ul>
+            }
+        }
+    </div>
+</section>

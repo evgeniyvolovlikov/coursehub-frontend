@@ -1,0 +1,124 @@
+@use 'media' as m;
+
+/*
+ * БЫЛО: внутри .dropdown целиком продублирован весь файл (:host, .dropdown, __trigger),
+ * поэтому реальные стили панели жили по селектору `.dropdown .dropdown__panel`
+ * со вложенностью 4 уровня. Дубли удалены, специфичность и вид — прежние.
+ */
+
+/*
+ * inline-flex вместо inline-block: у inline-block триггер стоит в строке текста и
+ * выравнивается по базовой линии содержимого — иконка и аватарка рядом в шапке
+ * оказывались на разной высоте. Флекс выравнивает по самим блокам.
+ */
+:host {
+    position: relative;
+    display: inline-flex;
+    vertical-align: middle;
+}
+
+.dropdown {
+    position: relative;
+    display: inline-flex;
+
+    &__trigger {
+        display: inline-flex;
+        align-items: center;
+        cursor: pointer;
+        outline: none;
+
+        &:focus-visible {
+            outline: 2px solid var(--brand-primary);
+            outline-offset: 2px;
+        }
+    }
+
+    &__panel {
+        position: absolute;
+        top: calc(100% + var(--unit-3));
+        z-index: var(--z-dropdown);
+
+        /* Переопределяется у потребителя: app-dropdown { --dropdown-panel-min-width: 12rem } */
+        min-width: var(--dropdown-panel-min-width, 280px);
+        max-width: min(20rem, calc(100vw - var(--unit-8)));
+        padding: var(--unit-4);
+        border: 1px solid var(--border-light);
+        border-radius: var(--radius-md);
+        background: var(--bg-card);
+        opacity: 0;
+        box-shadow: var(--shadow-md);
+
+        &::before,
+        &::after {
+            position: absolute;
+            bottom: 100%;
+            width: 0;
+            height: 0;
+            border: solid transparent;
+            content: '';
+            pointer-events: none;
+        }
+
+        &::before {
+            border-width: 9px;
+            border-bottom-color: var(--border-light);
+        }
+
+        &::after {
+            border-width: 8px;
+            border-bottom-color: var(--bg-card);
+        }
+
+        /*
+         * Стрелка смотрит на середину триггера. Смещение — от края панели до края стрелки;
+         * у потребителя с другим размером триггера: app-dropdown { --dropdown-arrow-offset: 11px }
+         */
+        &.align-start {
+            left: 0;
+            transform-origin: top left;
+
+            &::before {
+                left: var(--dropdown-arrow-offset, 16px);
+            }
+
+            &::after {
+                left: calc(var(--dropdown-arrow-offset, 16px) + 1px);
+            }
+        }
+
+        &.align-end {
+            right: 0;
+            transform-origin: top right;
+
+            &::before {
+                right: var(--dropdown-arrow-offset, 16px);
+            }
+
+            &::after {
+                right: calc(var(--dropdown-arrow-offset, 16px) + 1px);
+            }
+        }
+
+        /*
+         * На телефоне широкая панель не помещается от триггера: она приклеивается к краям
+         * экрана с отступом, под триггером (top считает компонент при открытии).
+         */
+
+        /*
+         * Селектор с .align-* — сильнее «right: 0» выше: иначе правый отступ терялся
+         * и панель прилипала к краю экрана. Стрелку компонент наводит на триггер
+         * (--dropdown-arrow-offset ставится на панель при открытии).
+         */
+        &--sheet.align-start,
+        &--sheet.align-end {
+            @include m.media-below('sm') {
+                position: fixed;
+                top: var(--dropdown-sheet-top, var(--unit-16));
+                right: var(--unit-4);
+                left: var(--unit-4);
+                min-width: 0;
+                max-width: none;
+            }
+        }
+    }
+}

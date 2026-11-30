@@ -1,0 +1,130 @@
+@let tr = t().portfolio;
+<section
+    class="portfolio"
+    [id]="anchors.portfolio"
+    aria-labelledby="portfolio-title"
+>
+    <div class="portfolio__container">
+        <app-section-heading
+            headingId="portfolio-title"
+            [heading]="tr.heading"
+            [lead]="tr.lead"
+        />
+
+        @if (demoMode) {
+            <div class="portfolio__grid">
+                <app-content-placeholder kind="avatar" />
+                <div class="portfolio__info">
+                    <h3 class="portfolio__info-title">{{ tr.title }}</h3>
+                    <p class="portfolio__info-lead">{{ tr.description }}</p>
+                    <ul class="portfolio__features">
+                        @for (feature of tr.features; track $index) {
+                            <li>
+                                <app-icon
+                                    class="portfolio__check"
+                                    name="check"
+                                    size="s"
+                                />
+                                <span>{{ feature }}</span>
+                            </li>
+                        }
+                    </ul>
+                </div>
+            </div>
+        } @else {
+            <div class="portfolio__grid">
+                <!-- Декоративный мокап: одно описание для скринридера -->
+                <figure
+                    class="portfolio__browser"
+                    role="img"
+                    [attr.aria-label]="tr.mock.ariaLabel"
+                >
+                    <div
+                        class="portfolio__browser-bar"
+                        aria-hidden="true"
+                    >
+                        <span class="portfolio__dot"></span>
+                        <span class="portfolio__dot"></span>
+                        <span class="portfolio__dot"></span>
+                        <span class="portfolio__url">your-name.dev/studios</span>
+                    </div>
+                    <div
+                        class="portfolio__app"
+                        aria-hidden="true"
+                    >
+                        <div class="portfolio__app-side">
+                            @for (item of tr.mock.nav; track $index; let first = $first) {
+                                <span [class.portfolio__app-nav--active]="first">{{ item }}</span>
+                            }
+                        </div>
+                        <div class="portfolio__app-main">
+                            <div class="portfolio__app-head">
+                                <span>{{ tr.mock.heading }}</span>
+                                <span class="portfolio__app-search">{{ tr.mock.filter }}</span>
+                            </div>
+                            <div class="portfolio__app-cards">
+                                @for (studio of tr.mock.studios; track $index) {
+                                    <div class="portfolio__app-card">
+                                        <span class="portfolio__app-card-title">{{ studio.title }}</span>
+                                        <span class="portfolio__app-card-meta">{{ studio.meta }}</span>
+                                        <span class="portfolio__app-card-price">{{ studio.price }}</span>
+                                    </div>
+                                }
+                            </div>
+                        </div>
+                    </div>
+                </figure>
+
+                <div class="portfolio__info">
+                    <h3 class="portfolio__info-title">{{ tr.title }}</h3>
+                    <p class="portfolio__info-lead">{{ tr.description }}</p>
+                    <ul class="portfolio__features">
+                        @for (feature of tr.features; track $index) {
+                            <li>
+                                <app-icon
+                                    class="portfolio__check"
+                                    name="check"
+                                    size="s"
+                                />
+                                <span>{{ feature }}</span>
+                            </li>
+                        }
+                    </ul>
+                    <ul
+                        class="portfolio__stack"
+                        [attr.aria-label]="tr.stackLabel"
+                    >
+                        @for (tech of stack; track tech) {
+                            <li>{{ tech }}</li>
+                        }
+                    </ul>
+                </div>
+            </div>
+
+            <div class="portfolio__resume">
+                <div class="portfolio__resume-head">
+                    <h3 class="portfolio__resume-title">{{ tr.resumeTitle }}</h3>
+                    <span
+                        class="portfolio__resume-file"
+                        aria-hidden="true"
+                        >resume.md</span
+                    >
+                </div>
+                <ul class="portfolio__resume-list">
+                    @for (line of tr.resume; track $index) {
+                        <li>{{ line }}</li>
+                    }
+                </ul>
+            </div>
+
+            <ul class="portfolio__artifacts">
+                @for (artifact of tr.artifacts; track $index) {
+                    <li class="portfolio__artifact">
+                        <b>{{ artifact.value }}</b>
+                        <span>{{ artifact.label }}</span>
+                    </li>
+                }
+            </ul>
+        }
+    </div>
+</section>

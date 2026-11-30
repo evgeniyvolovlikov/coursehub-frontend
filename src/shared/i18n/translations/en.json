@@ -1,0 +1,1324 @@
+{
+    "demoScenario": {
+        "open": "Try the sample course",
+        "back": "Return to template",
+        "switchMessage": "Saved data in both modes is retained. Unsaved form changes will be lost.",
+        "error": "Could not switch demo mode. Check browser storage availability."
+    },
+    "demoFeatures": {
+        "analytics": "Demo analytics: all metrics are synthetic, no visitor data is collected.",
+        "certificate": "Demo certificate. Valid only in this browser; not an educational credential.",
+        "local": "Demo: use fictional details only. Data stays in this browser; no email is sent.",
+        "supportSaved": "Reply saved locally; no email was sent.",
+        "newsletter": "Demo newsletter: test address and fictional subscribers only; no real email is sent.",
+        "confirm": "Confirm demo subscription",
+        "unsubscribe": "Cancel demo subscription",
+        "testSent": "Test delivery simulated.",
+        "campaignSent": "Demo campaign saved; no email was sent."
+    },
+    "articleManagement": {
+        "title": "Manage articles",
+        "hint": "All articles, including drafts and archived entries. Categories, sections and the new article form are below.",
+        "deleteTitle": "Delete “{title}”?",
+        "deleteMessage": "The article and its lesson links will be removed.",
+        "deleted": "Article deleted",
+        "error": "Could not complete the article operation",
+        "preview": "Preview",
+        "empty": "No articles yet.",
+        "previous": "Previous",
+        "next": "Next"
+    },
+    "templateSettings": {
+        "title": "Site content",
+        "hint": "Changes are saved in this browser for the current language. Empty fields use the default placeholders. Do not enter personal data.",
+        "brand": "Brand name",
+        "heroTitle": "Course heading",
+        "subtitle": "Homepage description",
+        "author": "Author name",
+        "biography": "About the author",
+        "primaryCta": "Main button text",
+        "faqQuestion": "First FAQ question",
+        "faqAnswer": "First FAQ answer",
+        "reset": "Restore placeholders",
+        "preview": "Preview site",
+        "saved": "Content saved",
+        "saveError": "Could not save content in this browser."
+    },
+    "templateLanding": {
+        "logo": "Your logo",
+        "introVideo": "Your presentation video goes here",
+        "price": "Price",
+        "unsectioned": "Unsectioned lessons",
+        "emptyLessons": "No lessons yet.",
+        "unavailable": "The primary course is unavailable.",
+        "seoTitle": "CourseHub — online course website template",
+        "seoDescription": "A ready-to-use educational website demo with a landing page, curriculum and account."
+    },
+    "contentPlaceholder": {
+        "video": "Your lesson video goes here",
+        "image": "Your image goes here",
+        "avatar": "Your author photo goes here",
+        "logo": "Your logo goes here",
+        "banner": "Your course cover goes here",
+        "illustration": "Your illustration goes here",
+        "document": "Your learning material goes here"
+    },
+    "marketplace": {
+        "manageCourses": "Manage courses",
+        "manageCoursesLead": "Create, edit and delete courses in the demo platform.",
+        "deleteCourseTitle": "Delete course “{title}”?",
+        "deleteCourseMessage": "The course and its related learning data will be removed from the local demo. Reset demo data to restore the initial state.",
+        "deleteCourseError": "Could not delete the course.",
+        "selectCourse": "Select a course",
+        "article": "Article",
+        "articleMultipleCourses": "This article belongs to multiple courses. Editing its links in this form is unavailable.",
+        "catalog": "Course catalog",
+        "owned": "My courses",
+        "catalogLead": "Choose a course and explore its curriculum.",
+        "ownedLead": "Create courses and manage your own drafts.",
+        "loading": "Loading courses…",
+        "error": "Could not load courses.",
+        "retry": "Retry",
+        "empty": "There are no published courses yet.",
+        "ownedEmpty": "You have not created any courses yet.",
+        "open": "Open course",
+        "edit": "Edit",
+        "create": "Create course",
+        "draft": "Draft",
+        "published": "Published",
+        "pendingReview": "In review",
+        "rejected": "Rejected",
+        "moderation": "Course moderation",
+        "moderationLead": "Review courses before publishing.",
+        "moderationEmpty": "No courses awaiting review.",
+        "submitReview": "Submit for review",
+        "withdrawReview": "Withdraw submission",
+        "approve": "Approve",
+        "reject": "Reject",
+        "moderationError": "Could not change the course status.",
+        "editLocked": "Editing is unavailable during review and after publication.",
+        "library": "My library",
+        "libraryLead": "Courses you have access to.",
+        "libraryEmpty": "Your library is empty.",
+        "priceRub": "Price, RUB",
+        "priceHint": "From 0 to 1,000,000 RUB, up to two decimal places.",
+        "demoPurchase": "Demo purchase (no payment)",
+        "inLibrary": "In library",
+        "purchaseError": "Could not acquire course access.",
+        "publicationHint": "An administrator publishes the course."
+    },
+    "common": {
+        "actions": {
+            "save": "Save",
+            "cancel": "Cancel",
+            "delete": "Delete",
+            "retry": "Retry",
+            "confirm": "Confirm"
+        },
+        "states": {
+            "loading": "Loading…",
+            "saving": "Saving…"
+        }
+    },
+    "header": {
+        "login": "Sign in",
+        "logout": "Sign out",
+        "profile": "Profile",
+        "createArticle": "Create article",
+        "createCourse": "Create course",
+        "defaultUser": "User"
+    },
+    "language": {
+        "label": "Interface language"
+    },
+    "errors": {
+        "network": "Could not reach the server. Check your connection",
+        "languageLoad": "Could not load the language. Please try again",
+        "api": {
+            "contract": "The server returned data in an unexpected format. We already know about the issue",
+            "network": "Could not reach the server. Check your connection and try again",
+            "tooManyRequests": "Too many requests. Wait a minute and try again",
+            "unavailable": "The service is temporarily unavailable. Please try again later"
+        },
+        "unexpected": "Something went wrong. Reload the page if the problem persists"
+    },
+    "toast": {
+        "saved": "Changes saved",
+        "welcome": "Welcome back, {name}!"
+    },
+    "preferences": {
+        "title": "Interface preferences",
+        "subtitle": "Applied instantly and saved on this device",
+        "language": {
+            "label": "Language",
+            "description": "Language of menus, buttons and system messages. Course content is not translated"
+        },
+        "theme": {
+            "label": "Theme",
+            "description": "“System” follows your device settings",
+            "options": {
+                "light": "Light",
+                "dark": "Dark",
+                "system": "System"
+            },
+            "systemHint": "Your device currently uses: {theme}",
+            "current": {
+                "light": "light theme",
+                "dark": "dark theme"
+            },
+            "toggle": {
+                "toDark": "Switch to dark theme",
+                "toLight": "Switch to light theme"
+            }
+        }
+    },
+    "videoPlayer": {
+        "label": "Video lesson “{title}”",
+        "labelUntitled": "Video player",
+        "noSource": "The video for this lesson hasn't been uploaded yet",
+        "invalidSource": "Can't open the video: unsupported link",
+        "loadError": "Couldn't load the player. Please refresh the page"
+    },
+    "reviews": {
+        "section": {
+            "eyebrow": "Reviews",
+            "heading": "What students say",
+            "lead": "Reviews come from people who have completed at least 10 lessons"
+        },
+        "summary": {
+            "outOf": "out of 5",
+            "empty": "No reviews yet — be the first",
+            "count": "{count, plural, one {# review} other {# reviews}}",
+            "filterAll": "All",
+            "filterLabel": "Show reviews rated {rating}",
+            "filterGroup": "Filter by rating"
+        },
+        "rating": {
+            "value": "Rated {rating} out of 5",
+            "input": "Your rating",
+            "option": "{rating} out of 5"
+        },
+        "form": {
+            "title": "Your review",
+            "placeholder": "What did you like, what could be better? A rating alone is fine too",
+            "submit": "Publish",
+            "update": "Save",
+            "cancel": "Cancel",
+            "tooLong": "No more than {max} characters",
+            "ratingRequired": "Choose a rating from 1 to 5",
+            "publication": "I agree to publish my review with my username and avatar —",
+            "publicationLink": "publication consent",
+            "moderationNote": "Your review will appear after a moderator approves it."
+        },
+        "me": {
+            "guest": "Sign in to leave a review",
+            "login": "Sign in",
+            "progress": "You can review the course after completing {required} lessons. Completed: {completed}",
+            "toCourse": "Continue the course",
+            "admin": "Administrators don't review their own course",
+            "yours": "Your review",
+            "edit": "Edit",
+            "delete": "Delete",
+            "hiddenNote": "Rejected by a moderator — only you can see it. You can edit and resubmit it or delete it",
+            "pendingNote": "Your review is awaiting moderation and will appear after approval. Only you can see it for now"
+        },
+        "item": {
+            "edited": "edited",
+            "hidden": "Rejected",
+            "hide": "Reject",
+            "restore": "Publish",
+            "deletedAuthor": "Deleted user",
+            "pending": "Pending review",
+            "unpublish": "Unpublish"
+        },
+        "list": {
+            "more": "Show more",
+            "empty": "No reviews with this rating",
+            "loadError": "Couldn't load reviews",
+            "retry": "Retry"
+        },
+        "toast": {
+            "saved": "Review sent for moderation",
+            "updated": "Changes sent for moderation",
+            "deleted": "Review deleted",
+            "hidden": "Review rejected",
+            "restored": "Review published",
+            "error": "Couldn't save the review"
+        },
+        "confirmDelete": {
+            "title": "Delete your review?",
+            "message": "Your rating and text will be removed. You can write a new one later.",
+            "confirm": "Delete"
+        },
+        "confirmHide": {
+            "title": "Hide this review?",
+            "message": "It will disappear from the list and won't count towards the rating. You can restore it anytime.",
+            "confirm": "Hide"
+        },
+        "hero": {
+            "aria": "Course rating {average} out of 5 from {count, plural, one {# review} other {# reviews}}. Go to reviews"
+        }
+    },
+    "certificate": {
+        "card": {
+            "aria": "Certificate: {name} completed the course “{course}”",
+            "title": "CERTIFICATE",
+            "subtitle": "of course completion",
+            "certifies": "This is to certify that",
+            "completed": "has successfully completed the course",
+            "lessons": "{count, plural, one {# lesson} other {# lessons}}",
+            "issuedAt": "DATE OF ISSUE",
+            "code": "VERIFICATION CODE",
+            "verify": "Verify: {url}"
+        },
+        "list": {
+            "title": "My certificates",
+            "empty": "No certificates yet. Mark every lesson of a course as watched to get a certificate with a verification code.",
+            "loading": "Loading certificates...",
+            "loadError": "Could not load certificates"
+        },
+        "claim": {
+            "aria": "Course completion certificate",
+            "title": "Course completed — congratulations!",
+            "lead": "{count, plural, one {# lesson watched} other {All # lessons watched}}. Get your certificate with a verification code",
+            "issuedTitle": "Certificate received",
+            "issuedLead": "Verification code {code}",
+            "open": "Open certificate",
+            "submit": "Get certificate",
+            "toast": {
+                "issued": "Certificate issued",
+                "error": "Could not issue the certificate"
+            }
+        },
+        "page": {
+            "documentTitle": "Certificate — {name}",
+            "loading": "Loading certificate...",
+            "notFoundTitle": "Certificate not found",
+            "notFound": "There is no certificate with code {code}. Check the link or the code.",
+            "loadError": "Could not load the certificate",
+            "retry": "Retry",
+            "verified": "Authentic certificate · issued {date}",
+            "heading": "{name} — “{course}”",
+            "actions": "Certificate actions",
+            "downloadPng": "Download PNG",
+            "print": "Print / PDF",
+            "copyLink": "Copy link",
+            "linkedIn": "Add to LinkedIn",
+            "recipient": "Recipient",
+            "course": "Course",
+            "lessons": "Lessons in the course",
+            "code": "Verification code",
+            "toast": {
+                "exportError": "Could not save the image",
+                "copied": "Link copied",
+                "copyError": "Could not copy the link"
+            },
+            "seoDescription": "{name} completed the course “{course}” on CourseHub. Verify the certificate with code {code}."
+        }
+    },
+    "playback": {
+        "continue": "Continue · lesson {number}",
+        "cardHint": "You stopped at lesson {number}: {title}"
+    },
+    "seo": {
+        "courseTitle": "{title} — {count, plural, one {# lesson} other {# lessons}} | CourseHub",
+        "landingTitle": "CourseHub — online course creation platform",
+        "landingDescription": "A demo platform for creating curricula, lessons and learning materials."
+    },
+    "newsletter": {
+        "form": {
+            "emailLabel": "Email",
+            "emailPlaceholder": "you@example.com",
+            "submit": "Subscribe",
+            "consent": "I agree to receive emails about new lessons and articles and to the processing of my email for the newsletter. You can unsubscribe at any time.",
+            "consentRequired": "Please tick the consent box to subscribe",
+            "emailRequired": "Enter your email",
+            "emailInvalid": "Please check the address — it looks invalid",
+            "tooMany": "Too many attempts. Wait a minute and try again",
+            "failed": "Could not subscribe. Please try again later",
+            "hint": "We will send a confirmation email — the newsletter starts only after you confirm. A couple of emails a month at most.",
+            "sentTitle": "Check your inbox",
+            "sentText": "We sent an email to {email}. Follow the link in it to confirm your subscription. If the address is already subscribed, no new email will arrive.",
+            "another": "Use another address"
+        },
+        "landing": {
+            "title": "Not ready to start yet?",
+            "lead": "Subscribe and we will let you know when new modules, articles and problem walkthroughs are out."
+        },
+        "confirm": {
+            "title": "Subscription confirmation",
+            "working": "Confirming your subscription...",
+            "doneTitle": "Subscription confirmed",
+            "doneText": "Thank you! We will send you new lessons and articles. You can unsubscribe via the link in any email.",
+            "invalidText": "The confirmation link has expired or is no longer valid. Subscribe again to get a new email."
+        },
+        "unsubscribe": {
+            "title": "Unsubscribe",
+            "text": "Don't want CourseHub emails anymore? Press the button and we will stop sending them.",
+            "button": "Unsubscribe",
+            "working": "Unsubscribing...",
+            "doneTitle": "You have unsubscribed",
+            "doneText": "You will not receive newsletter emails anymore. Changed your mind? Subscribe again on the home page.",
+            "invalidText": "The unsubscribe link is broken. Open the full link from the email or use “Unsubscribe” in your mail app."
+        },
+        "invalidTitle": "The link is not valid",
+        "errorTitle": "Something went wrong",
+        "errorText": "The server did not respond. Check your connection and try again.",
+        "retry": "Try again",
+        "toCourse": "Go to the course",
+        "toHome": "Home page"
+    },
+    "a11y": {
+        "accountSections": "Account sections",
+        "close": "Close",
+        "closeModal": "Close dialog",
+        "closeNotification": "Dismiss notification",
+        "closePanel": "Close panel",
+        "confirmation": "Confirmation",
+        "dialog": "Dialog",
+        "menu": "Menu",
+        "notifications": "Notifications",
+        "pageLoading": "Loading page…",
+        "panel": "Panel",
+        "password": {
+            "hidden": "Password is hidden",
+            "hide": "Hide password",
+            "show": "Show password",
+            "shown": "Password is visible"
+        },
+        "progress": "Progress",
+        "removeTag": "Remove tag {tag}",
+        "skipToContent": "Skip to main content",
+        "toHome": "CourseHub home page",
+        "user": "User"
+    },
+    "account": {
+        "delete": {
+            "button": "Delete account",
+            "cancel": "Cancel",
+            "confirm": "Yes, delete",
+            "description": "You can delete your account here. This is a last resort — use it only if you are sure.",
+            "error": "Could not delete the account",
+            "irreversible": "This action cannot be undone.",
+            "modalAria": "Confirm account deletion",
+            "modalBody": "You will be signed out automatically. Your account will be erased from the system.",
+            "modalTitle": "Confirm deletion",
+            "question": "Are you sure you want to continue?",
+            "title": "Delete account"
+        },
+        "nav": {
+            "analytics": "Analytics",
+            "newsletter": "Newsletter",
+            "profile": "Profile",
+            "settings": "Account",
+            "support": "Support",
+            "supportInbox": "Requests"
+        },
+        "overview": {
+            "empty": "No progress yet",
+            "loading": "Loading course…"
+        },
+        "profile": {
+            "updateError": "Could not update the profile"
+        },
+        "username": {
+            "cancel": "Cancel",
+            "description": "Your username will be visible to other users.",
+            "edit": "Edit",
+            "error": "Could not update the username",
+            "label": "New username",
+            "pattern": "3 to 30 characters: lowercase Latin letters, digits and “_”",
+            "save": "Save",
+            "title": "Username",
+            "updated": "Username updated"
+        }
+    },
+    "analytics": {
+        "chart": {
+            "bar": "{date}: {value}",
+            "switch": "What to show on the chart",
+            "title": "{metric} by day"
+        },
+        "funnel": {
+            "CERTIFICATES": "Certificates",
+            "LESSON_OPENERS": "Opened a lesson",
+            "SIGNUPS": "Sign-ups",
+            "VIDEO_COMPLETERS": "Finished the video",
+            "VIDEO_STARTERS": "Started watching",
+            "VISITORS": "Visitors",
+            "fromPrevious": "· {percent} of the previous step",
+            "ofVisitors": "{percent} of visitors"
+        },
+        "metric": {
+            "pageViews": "Page views",
+            "visitors": "Visitors"
+        },
+        "page": {
+            "dailyTable": "Daily table",
+            "day": "Day",
+            "days": "{days, plural, one {# day} other {# days}}",
+            "funnel": "Funnel",
+            "lesson": "Lesson",
+            "lessons": "Lessons",
+            "loadError": "Could not load analytics",
+            "loading": "Loading analytics…",
+            "noData": "No data yet",
+            "noReferrers": "No visits from other sites yet",
+            "note": "No cookies or third-party scripts: a visitor is identified by a daily hash of IP and browser, which are not stored themselves. Admins, bots and browsers with Do Not Track are excluded. Raw events are kept for 180 days.",
+            "opens": "Opens",
+            "pages": "Pages",
+            "path": "Path",
+            "periods": "Period",
+            "range": "{range} · days in UTC",
+            "retry": "Retry",
+            "site": "Site",
+            "sources": "Sources",
+            "title": "Analytics",
+            "views": "Views",
+            "visitors": "Visitors",
+            "signupProviders": "Sign-ups by sign-in method",
+            "provider": "Sign-in method",
+            "signups": "Sign-ups",
+            "noSignups": "No sign-ups in this period"
+        },
+        "tiles": {
+            "certificates": "Certificates",
+            "certificatesHint": "Issued in the period",
+            "pageViews": "Page views",
+            "pageViewsHint": "All page navigations",
+            "signups": "Sign-ups",
+            "signupsHint": "New accounts",
+            "visitors": "Visitors",
+            "visitorsHint": "Sum of daily unique visitors"
+        }
+    },
+    "article": {
+        "complexity": {
+            "space": "Space complexity",
+            "time": "Time complexity"
+        },
+        "coverAlt": "Default image",
+        "errors": {
+            "create": "Could not create the article",
+            "delete": "Could not delete the article",
+            "loadList": "Could not load articles",
+            "notFound": "Article not found or unavailable",
+            "update": "Could not update the article"
+        },
+        "inCourse": "In the course",
+        "inCourseModules": "In the course · {modules}",
+        "lessonNumber": "Lesson {number}",
+        "lessons": "Article lessons",
+        "loading": "Loading article…",
+        "moduleRef": "module {number} · {title}",
+        "notFound": "Article not found",
+        "readingTime": "~ {minutes} min",
+        "retry": "Retry",
+        "summary": "Summary",
+        "tags": "Article tags",
+        "unknownFormat": "Unknown format"
+    },
+    "articleForm": {
+        "block": {
+            "code": {
+                "code": "Code",
+                "filename": "File name (optional)",
+                "language": "Language"
+            },
+            "complexity": {
+                "description": "Explanation (optional)",
+                "space": "Space complexity",
+                "time": "Time complexity"
+            },
+            "features": {
+                "add": "+ Add feature",
+                "itemText": "Feature text",
+                "itemTitle": "Feature title",
+                "items": "List items",
+                "remove": "Remove feature",
+                "sectionPlaceholder": "Enter a title for the feature list",
+                "sectionTitle": "Section title (for example, “Key features”)"
+            },
+            "image": {
+                "alt": "Alt text",
+                "caption": "Photo caption",
+                "url": "Image URL"
+            },
+            "note": {
+                "ERROR": "Error",
+                "INFO": "Info",
+                "WARNING": "Warning",
+                "text": "Note text",
+                "type": "Note type"
+            },
+            "text": {
+                "content": "Content",
+                "format": "Format"
+            }
+        },
+        "blockType": {
+            "CODE": "Code",
+            "COMPLEXITY": "Complexity",
+            "FEATURES": "Features",
+            "IMAGE": "Image",
+            "NOTE": "Note",
+            "TEXT": "Text"
+        },
+        "blocks": {
+            "add": "+ {label}",
+            "empty": "No blocks yet. Add content using the toolbar above",
+            "legend": "Content blocks",
+            "remove": "Remove",
+            "unknown": "Unknown block type"
+        },
+        "cancel": "Cancel",
+        "code": {
+            "checking": "checking…",
+            "hint": "A code like “Гл-08” puts the article into the syllabus and the lesson sidebar. The article’s module is determined automatically from its lesson numbers.",
+            "kind": "Type",
+            "kindOption": "{prefix} · {label}",
+            "kindPlaceholder": "No code",
+            "legend": "Course sidebar",
+            "lessons": "Lessons (global numbers: 28 or 12–14, 79)",
+            "lessonsAria": "Article lessons",
+            "missing": "no such lesson in the course",
+            "module": "module {number}",
+            "number": "Number (1–99)",
+            "priority": "Priority",
+            "priorityPlaceholder": "Not set"
+        },
+        "cover": {
+            "alt": "Alt text",
+            "caption": "Caption (optional)",
+            "legend": "Cover",
+            "url": "Image URL"
+        },
+        "errors": {
+            "codeIncomplete": "A code is a pair: choose a type and enter a number, or clear both fields.",
+            "kindNumberRange": "The article number must be an integer from {min} to {max}.",
+            "lessonsInvalid": "Lesson numbers: integers separated by commas, ranges with a dash (12–14, 28).",
+            "lessonsRequired": "An article with a code must be linked to at least one lesson.",
+            "lessonsTooMany": "An article can have at most {max} lessons."
+        },
+        "main": {
+            "category": "Category",
+            "categoryPlaceholder": "Choose a category",
+            "description": "Full description",
+            "lead": "Lead paragraph",
+            "legend": "Basic information",
+            "level": "Level",
+            "problemId": "Problem ID",
+            "readingTime": "Reading time (min)",
+            "slug": "Slug (URL)",
+            "status": "Status",
+            "title": "Title"
+        },
+        "priority": {
+            "P1": "P1 — by course launch",
+            "P2": "P2 — with the module of its first lesson",
+            "P3": "P3 — on request"
+        },
+        "save": "Save",
+        "seo": {
+            "description": "SEO description",
+            "keywords": "Type a keyword",
+            "legend": "SEO settings"
+        },
+        "status": {
+            "ARCHIVED": "Archived",
+            "DRAFT": "Draft",
+            "PUBLISHED": "Published"
+        },
+        "tags": {
+            "legend": "Tags",
+            "placeholder": "Type a tag and press Enter"
+        },
+        "titleEdit": "Edit article",
+        "titleNew": "New article",
+        "toast": {
+            "created": "Article created",
+            "lessonsError": "The article was saved, but its lessons were not linked",
+            "missingLessons": "The course has no lessons: {lessons}",
+            "saveError": "Could not save the article",
+            "updated": "Article updated"
+        }
+    },
+    "auth": {
+        "demo": {
+            "title": "CourseHub demo sign-in",
+            "subtitle": "Demo accounts. No registration or personal data needed.",
+            "student": "Student",
+            "author": "Author",
+            "admin": "Administrator",
+            "failed": "Could not sign in. Try again.",
+            "reset": "Reset demo data",
+            "resetMessage": "Local courses, articles, purchases, progress and reviews will return to their initial state. You will be signed out.",
+            "disclaimer": "Demo project. Data stays in this browser.",
+            "projectLinks": "Source code links"
+        },
+        "callback": {
+            "denied": "Sign-in cancelled",
+            "failed": "Could not sign in. Please try again",
+            "serverError": "The sign-in service is temporarily unavailable. Please try again later",
+            "working": "Signing you in…"
+        },
+        "dialog": {
+            "aria": "Sign in to CourseHub",
+            "providers": "Sign-in methods",
+            "subtitle": "Sign in to save your learning progress",
+            "title": "Sign in to CourseHub"
+        },
+        "providers": {
+            "yandex": "Yandex ID",
+            "github": "GitHub",
+            "google": "Google"
+        },
+        "consent": {
+            "before": "I give my",
+            "consentLink": "consent to the processing of personal data",
+            "middle": "and confirm that I have read the",
+            "privacyLink": "personal data policy",
+            "required": "Tick the consent box to sign in"
+        }
+    },
+    "comments": {
+        "confirmDelete": {
+            "confirm": "Delete",
+            "message": "The text will be deleted permanently.",
+            "title": "Delete comment?"
+        },
+        "confirmHide": {
+            "confirm": "Hide",
+            "message": "Users will no longer see it. You can restore it at any time.",
+            "title": "Hide comment?"
+        },
+        "deletedUser": "Deleted user",
+        "deletedUserMention": "deleted user",
+        "empty": "No comments yet. Ask the first question!",
+        "errors": {
+            "delete": "Could not delete the comment",
+            "load": "Could not load comments",
+            "loadReplies": "Could not load replies",
+            "notFound": "The comment was deleted or hidden",
+            "reply": "Could not send the reply",
+            "restore": "Could not restore the comment",
+            "save": "Could not save changes",
+            "send": "Could not send the comment"
+        },
+        "form": {
+            "cancel": "Cancel",
+            "placeholder": "Write a comment…",
+            "submit": "Send",
+            "tooLong": "At most {max} characters"
+        },
+        "guestHint": "Sign in to ask a question or reply.",
+        "item": {
+            "delete": "Delete",
+            "deletedStub": "This comment was deleted",
+            "edit": "Edit",
+            "edited": "edited",
+            "hidden": "Hidden",
+            "hiddenStub": "This comment was hidden by a moderator",
+            "hide": "Hide",
+            "restore": "Restore",
+            "save": "Save"
+        },
+        "loadMore": "Show more comments",
+        "loading": "Loading comments…",
+        "login": "Sign in",
+        "moreReplies": "Show more replies ({count})",
+        "reply": "Reply",
+        "replyPlaceholder": "Your reply…",
+        "replyTo": "Reply to @{name}…",
+        "retry": "Retry",
+        "title": "Comments",
+        "toast": {
+            "deleted": "Comment deleted",
+            "hidden": "Comment hidden",
+            "restored": "Comment restored"
+        }
+    },
+    "course": {
+        "errors": {
+            "create": "Could not create the course",
+            "load": "Could not load the course",
+            "progress": "Could not load progress",
+            "update": "Could not update the course"
+        },
+        "page": {
+            "edit": "Edit course",
+            "editShort": "Edit",
+            "openMenu": "Open course menu",
+            "syllabus": "Course syllabus"
+        },
+        "progress": {
+            "continue": "Continue",
+            "stats": "Course statistics",
+            "title": "Learning progress",
+            "watched": "Watched:"
+        },
+        "sidebar": {
+            "aria": "Course lessons",
+            "empty": "Lessons are coming soon",
+            "loading": "Loading course…",
+            "unsectioned": "No section",
+            "moduleInDevelopment": "In development"
+        },
+        "syllabus": {
+            "lead": "Modules, lessons and sidebar articles: glossary, cheat sheets, algorithms and interview tasks.",
+            "loading": "Loading syllabus…",
+            "retry": "Retry",
+            "title": "Course syllabus"
+        }
+    },
+    "courseAdmin": {
+        "errors": {
+            "createSection": "Could not create the section",
+            "deleteSection": "Could not delete the section",
+            "saveChanges": "Could not save changes",
+            "saveCourse": "Could not save the course",
+            "saveRanges": "Could not save module ranges",
+            "updateSection": "Could not update the section"
+        },
+        "form": {
+            "cancel": "Cancel",
+            "create": "Create course",
+            "description": "Course description",
+            "published": "Published",
+            "saveChanges": "Save changes",
+            "title": "Course title"
+        },
+        "manage": {
+            "allLessons": "All lessons",
+            "filterAria": "Lesson filter",
+            "titleEdit": "Edit course",
+            "titleNew": "Create a new course",
+            "unsectioned": "No section ({count})"
+        },
+        "ranges": {
+            "cancel": "Cancel",
+            "empty": "Create course sections first.",
+            "from": "From lesson",
+            "hint": "A lesson’s module is computed from its number: the lesson belongs to the module whose range contains it. Ranges run back to back from lesson 1. Leave both bounds empty to stop a section from being a module.",
+            "incomplete": "Module {number}: enter both bounds or clear both to stop the section from being a module.",
+            "required": "Set a range for at least one module.",
+            "save": "Save ranges",
+            "title": "Module ranges",
+            "to": "To lesson"
+        },
+        "sectionForm": {
+            "cancel": "Cancel",
+            "name": "Section title",
+            "order": "Order (module number: 2 → “02”)",
+            "save": "Save",
+            "slug": "URL (slug)",
+            "titleEdit": "Edit course section",
+            "titleNew": "New course section"
+        },
+        "sectionList": {
+            "add": "+ Add section",
+            "cancel": "Cancel",
+            "confirmText": "The section’s categories will lose their link to it.",
+            "confirmTitle": "Delete section “{title}”?",
+            "delete": "Delete",
+            "deleteAria": "Delete: {title}",
+            "edit": "Edit",
+            "editAria": "Edit: {title}",
+            "empty": "No sections yet",
+            "title": "Navigation sections"
+        },
+        "toast": {
+            "courseCreated": "Course created",
+            "courseUpdated": "Course updated",
+            "lessonCreated": "Lesson created",
+            "lessonDeleted": "Lesson deleted",
+            "lessonUpdated": "Lesson updated",
+            "rangesReassigned": "Ranges saved; module recalculated for {count} lessons",
+            "rangesSaved": "Module ranges saved",
+            "sectionCreated": "Section created",
+            "sectionDeleted": "Section deleted",
+            "sectionUpdated": "Section updated"
+        }
+    },
+    "coverage": {
+        "articles": "Articles",
+        "caption": "Sidebar articles by course module",
+        "codes": "Codes",
+        "created": "created {created}/{total}",
+        "lessons": "Lessons",
+        "module": "Module",
+        "note": "The total counts unique course articles. An article linked to lessons from different modules is counted in each of them, so the sum across modules ({sum}) exceeds the total.",
+        "openArticle": "Open article {code}",
+        "openArticleTitled": "Open article {code} “{title}”",
+        "problems": {
+            "articlesWithoutLessons": "Coded articles without lessons: {codes}",
+            "lessonsOutsideModules": "Lessons with articles outside modules: {lessons}"
+        },
+        "total": "Total",
+        "withArticles": "With articles"
+    },
+    "curriculum": {
+        "errors": {
+            "coverage": "Could not load the course syllabus"
+        },
+        "kind": {
+            "ALGORITHM": "Algorithm",
+            "CHEATSHEET": "Cheat sheet",
+            "GLOSSARY": "Glossary",
+            "INTERVIEW_TASK": "Interview task",
+            "planned": "{label} · in progress"
+        },
+        "module": "Module {number} · {title}",
+        "ranges": {
+            "duplicateOrder": "Module order number {number} is used twice.",
+            "gap": "Lessons {from}–{to} do not belong to any module.",
+            "module": "Module {number}",
+            "notInteger": "{module}: range bounds must be integers starting from 1.",
+            "notSet": "Module ranges are not set, but the course has lessons up to {to}.",
+            "orderMismatch": "{module} (lessons {from}–{to}) comes before module {previous} but contains later lessons.",
+            "overlap": "{module}: lessons {from}–{to} already belong to another module.",
+            "reversed": "{module}: range start ({from}) is greater than its end ({to})."
+        }
+    },
+    "engagement": {
+        "commentsAria": "{count, plural, one {# comment} other {# comments}}. Go to comments",
+        "errors": {
+            "like": "Could not save your like"
+        },
+        "like": {
+            "add": "Like",
+            "adminHint": "Administrator likes are not counted in statistics",
+            "aria": "{action}. {likes}",
+            "remove": "Remove like"
+        },
+        "likes": "{count, plural, one {# like} other {# likes}}",
+        "views": "{count, plural, one {# view} other {# views}}"
+    },
+    "guards": {
+        "unsaved": {
+            "cancel": "Stay",
+            "confirm": "Leave without saving",
+            "message": "If you leave this page, your changes will be lost.",
+            "title": "Unsaved changes"
+        }
+    },
+    "lessonAdmin": {
+        "block": {
+            "content": "Content",
+            "format": "Format"
+        },
+        "errors": {
+            "create": "Could not create the lesson",
+            "delete": "Could not delete the lesson",
+            "load": "Could not load the lesson",
+            "update": "Could not update the lesson"
+        },
+        "form": {
+            "cancel": "Cancel",
+            "codeEditor": "Practice with a code editor",
+            "description": "Description",
+            "duration": "Duration (sec)",
+            "free": "Free access",
+            "module": "Module",
+            "moduleHint": "determined by the lesson number",
+            "name": "Lesson title",
+            "noRanges": "The course has no module ranges yet: the lesson will be saved without a module and get one automatically once you set the ranges.",
+            "order": "Sequence number",
+            "outOfRanges": "The number is outside module ranges — the server will not save the lesson. Extend the ranges first.",
+            "save": "Save",
+            "titleEdit": "Edit lesson",
+            "titleNew": "New lesson",
+            "video": "Video link"
+        },
+        "list": {
+            "add": "+ Add lesson",
+            "cancel": "Cancel",
+            "confirmText": "The lesson will be permanently removed from the course.",
+            "confirmTitle": "Delete lesson “{title}”?",
+            "delete": "Delete",
+            "deleteAria": "Delete: {title}",
+            "edit": "Edit",
+            "editAria": "Edit: {title}",
+            "empty": "No lessons yet",
+            "free": "Free",
+            "meta": "{minutes} min | {access}",
+            "module": "Module {number}",
+            "paid": "Paid",
+            "title": "Course lessons"
+        }
+    },
+    "navAdmin": {
+        "cancel": "Cancel",
+        "categories": {
+            "add": "+ Add category",
+            "confirmText": "The category’s articles will lose their link to it.",
+            "confirmTitle": "Delete category “{title}”?",
+            "empty": "No categories yet",
+            "title": "Navigation categories"
+        },
+        "category": {
+            "name": "Category title",
+            "section": "Parent section",
+            "sectionPlaceholder": "Choose a section",
+            "titleEdit": "Edit category",
+            "titleNew": "New category"
+        },
+        "delete": "Delete",
+        "deleteAria": "Delete: {title}",
+        "edit": "Edit",
+        "editAria": "Edit: {title}",
+        "errors": {
+            "createCategory": "Could not create the category",
+            "createSection": "Could not create the section",
+            "deleteCategory": "Could not delete the category",
+            "deleteSection": "Could not delete the section",
+            "generic": "Could not complete the action",
+            "loadTree": "Could not load navigation",
+            "updateCategory": "Could not update the category",
+            "updateSection": "Could not update the section"
+        },
+        "management": {
+            "title": "Navigation management"
+        },
+        "order": "Sort order",
+        "save": "Save",
+        "section": {
+            "name": "Section title",
+            "titleEdit": "Edit section",
+            "titleNew": "New section"
+        },
+        "sections": {
+            "add": "+ Add section",
+            "confirmText": "The section’s categories will lose their link to it.",
+            "confirmTitle": "Delete section “{title}”?",
+            "empty": "No sections yet",
+            "title": "Navigation sections"
+        },
+        "toast": {
+            "categoryCreated": "Category created",
+            "categoryDeleted": "Category deleted",
+            "categoryUpdated": "Category updated",
+            "sectionCreated": "Section created",
+            "sectionDeleted": "Section deleted",
+            "sectionUpdated": "Section updated"
+        },
+        "tree": {
+            "aria": "Article navigation",
+            "delete": "Delete",
+            "deleteArticleAria": "Delete article “{title}”",
+            "edit": "Edit",
+            "editArticleAria": "Edit article “{title}”",
+            "empty": "Articles are coming soon",
+            "loading": "Loading navigation…",
+            "retry": "Retry"
+        }
+    },
+    "newsletterAdmin": {
+        "campaigns": {
+            "empty": "No issues yet.",
+            "error": "Sending error",
+            "failed": "· not delivered {count}",
+            "meta": "{date} · sent {sent} of {total}",
+            "progress": "Sending progress",
+            "resume": "Resume sending",
+            "title": "Issues"
+        },
+        "confirm": {
+            "message": "Confirmed subscribers will receive “{subject}”: {count}. Sending cannot be cancelled.",
+            "ok": "Send to all",
+            "title": "Send the issue?"
+        },
+        "form": {
+            "body": "Text",
+            "bodyPlaceholder": "Separate paragraphs with a blank line. https://… links will become clickable.",
+            "hint": "The email is sent as plain text with clean formatting: HTML in the text is not executed. Send a test to yourself first.",
+            "sendAll": "Send to all ({count})",
+            "subject": "Email subject",
+            "subjectPlaceholder": "Module 02: Signals is open",
+            "test": "Test to myself",
+            "title": "New issue"
+        },
+        "lead": "Double opt-in subscription by email. Every email has an unsubscribe link and one-click unsubscribe in the mail client.",
+        "loadError": "Could not load the newsletter",
+        "retry": "Retry",
+        "smtpWarning": "SMTP is not configured on the server (SMTP_HOST): emails are not sent but written to the backend log. You can subscribe and start an issue, but nobody will receive anything.",
+        "status": {
+            "FAILED": "Stopped",
+            "SENDING": "Sending",
+            "SENT": "Sent"
+        },
+        "tiles": {
+            "confirmed": "Subscribers",
+            "confirmedHint": "Confirmed their address — receive issues",
+            "pending": "Awaiting confirmation",
+            "pendingHint": "Have not clicked the email link yet",
+            "unsubscribed": "Unsubscribed",
+            "unsubscribedHint": "Issues are not sent to them"
+        },
+        "title": "Newsletter",
+        "toast": {
+            "resumeError": "Could not resume the issue",
+            "resumed": "Sending resumed",
+            "startError": "Could not start the issue",
+            "started": "The issue is started — emails are sent in the background",
+            "testError": "Could not send the test email",
+            "testSent": "The test email was sent to your address"
+        }
+    },
+    "notifications": {
+        "deletedActor": "Deleted user",
+        "empty": "Replies to your comments will appear here.",
+        "errors": {
+            "load": "Could not load notifications"
+        },
+        "lessonMeta": "Lesson {number} · {title} · {time}",
+        "more": "Show more",
+        "readAll": "Mark all as read",
+        "replied": "replied to your comment",
+        "title": "Notifications",
+        "unread": "Notifications: {count} unread",
+        "unreadMark": "Unread"
+    },
+    "profile": {
+        "accountType": "Account type:"
+    },
+    "reference": {
+        "currentLesson": "You are in this lesson now",
+        "draft": "draft",
+        "drawer": {
+            "allArticles": "All reference articles, including those outside the syllabus →",
+            "backToFilter": "To course articles",
+            "backToFilterAria": "Back to the course article filter",
+            "backToList": "Back to list",
+            "backToListAria": "Back to the article list",
+            "delete": {
+                "cancel": "Cancel",
+                "confirm": "Delete",
+                "done": "Article deleted",
+                "error": "Error deleting the article",
+                "pending": "Deleting…",
+                "text": "This action cannot be undone.",
+                "title": "Delete article?"
+            },
+            "lessonNotPublished": "Lesson {number} is not published yet",
+            "loading": "Loading course articles…",
+            "nothingFound": "Nothing found.",
+            "open": "Open reference",
+            "openHint": "Reference: lesson articles and all articles",
+            "retry": "Retry",
+            "searchIn": {
+                "course": "Search the whole course",
+                "lesson": "Search this lesson",
+                "module": "Search this module"
+            },
+            "title": "Reference",
+            "dockHint": "Drag the button to the left or right edge to open the reference on that side. Keyboard: Shift + arrow keys"
+        },
+        "emptyLesson": "There are no articles for this lesson yet.",
+        "emptyModule": "There are no articles in this lesson’s module yet — they will appear as the course is released.",
+        "errors": {
+            "course": "Could not load course articles",
+            "lesson": "Could not load lesson articles"
+        },
+        "filter": {
+            "course": "Whole course",
+            "kindCount": "{label}: {count}",
+            "kindGroup": "Article type",
+            "lesson": "Lesson",
+            "lessonNumber": "Lesson {number}",
+            "module": "Module",
+            "moduleNumber": "Module {number}",
+            "reset": "Reset",
+            "scopeGroup": "Search in",
+            "searchLabel": "Search articles",
+            "searchPlaceholder": "Title or code: гл08, signal"
+        },
+        "lessonHeading": "Articles for lesson {number}",
+        "lessonsLabel": "{count, plural, one {Lesson} other {Lessons}}:",
+        "moduleFallbackHint": "Lesson {number} has no articles of its own — showing its module’s articles.",
+        "moduleHeading": "Module {number} articles · {title}",
+        "moduleHeadingPlain": "Module articles",
+        "moreLessons": "Also in lessons:",
+        "watchInLesson": "Watch in lesson {lesson}"
+    },
+    "routes": {
+        "accountSettings": "Account settings",
+        "analytics": "Analytics",
+        "certificate": "Certificate",
+        "course": "Course",
+        "editArticle": "Edit article",
+        "editCourse": "Edit course",
+        "newArticle": "New article",
+        "newCourse": "New course",
+        "newsletter": "Newsletter",
+        "newsletterConfirm": "Confirm subscription",
+        "newsletterUnsubscribe": "Unsubscribe",
+        "profile": "Profile",
+        "support": "Support",
+        "supportInbox": "Support requests",
+        "legal": {
+            "privacy": "Privacy policy",
+            "consent": "Consent to data processing",
+            "publication": "Publication consent",
+            "terms": "Terms of use",
+            "cookies": "Cookie policy"
+        }
+    },
+    "time": {
+        "hoursAgo": "{n} h ago",
+        "justNow": "just now",
+        "minutesAgo": "{n} min ago",
+        "yesterday": "yesterday"
+    },
+    "validation": {
+        "email": "Invalid email format",
+        "fallback": "Invalid value",
+        "max": "Value must be at most {n}",
+        "maxItemLength": "Each item must be at most {n, plural, one {# character} other {# characters}}",
+        "maxItems": "At most {n, plural, one {# item} other {# items}}",
+        "maxlength": "Maximum length is {n, plural, one {# character} other {# characters}}",
+        "min": "Value must be at least {n}",
+        "minlength": "Minimum length is {n, plural, one {# character} other {# characters}}",
+        "pattern": "Invalid format: lowercase Latin letters, digits, “-” and “_”",
+        "required": "This field is required",
+        "requiredSelect": "Please select an option",
+        "requiredTags": "Add at least one tag",
+        "reserved": "This name is reserved"
+    },
+    "lessonUi": {
+        "card": {
+            "articles": "Lesson articles: {codes}",
+            "completed": "Completed",
+            "paid": "Paid lesson",
+            "pending": "Coming soon"
+        },
+        "errors": {
+            "forbidden": "This lesson is available with a subscription only",
+            "load": "Could not load the lesson",
+            "progress": "Could not update progress",
+            "unauthorizedOpen": "Sign in to open the lesson",
+            "unauthorizedProgress": "Sign in to save your progress"
+        },
+        "view": {
+            "loading": "Loading lesson…",
+            "next": "Next lesson",
+            "notSelected": "No lesson selected",
+            "unknownFormat": "Unknown format",
+            "watched": "Watched"
+        },
+        "pending": {
+            "title": "Lesson in progress",
+            "text": "The lesson material is still being prepared. It will open here automatically when ready.",
+            "goTo": "Go to lesson {{title}}"
+        }
+    },
+    "likes": {
+        "title": "Liked",
+        "tabs": {
+            "aria": "What to show",
+            "lessons": "Lessons · {count}",
+            "articles": "Articles · {count}"
+        },
+        "module": "Module {number}",
+        "minutes": "{minutes} min",
+        "readingTime": "~ {minutes} min read",
+        "emptyLessons": "Tap the heart on a lesson to save it here for easy access.",
+        "emptyArticles": "Tap the heart on an article in the reference — liked articles gather here.",
+        "more": "Showing the latest {shown} of {total}",
+        "loadError": "Could not load your likes"
+    },
+    "support": {
+        "title": "Support",
+        "lead": "A question about the course, a bug on the site or a sign-in problem — write to us. The reply will appear here.",
+        "category": {
+            "QUESTION": "Course question",
+            "BUG": "Bug on the site",
+            "ACCOUNT": "Account and sign-in",
+            "OTHER": "Other"
+        },
+        "status": {
+            "OPEN": "Awaiting reply",
+            "ANSWERED": "Answered",
+            "CLOSED": "Closed"
+        },
+        "form": {
+            "title": "New request",
+            "lead": "Describe what happened: which page, which browser, what you expected to see.",
+            "category": "Topic",
+            "subject": "Summary",
+            "subjectPlaceholder": "E.g.: lesson 28 video does not play",
+            "body": "Message",
+            "bodyPlaceholder": "Tell us more…",
+            "submit": "Send",
+            "hint": "We usually reply within 1–2 business days.",
+            "limit": "You have {count, plural, one {# request} other {# requests}} awaiting a reply. Once we answer, you can send a new one.",
+            "sent": "Request sent. The reply will appear on this page",
+            "error": "Could not send the request"
+        },
+        "mine": {
+            "title": "My requests",
+            "empty": "No requests yet.",
+            "reply": "Support reply",
+            "waiting": "Awaiting a reply from support.",
+            "loadError": "Could not load requests",
+            "retry": "Retry"
+        }
+    },
+    "supportAdmin": {
+        "title": "Support requests",
+        "lead": "The reply appears in the user’s profile.",
+        "filter": {
+            "aria": "Request status",
+            "OPEN": "Awaiting reply",
+            "ANSWERED": "Answered",
+            "CLOSED": "Closed",
+            "ALL": "All"
+        },
+        "empty": "Nothing here.",
+        "loadError": "Could not load requests",
+        "retry": "Retry",
+        "reply": "Your reply",
+        "answer": "Reply",
+        "editReply": "Edit reply",
+        "close": "Close",
+        "form": {
+            "label": "Reply",
+            "placeholder": "Hello! …",
+            "send": "Send reply",
+            "cancel": "Cancel"
+        },
+        "confirm": {
+            "title": "Close the request?",
+            "message": "“{subject}” will move to closed; you won’t be able to reply to it.",
+            "ok": "Close"
+        },
+        "toast": {
+            "replied": "Reply sent to the user",
+            "repliedNoEmail": "Reply saved. The user will see it in their profile",
+            "replyError": "Could not send the reply",
+            "closed": "Request closed",
+            "closeError": "Could not close the request"
+        }
+    },
+    "cookies": {
+        "banner": {
+            "aria": "Cookie notice",
+            "text": "This site uses cookies required for signing in and, with your permission, its own visit statistics with no third-party trackers.",
+            "more": "Learn more",
+            "necessary": "Necessary only",
+            "accept": "Accept"
+        },
+        "page": {
+            "current": "Your choice in this browser:",
+            "change": "Change choice",
+            "choice": {
+                "all": "statistics allowed",
+                "necessary": "necessary cookies only",
+                "none": "not made yet"
+            }
+        }
+    },
+    "legal": {
+        "nav": "Documents"
+    }
+}

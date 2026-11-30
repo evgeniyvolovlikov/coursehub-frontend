@@ -1,0 +1,28 @@
+<!-- eslint-disable @angular-eslint/template/interactive-supports-focus -->
+<div
+    class="tabs"
+    role="tablist"
+    [attr.aria-label]="ariaLabel()"
+    (keydown)="onKeydown($event)"
+>
+    @for (item of items(); track item.id; let i = $index) {
+        @let isActive = i === activeIndex();
+        <button
+            #tabButton
+            type="button"
+            role="tab"
+            class="tabs__tab"
+            [class.tabs__tab--active]="isActive"
+            [id]="tabId(item.id)"
+            [attr.aria-selected]="isActive"
+            [attr.aria-controls]="panelId(item.id)"
+            [tabIndex]="isActive ? 0 : -1"
+            (click)="select(item.id)"
+        >
+            <span class="tabs__label">{{ item.label }}</span>
+            @if (item.hint) {
+                <span class="tabs__hint">{{ item.hint }}</span>
+            }
+        </button>
+    }
+</div>

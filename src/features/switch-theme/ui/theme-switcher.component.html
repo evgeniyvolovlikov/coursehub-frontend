@@ -1,0 +1,43 @@
+<fieldset
+    class="theme-switcher"
+    *transloco="let t; prefix: 'preferences.theme'"
+>
+    <legend class="theme-switcher__sr-only">{{ t("label") }}</legend>
+
+    <div class="theme-switcher__track">
+        @for (option of store.options; track option.value) {
+            @let isActive = store.preference() === option.value;
+            <label
+                class="theme-switcher__option"
+                [class.theme-switcher__option--active]="isActive"
+            >
+                <input
+                    class="theme-switcher__input"
+                    type="radio"
+                    [name]="groupName"
+                    [value]="option.value"
+                    [checked]="isActive"
+                    (change)="select(option.value)"
+                />
+                <app-icon
+                    [name]="option.icon"
+                    size="s"
+                />
+                <span>{{ t("options." + option.value) }}</span>
+            </label>
+        }
+    </div>
+
+    <!--
+        «Системная» без пояснения — чёрный ящик: пользователь не видит, что выбрано.
+        aria-live: при смене темы ОС текст обновится и будет объявлен.
+    -->
+    <p
+        class="theme-switcher__hint"
+        aria-live="polite"
+    >
+        @if (store.preference() === "system") {
+            {{ t("systemHint", { theme: t("current." + store.systemTheme()) }) }}
+        }
+    </p>
+</fieldset>

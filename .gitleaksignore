@@ -1,0 +1,2 @@
+# False positive: aria-keyshortcuts contains only keyboard combinations.
+06c7648bc3e093ac98d7430e416e108831c6d8fc:src/widgets/articles-drawer-sidebar/ui/articles-drawer-sidebar.component.html:generic-api-key:19

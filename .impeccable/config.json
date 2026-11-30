@@ -1,0 +1,11 @@
+{
+    "detector": {
+        "ignoreValues": [
+            {
+                "rule": "overused-font",
+                "value": "geist",
+                "reason": "Фирменный шрифт проекта: выбран осознанно"
+            }
+        ]
+    }
+}

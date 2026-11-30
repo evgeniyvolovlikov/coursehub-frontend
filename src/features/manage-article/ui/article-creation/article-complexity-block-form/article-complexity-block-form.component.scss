@@ -1,0 +1,13 @@
+@use 'media' as m;
+
+.form-row {
+    display: grid;
+    gap: var(--unit-4);
+    grid-template-columns: 1fr;
+
+    &--2-cols {
+        @include m.media-above(md) {
+            grid-template-columns: repeat(2, 1fr);
+        }
+    }
+}

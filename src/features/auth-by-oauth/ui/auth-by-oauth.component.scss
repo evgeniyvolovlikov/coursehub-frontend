@@ -1,0 +1,52 @@
+.auth-dialog {
+    &__title {
+        margin: 0;
+        color: var(--text-primary);
+        font-size: var(--font-size-xl);
+        font-weight: var(--font-weight-bold);
+    }
+
+    &__subtitle {
+        margin: var(--unit-2) 0 0;
+        color: var(--text-secondary);
+        font-size: var(--font-size-sm);
+    }
+
+    /* Согласие — до кнопок: сначала читаешь, потом входишь */
+    &__consent {
+        font-size: var(--font-size-sm);
+        line-height: 1.5;
+        margin-top: var(--unit-5);
+
+        a {
+            color: var(--text-link, inherit);
+            text-underline-offset: 0.2em;
+        }
+    }
+
+    &__hint {
+        margin: var(--unit-3) 0 0;
+        color: var(--text-secondary);
+        font-size: var(--font-size-xs, var(--font-size-sm));
+        text-align: center;
+    }
+
+    &__providers {
+        display: flex;
+        flex-direction: column;
+        gap: var(--unit-3);
+        padding: 0;
+        list-style: none;
+        margin-top: var(--unit-5);
+    }
+
+    /* Пока грузится список способов входа: высота кнопки — окно не прыгает */
+    &__state {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: var(--unit-12);
+        color: var(--text-secondary);
+        font-size: var(--font-size-sm);
+    }
+}

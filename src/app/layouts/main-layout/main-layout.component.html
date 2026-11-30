@@ -1,0 +1,22 @@
+<a
+    class="app-layout__skip-link"
+    href="#app-content"
+>
+    {{ "a11y.skipToContent" | transloco }}
+</a>
+
+<div class="app-layout">
+    <div class="app-layout__header">
+        <app-header />
+    </div>
+
+    <main
+        id="app-content"
+        class="app-layout__main"
+        tabindex="-1"
+    >
+        <div class="app-layout__container">
+            <router-outlet />
+        </div>
+    </main>
+</div>

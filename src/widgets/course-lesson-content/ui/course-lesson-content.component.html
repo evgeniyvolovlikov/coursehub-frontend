@@ -1,0 +1,107 @@
+@if (store.activeSkeleton(); as lesson) {
+    <article class="lesson-content">
+        <div class="lesson-content__main">
+            <app-lesson-header [lesson]="lesson" />
+
+            @if (!lesson.isReady && !isAdmin()) {
+                <!-- Урок ещё не содержит готового материала -->
+                <div
+                    class="lesson-content__pending"
+                    role="status"
+                >
+                    <p class="lesson-content__pending-title">{{ "lessonUi.pending.title" | transloco }}</p>
+                    <p class="lesson-content__pending-text">{{ "lessonUi.pending.text" | transloco }}</p>
+                    @if (store.nearestReadyLesson(); as ready) {
+                        <button
+                            type="button"
+                            class="lesson-content__pending-action"
+                            (click)="store.selectLesson(ready.id)"
+                        >
+                            {{
+                                "lessonUi.pending.goTo" | transloco: { title: ready.sequenceOrder + ". " + ready.title }
+                            }}
+                        </button>
+                    }
+                </div>
+            } @else {
+                @if (store.isLoading()) {
+                    <div class="lesson-content__state">{{ "lessonUi.view.loading" | transloco }}</div>
+                } @else if (store.error(); as message) {
+                    <div
+                        class="lesson-content__state lesson-content__state--error"
+                        role="alert"
+                    >
+                        {{ message }}
+                    </div>
+                } @else if (store.lessonDetail(); as detail) {
+                    @if (demoMode && !detail.videoUrl) {
+                        <app-content-placeholder kind="video" />
+                    } @else if (detail.videoUrl) {
+                        <app-video-player
+                            [src]="detail.videoUrl"
+                            [resumeKey]="lesson.id"
+                            [serverResume]="playback.serverResume()"
+                            [videoTitle]="lesson.title"
+                            (watchProgress)="onWatchProgress(lesson.id, $event)"
+                            (progress)="onVideoProgress(lesson.id, $event)"
+                            (ended)="onVideoEnded(lesson.id)"
+                        />
+                    }
+                    @if (detail.block; as block) {
+                        <app-lesson-block-text [data]="block.data" />
+                    }
+                }
+
+                <div class="lesson-content__actions">
+                    <app-engagement-bar
+                        target="LESSON"
+                        [targetId]="lesson.id"
+                        [isAuthenticated]="isAuthenticated()"
+                        [watch]="lessonWatch()"
+                        [showComments]="features.comments"
+                        [refreshToken]="engagementRefresh()"
+                        [likesDisabled]="isAdmin()"
+                        (authRequired)="openAuth()"
+                        (commentsClick)="scrollToComments()"
+                    />
+                    <app-mark-lesson-watched
+                        [isCompleted]="lesson.isCompleted === true"
+                        [pending]="store.isToggling()"
+                        (toggled)="handleWatchedToggle()"
+                    />
+                </div>
+
+                @if (store.progressError(); as message) {
+                    <p
+                        class="lesson-content__state lesson-content__state--error"
+                        role="alert"
+                    >
+                        {{ message }}
+                    </p>
+                }
+            }
+        </div>
+
+        <div class="lesson-content__next">
+            <app-lesson-navigation-controls
+                [nextLesson]="store.nextLesson()"
+                (nextLessonSelect)="store.selectLesson($event)"
+            />
+        </div>
+
+        @if (features.comments && lesson.isReady) {
+            <div
+                #comments
+                class="lesson-content__comments"
+            >
+                <app-lesson-comments
+                    [lessonId]="lesson.id"
+                    [focus]="lessonCommentFocus()"
+                    (commentsChanged)="onCommentsChanged()"
+                />
+            </div>
+        }
+    </article>
+} @else {
+    <div class="lesson-content__state">{{ "lessonUi.view.notSelected" | transloco }}</div>
+}

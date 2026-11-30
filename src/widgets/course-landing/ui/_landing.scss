@@ -1,0 +1,124 @@
+@use 'media' as m;
+
+@mixin container {
+    width: 100%;
+    max-width: var(--container-xl);
+    margin: 0 auto;
+    padding: 0 var(--unit-4);
+
+    @include m.media-above('md') {
+        padding: 0 var(--unit-6);
+    }
+}
+
+@mixin section {
+    display: block;
+    padding: var(--unit-16) 0;
+    border-top: 1px solid var(--border-light);
+    scroll-margin-top: var(--unit-4);
+
+    @include m.media-above('md') {
+        padding: calc(var(--unit-16) * 1.75) 0;
+    }
+}
+
+@mixin card {
+    padding: var(--unit-6);
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-sm);
+    background-color: var(--bg-card);
+}
+
+@mixin chip {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--unit-2);
+    padding: var(--unit-1) var(--unit-3);
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-full);
+    background: var(--bg-card);
+    color: var(--text-secondary);
+    font-family: var(--font-family-mono);
+    font-size: var(--font-size-xs);
+    line-height: var(--line-height-relaxed);
+}
+
+@mixin icon-tile($size: var(--unit-10)) {
+    display: grid;
+    width: $size;
+    height: $size;
+    border-radius: var(--radius-lg);
+    background: var(--brand-light);
+    color: var(--brand-primary);
+    place-items: center;
+}
+
+@mixin grid($cols-md: 2, $cols-lg: 3) {
+    display: grid;
+    gap: var(--unit-6);
+    grid-template-columns: minmax(0, 1fr);
+
+    @include m.media-above('md') {
+        grid-template-columns: repeat($cols-md, minmax(0, 1fr));
+    }
+
+    @include m.media-above('lg') {
+        grid-template-columns: repeat($cols-lg, minmax(0, 1fr));
+    }
+}
+
+/*
+ * Карточка-строка сетки l.grid: её части (иконка, заголовок, текст…) встают в общие
+ * строки родительской сетки (subgrid). У карточек одного ряда заголовки, тексты и
+ * нижние блоки начинаются на одной линии, даже если где-то текст длиннее.
+ * $rows — число частей карточки; $gap — отступ между частями (у родителя он свой).
+ * Без поддержки subgrid (браузеры до 2023 г.) — обычная колонка, как раньше.
+ */
+@mixin subgrid-card($rows, $gap: 0) {
+    display: flex;
+    flex-direction: column;
+    gap: $gap;
+
+    @supports (grid-template-rows: subgrid) {
+        display: grid;
+        grid-row: span $rows;
+        grid-template-rows: subgrid;
+        row-gap: $gap;
+    }
+}
+
+@mixin plain-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--unit-3);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    li {
+        display: flex;
+        align-items: flex-start;
+        gap: var(--unit-3);
+    }
+
+    app-icon {
+        flex-shrink: 0;
+        margin-top: 0.15em;
+    }
+}
+
+@mixin chevron {
+    flex-shrink: 0;
+    color: var(--text-secondary);
+    transition: transform var(--transition-base);
+    margin-left: auto;
+
+    &.is-rotated {
+        transform: rotate(180deg);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        transition: none;
+    }
+}

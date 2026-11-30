@@ -1,0 +1,84 @@
+@let key = scope();
+<section class="newsletter-page">
+    <div class="newsletter-page__card">
+        @if (demoMode) {
+            <p>{{ "demoFeatures.newsletter" | transloco }}</p>
+        }
+        @switch (state()) {
+            @case ("working") {
+                <app-loader
+                    [isGlobal]="false"
+                    [label]="key + '.working' | transloco"
+                />
+            }
+            @case ("done") {
+                <app-icon
+                    class="newsletter-page__icon newsletter-page__icon--success"
+                    name="circle-check"
+                    size="l"
+                />
+                <h1 class="newsletter-page__title">{{ key + ".doneTitle" | transloco }}</h1>
+                <p class="newsletter-page__text">{{ key + ".doneText" | transloco }}</p>
+                <a
+                    app-button
+                    color="primary"
+                    variant="filled"
+                    [routerLink]="courseLink"
+                >
+                    {{ "newsletter.toCourse" | transloco }}
+                </a>
+            }
+            @case ("invalid") {
+                <app-icon
+                    class="newsletter-page__icon"
+                    name="triangle-exclamation"
+                    size="l"
+                />
+                <h1 class="newsletter-page__title">{{ "newsletter.invalidTitle" | transloco }}</h1>
+                <p class="newsletter-page__text">{{ key + ".invalidText" | transloco }}</p>
+                <a
+                    app-button
+                    variant="outline"
+                    [routerLink]="homeLink"
+                >
+                    {{ "newsletter.toHome" | transloco }}
+                </a>
+            }
+            @case ("error") {
+                <app-icon
+                    class="newsletter-page__icon"
+                    name="triangle-exclamation"
+                    size="l"
+                />
+                <h1 class="newsletter-page__title">{{ "newsletter.errorTitle" | transloco }}</h1>
+                <p class="newsletter-page__text">{{ "newsletter.errorText" | transloco }}</p>
+                <button
+                    app-button
+                    type="button"
+                    variant="outline"
+                    (click)="retry()"
+                >
+                    {{ "newsletter.retry" | transloco }}
+                </button>
+            }
+            @default {
+                <app-icon
+                    class="newsletter-page__icon"
+                    name="envelope"
+                    size="l"
+                />
+                <h1 class="newsletter-page__title">{{ key + ".title" | transloco }}</h1>
+                <p class="newsletter-page__text">{{ key + ".text" | transloco }}</p>
+                <button
+                    app-button
+                    type="button"
+                    color="primary"
+                    variant="filled"
+                    (click)="unsubscribe()"
+                >
+                    {{ "newsletter.unsubscribe.button" | transloco }}
+                </button>
+            }
+        }
+    </div>
+</section>

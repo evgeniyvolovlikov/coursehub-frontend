@@ -1,0 +1,43 @@
+/*
+ * Круглая плавающая кнопка-иконка: «Наверх», переключатель темы.
+ * Только внешний вид — позиционирует fixed-контейнер страницы.
+ */
+@mixin floating-button {
+    display: inline-grid;
+    width: var(--unit-12);
+    height: var(--unit-12);
+    padding: 0;
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-full);
+    background: var(--bg-card);
+    color: var(--text-primary);
+    cursor: pointer;
+    transition:
+        border-color var(--transition-fast),
+        color var(--transition-fast),
+        transform var(--transition-fast);
+    box-shadow: var(--shadow-md);
+    place-items: center;
+
+    &:hover {
+        color: var(--brand-primary);
+        border-color: var(--border-focus);
+    }
+
+    &:active {
+        transform: scale(0.94);
+    }
+
+    &:focus-visible {
+        outline: var(--focus-ring-width) solid var(--border-focus);
+        outline-offset: var(--focus-ring-offset);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        transition: none;
+
+        &:active {
+            transform: none;
+        }
+    }
+}

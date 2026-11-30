@@ -1,0 +1,67 @@
+@use 'media' as m;
+
+:host {
+    display: block;
+    width: 100%;
+}
+
+.lesson-header {
+    display: block;
+    width: 100%;
+
+    &__top {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: var(--unit-4);
+        padding-bottom: var(--unit-4);
+
+        @include m.media-below('lg') {
+            gap: var(--unit-2);
+            padding-bottom: var(--unit-2);
+        }
+    }
+
+    &__title {
+        margin: 0;
+        color: var(--text-primary);
+        font-size: var(--font-size-xxl);
+        font-weight: var(--font-weight-medium);
+
+        @include m.media-below('lg') {
+            font-size: var(--font-size-lg);
+        }
+    }
+
+    &__number {
+        color: var(--text-muted);
+        font-variant-numeric: tabular-nums;
+    }
+
+    &__duration {
+        display: flex;
+        flex-shrink: 0;
+        align-items: center;
+        gap: var(--unit-2);
+        margin: 0;
+        color: var(--status-success);
+        font-size: var(--font-size-sm);
+        font-weight: var(--font-weight-medium);
+        white-space: nowrap;
+
+        @include m.media-below('lg') {
+            font-size: var(--font-size-xs);
+        }
+    }
+
+    &__description {
+        margin: 0;
+        color: var(--text-muted);
+        font-size: var(--font-size-sm);
+        line-height: var(--line-height-relaxed);
+
+        @include m.media-below('lg') {
+            font-size: var(--font-size-xs);
+        }
+    }
+}

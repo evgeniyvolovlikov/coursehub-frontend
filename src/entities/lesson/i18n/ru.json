@@ -1,0 +1,10 @@
+{
+    "duration": "{count, plural, one {# минута} few {# минуты} many {# минут} other {# минуты}}",
+    "progress": "Пройдено {completed} из {total}",
+    "markWatched": {
+        "label": "Просмотрено",
+        "aria": "Отметить урок «{title}» как просмотренный"
+    },
+    "next": "Следующий урок",
+    "paid": "Платный урок"
+}

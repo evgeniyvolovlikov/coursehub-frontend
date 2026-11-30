@@ -1,0 +1,29 @@
+:host {
+    display: inline-block;
+}
+
+.app-logo {
+    display: flex;
+    align-items: center;
+    font-family: var(--font-family-sans);
+    font-size: var(--font-size-lg);
+    line-height: var(--line-height-none);
+    letter-spacing: 0.05em;
+    transition: opacity var(--transition-fast);
+    font-weight: var(--font-weight-bold);
+    text-transform: uppercase;
+    text-decoration: none;
+
+    &:hover,
+    &:focus-visible {
+        opacity: var(--opacity-hover);
+    }
+
+    &__accent {
+        color: var(--brand-primary);
+    }
+
+    &__main {
+        color: var(--text-primary);
+    }
+}

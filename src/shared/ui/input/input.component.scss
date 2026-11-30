@@ -1,0 +1,130 @@
+@use 'field' as field;
+
+:host {
+    display: block;
+    width: 100%;
+}
+
+.app-input {
+    display: flex;
+    flex-direction: column;
+    gap: var(--unit-1);
+    width: 100%;
+
+    &__label {
+        color: var(--text-secondary);
+        font-size: var(--font-size-sm);
+        cursor: pointer;
+        font-weight: var(--font-weight-medium);
+    }
+
+    &__required-mark {
+        color: var(--status-error);
+        margin-left: var(--unit-1);
+    }
+
+    &__wrapper {
+        position: relative;
+        display: flex;
+        align-items: center;
+        width: 100%;
+    }
+
+    &__field {
+        width: 100%;
+        height: var(--unit-10);
+        padding: 0 var(--unit-3);
+        border: 1px solid var(--border-light);
+        border-radius: var(--radius-md);
+        color: var(--text-primary);
+        font-family: inherit;
+        font-size: var(--font-size-sm);
+        transition:
+            border-color var(--transition-fast),
+            background-color var(--transition-fast);
+        background-color: var(--bg-card);
+
+        &::placeholder {
+            color: var(--text-muted);
+        }
+
+        /* Фокус поля — только цвет рамки: кольцо поверх рамки давало двойной контур */
+        &:focus {
+            outline: none;
+            border-color: var(--border-focus);
+        }
+    }
+
+    &__toggle-password {
+        position: absolute;
+        right: var(--unit-3);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 0;
+        border: none;
+        background: transparent;
+        color: var(--text-muted);
+        cursor: pointer;
+
+        &:hover {
+            color: var(--text-primary);
+        }
+    }
+
+    &__error {
+        color: var(--status-error);
+        font-size: var(--font-size-xs);
+        font-weight: var(--font-weight-medium);
+    }
+
+    &--sm {
+        .app-input__label {
+            font-size: var(--font-size-xs);
+        }
+
+        .app-input__field {
+            height: var(--unit-8);
+            padding: 0 var(--unit-2);
+            font-size: var(--font-size-xs);
+        }
+    }
+
+    &--lg {
+        .app-input__label {
+            font-size: var(--font-size-base);
+        }
+
+        .app-input__field {
+            height: var(--unit-12);
+            padding: 0 var(--unit-4);
+            font-size: var(--font-size-base);
+        }
+    }
+
+    &--error {
+        .app-input__field {
+            @include field.error-underline;
+        }
+    }
+
+    &--disabled {
+        opacity: var(--opacity-disabled);
+        cursor: not-allowed;
+        pointer-events: none;
+
+        .app-input__label,
+        .app-input__field,
+        .app-input__toggle-password {
+            cursor: not-allowed;
+        }
+
+        .app-input__field {
+            background-color: var(--bg-main);
+        }
+    }
+
+    .icon {
+        display: flex;
+    }
+}

@@ -1,0 +1,131 @@
+<header class="header">
+    <div class="header__container">
+        <app-logo />
+
+        <div class="header__actions">
+            @if (!demoMode) {
+                <button
+                    app-button
+                    type="button"
+                    variant="clear"
+                    (click)="openCatalog()"
+                >
+                    {{ "marketplace.catalog" | transloco }}
+                </button>
+            }
+            @if (userStore.isAuthenticated()) {
+                <!-- Уведомления — только об ответах на комментарии: без комментариев колокольчика нет -->
+                @if (features.comments) {
+                    <app-notifications-bell />
+                }
+
+                <app-dropdown
+                    align="end"
+                    [triggerOnHover]="false"
+                >
+                    <span
+                        dropdownTrigger
+                        class="header__user"
+                    >
+                        <app-avatar
+                            [withChevron]="true"
+                            [src]="avatarUrl() ?? undefined"
+                            [name]="userName()"
+                            size="sm"
+                        />
+                    </span>
+
+                    <!-- Панель dropdown — role="menu": обёртка без роли, пункты — menuitem -->
+                    <div
+                        dropdownContent
+                        class="menu"
+                        role="none"
+                    >
+                        <button
+                            app-button
+                            type="button"
+                            role="menuitem"
+                            variant="filled"
+                            color="default"
+                            size="m"
+                            (click)="openProfile()"
+                        >
+                            <app-icon
+                                name="person-fill"
+                                size="s"
+                                aria-hidden="true"
+                            />
+                            <span>{{ "header.profile" | transloco }}</span>
+                        </button>
+
+                        @if (features.contentEditor) {
+                            <button
+                                app-button
+                                type="button"
+                                role="menuitem"
+                                variant="filled"
+                                color="default"
+                                size="m"
+                                (click)="createCourse()"
+                            >
+                                <app-icon
+                                    name="pencil-to-square"
+                                    size="s"
+                                    aria-hidden="true"
+                                />
+                                <span>{{ "header.createCourse" | transloco }}</span>
+                            </button>
+                        }
+
+                        @if (features.contentEditor && userStore.isAdmin()) {
+                            <button
+                                app-button
+                                type="button"
+                                role="menuitem"
+                                variant="filled"
+                                color="default"
+                                size="m"
+                                (click)="createArticle()"
+                            >
+                                <app-icon
+                                    name="pencil-to-square"
+                                    size="s"
+                                    aria-hidden="true"
+                                />
+                                <span>{{ "header.createArticle" | transloco }}</span>
+                            </button>
+                        }
+
+                        <button
+                            app-button
+                            type="button"
+                            role="menuitem"
+                            variant="filled"
+                            color="primary"
+                            size="m"
+                            (click)="logout()"
+                        >
+                            <app-icon
+                                name="arrow-right-from-square"
+                                size="s"
+                                aria-hidden="true"
+                            />
+                            {{ "header.logout" | transloco }}
+                        </button>
+                    </div>
+                </app-dropdown>
+            } @else {
+                <button
+                    app-button
+                    type="button"
+                    variant="filled"
+                    color="default"
+                    size="m"
+                    (click)="openAuth()"
+                >
+                    {{ "header.login" | transloco }}
+                </button>
+            }
+        </div>
+    </div>
+</header>

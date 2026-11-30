@@ -1,0 +1,87 @@
+<app-modal
+    [(isOpen)]="isOpen"
+    size="s"
+    [ariaLabel]="(demoMode ? 'auth.demo.title' : 'auth.dialog.aria') | transloco"
+>
+    <div class="auth-dialog">
+        @if (demoMode) {
+            <h2 class="auth-dialog__title">{{ "auth.demo.title" | transloco }}</h2>
+            <p class="auth-dialog__subtitle">{{ "auth.demo.subtitle" | transloco }}</p>
+            <ul class="auth-dialog__providers">
+                @for (account of demoAccounts; track account) {
+                    <li>
+                        <button
+                            app-button
+                            type="button"
+                            [disabled]="demoPending()"
+                            (click)="loginDemo(account)"
+                        >
+                            {{ "auth.demo." + account | transloco }}
+                        </button>
+                    </li>
+                }
+            </ul>
+            @if (demoFailed()) {
+                <p role="alert">{{ "auth.demo.failed" | transloco }}</p>
+            }
+        } @else {
+            <h2 class="auth-dialog__title">{{ "auth.dialog.title" | transloco }}</h2>
+            <p class="auth-dialog__subtitle">{{ "auth.dialog.subtitle" | transloco }}</p>
+
+            <div class="auth-dialog__consent">
+                <app-checkbox
+                    id="auth-consent"
+                    [(checked)]="consentGiven"
+                >
+                    {{ "auth.consent.before" | transloco }}
+                    <a
+                        [href]="consentLink"
+                        target="_blank"
+                        rel="noopener"
+                        >{{ "auth.consent.consentLink" | transloco }}</a
+                    >
+                    {{ "auth.consent.middle" | transloco }}
+                    <a
+                        [href]="privacyLink"
+                        target="_blank"
+                        rel="noopener"
+                        >{{ "auth.consent.privacyLink" | transloco }}</a
+                    >
+                </app-checkbox>
+            </div>
+
+            <ul
+                class="auth-dialog__providers"
+                [attr.aria-label]="'auth.dialog.providers' | transloco"
+            >
+                @for (config of providers(); track config.provider) {
+                    <li>
+                        <app-oauth-provider-button
+                            [config]="config"
+                            [disabled]="!consentGiven() || !!redirecting()"
+                            (clickButton)="login(config.provider)"
+                        />
+                    </li>
+                } @empty {
+                    @if (providersLoading()) {
+                        <li
+                            class="auth-dialog__state"
+                            role="status"
+                        >
+                            {{ "common.states.loading" | transloco }}
+                        </li>
+                    }
+                }
+            </ul>
+
+            @if (!consentGiven()) {
+                <p
+                    class="auth-dialog__hint"
+                    aria-live="polite"
+                >
+                    {{ "auth.consent.required" | transloco }}
+                </p>
+            }
+        }
+    </div>
+</app-modal>

@@ -1,0 +1,279 @@
+@use 'media' as m;
+@use '../../landing' as l;
+
+:host {
+    display: block;
+}
+
+.portfolio {
+    @include l.section;
+}
+
+.portfolio__container {
+    @include l.container;
+}
+
+.portfolio__grid {
+    display: grid;
+    align-items: start;
+    gap: var(--unit-12);
+    grid-template-columns: minmax(0, 1fr);
+
+    @include m.media-above('lg') {
+        grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    }
+}
+
+/* ---------- Мокап браузера ---------- */
+
+.portfolio__browser {
+    margin: 0;
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-xl);
+    background: var(--bg-main);
+    overflow: hidden;
+    box-shadow: var(--shadow-md);
+}
+
+.portfolio__browser-bar {
+    display: flex;
+    align-items: center;
+    gap: var(--unit-2);
+    padding: var(--unit-3) var(--unit-4);
+    background: var(--bg-card);
+    border-bottom: 1px solid var(--border-light);
+}
+
+.portfolio__dot {
+    width: 10px;
+    height: 10px;
+    border-radius: var(--radius-full);
+    background: var(--border-light);
+}
+
+.portfolio__url {
+    flex: 1;
+    padding: var(--unit-1) var(--unit-3);
+    border-radius: var(--radius-md);
+    background: var(--bg-main);
+    color: var(--text-secondary);
+    font-family: var(--font-family-mono);
+    font-size: var(--font-size-xs);
+    margin-left: var(--unit-3);
+}
+
+.portfolio__app {
+    display: grid;
+    min-height: 22rem;
+    grid-template-columns: minmax(0, 1fr);
+
+    @include m.media-above('md') {
+        grid-template-columns: 9.5rem minmax(0, 1fr);
+    }
+}
+
+.portfolio__app-side {
+    display: none;
+    flex-direction: column;
+    gap: var(--unit-1);
+    padding: var(--unit-4) var(--unit-3);
+    color: var(--text-secondary);
+    font-size: var(--font-size-xs);
+    border-right: 1px solid var(--border-light);
+
+    span {
+        padding: var(--unit-2) var(--unit-3);
+        border-radius: var(--radius-md);
+    }
+
+    @include m.media-above('md') {
+        display: flex;
+    }
+}
+
+.portfolio__app-nav--active {
+    background: var(--brand-light);
+    color: var(--brand-primary);
+}
+
+.portfolio__app-main {
+    padding: var(--unit-5);
+}
+
+.portfolio__app-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: var(--text-primary);
+    font-size: var(--font-size-sm);
+    margin-bottom: var(--unit-4);
+    font-weight: var(--font-weight-semibold);
+}
+
+.portfolio__app-search {
+    @include l.chip;
+
+    font-weight: var(--font-weight-regular);
+}
+
+.portfolio__app-cards {
+    display: grid;
+    gap: var(--unit-3);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.portfolio__app-card {
+    display: flex;
+    flex-direction: column;
+    gap: var(--unit-1);
+    padding: var(--unit-3);
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-lg);
+    background: var(--bg-card);
+}
+
+.portfolio__app-card-title {
+    color: var(--text-primary);
+    font-size: var(--font-size-xs);
+    font-weight: var(--font-weight-semibold);
+}
+
+.portfolio__app-card-meta {
+    color: var(--text-secondary);
+    font-family: var(--font-family-mono);
+    font-size: 0.6875rem;
+    margin-bottom: var(--unit-2);
+}
+
+.portfolio__app-card-price {
+    color: var(--brand-primary);
+    font-size: var(--font-size-xs);
+    margin-top: auto;
+    font-weight: var(--font-weight-semibold);
+}
+
+/* ---------- Описание проекта ---------- */
+
+.portfolio__info-title {
+    margin: 0 0 var(--unit-2);
+    color: var(--text-primary);
+    font-size: var(--font-size-xxl);
+}
+
+.portfolio__info-lead {
+    margin: 0 0 var(--unit-5);
+    color: var(--text-secondary);
+}
+
+.portfolio__features {
+    @include l.plain-list;
+
+    color: var(--text-primary);
+}
+
+.portfolio__check {
+    color: var(--status-success);
+}
+
+.portfolio__stack {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--unit-2);
+    margin: var(--unit-6) 0 0;
+    padding: 0;
+    list-style: none;
+
+    li {
+        @include l.chip;
+    }
+}
+
+/* ---------- Строки для резюме ---------- */
+
+.portfolio__resume {
+    /* Палитра «редактора кода»: блок тёмный в обеих темах, поэтому цвета свои,
+       а не из темы. Объявлены один раз — элементы ниже берут их по имени */
+    --resume-text: #e2e8f0;
+    --resume-title: #f8fafc;
+    --resume-muted: #94a3b8;
+    --resume-accent: #a5b4fc;
+
+    padding: var(--unit-6) var(--unit-5);
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-xl);
+
+    /* --bg-code тёмный в обеих темах: блок читается как «готовый текст из редактора» */
+    background: var(--bg-code);
+    color: var(--resume-text);
+    margin-top: var(--unit-12);
+
+    @include m.media-above('md') {
+        padding: var(--unit-8);
+    }
+}
+
+.portfolio__resume-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--unit-4);
+    margin-bottom: var(--unit-5);
+}
+
+.portfolio__resume-title {
+    margin: 0;
+    color: var(--resume-title);
+    font-size: var(--font-size-lg);
+}
+
+.portfolio__resume-file {
+    color: var(--resume-muted);
+    font-family: var(--font-family-mono);
+    font-size: var(--font-size-xs);
+}
+
+.portfolio__resume-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--unit-3);
+    margin: 0;
+    padding: 0;
+    font-family: var(--font-family-mono);
+    font-size: var(--font-size-sm);
+    line-height: var(--line-height-relaxed);
+    list-style: none;
+
+    li::before {
+        color: var(--resume-accent);
+        content: '— ';
+    }
+}
+
+.portfolio__artifacts {
+    @include l.grid(3, 3);
+
+    margin: var(--unit-6) 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.portfolio__artifact {
+    @include l.card;
+
+    display: flex;
+    flex-direction: column;
+
+    b {
+        color: var(--text-primary);
+        font-family: var(--font-family-mono);
+        font-size: var(--font-size-xxxl);
+        line-height: var(--line-height-tight);
+        font-weight: var(--font-weight-medium);
+    }
+
+    span {
+        color: var(--text-secondary);
+        font-size: var(--font-size-sm);
+    }
+}

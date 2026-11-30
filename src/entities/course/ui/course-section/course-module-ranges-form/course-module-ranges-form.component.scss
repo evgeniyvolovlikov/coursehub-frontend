@@ -1,0 +1,94 @@
+@use 'media' as m;
+
+.ranges-form {
+    display: flex;
+    flex-direction: column;
+    gap: var(--unit-3);
+
+    &__title {
+        margin: 0;
+        color: var(--text-primary);
+        font-size: var(--font-size-lg);
+        font-weight: var(--font-weight-bold);
+    }
+
+    &__hint {
+        margin: 0;
+        color: var(--text-secondary);
+        font-size: var(--font-size-sm);
+        line-height: var(--line-height-normal);
+    }
+
+    &__rows {
+        display: flex;
+        flex-direction: column;
+        gap: var(--unit-2);
+        max-height: 50vh;
+        overflow-y: auto;
+    }
+
+    &__row {
+        display: grid;
+        align-items: end;
+        gap: var(--unit-3);
+        grid-template-columns: minmax(0, 1fr) 120px 120px;
+
+        @include m.media-below('sm') {
+            grid-template-columns: 1fr 1fr;
+
+            .ranges-form__module {
+                grid-column: 1 / -1;
+            }
+        }
+    }
+
+    &__module {
+        color: var(--text-primary);
+        font-size: var(--font-size-sm);
+        padding-bottom: var(--unit-2);
+        font-weight: var(--font-weight-medium);
+    }
+
+    &__number {
+        color: var(--text-muted);
+        font-family: var(--font-family-mono);
+        margin-right: var(--unit-1);
+    }
+
+    &__empty {
+        margin: 0;
+        color: var(--text-secondary);
+    }
+
+    &__problems,
+    &__error {
+        margin: 0;
+        padding: var(--unit-3) var(--unit-3) var(--unit-3) var(--unit-6);
+        border-radius: var(--radius-md);
+        font-size: var(--font-size-sm);
+    }
+
+    &__problems {
+        color: var(--status-warning);
+        background-color: var(--status-warning-bg);
+    }
+
+    &__error {
+        color: var(--status-error);
+        background-color: var(--status-error-bg);
+    }
+
+    &__actions {
+        display: flex;
+        justify-content: flex-end;
+        gap: var(--unit-2);
+
+        @include m.media-below('sm') {
+            flex-direction: column-reverse;
+
+            button {
+                width: 100%;
+            }
+        }
+    }
+}

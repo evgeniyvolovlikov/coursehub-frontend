@@ -1,0 +1,23 @@
+<div class="section-manager">
+    <app-section-list
+        [sections]="sections()"
+        [selectedSectionId]="selectedSectionId()"
+        [isMutating]="isMutating()"
+        (addSection)="openCreateModal()"
+        (sectionSelect)="sectionSelect.emit($event)"
+        (requestEdit)="requestEdit.emit($event)"
+        (deleteSection)="deleteSection.emit($event)"
+    />
+
+    <app-section-form-modal
+        [sectionToEdit]="sectionToEdit()"
+        [isMutating]="isMutating()"
+        [error]="error()"
+        [isOpen]="isModalOpen()"
+        [nextOrder]="nextOrder()"
+        (isOpenChange)="onModalOpenChange($event)"
+        (createSection)="createSection.emit($event)"
+        (updateSection)="updateSection.emit($event)"
+        (cancelEdit)="cancelEdit.emit()"
+    />
+</div>

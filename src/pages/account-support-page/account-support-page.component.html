@@ -1,0 +1,77 @@
+<section class="account-support">
+    @if (demoMode) {
+        <p role="status">{{ "demoFeatures.local" | transloco }}</p>
+    }
+    <header class="account-support__header">
+        <h1 class="account-support__title">{{ "support.title" | transloco }}</h1>
+        <p class="account-support__lead">{{ "support.lead" | transloco }}</p>
+    </header>
+
+    <app-contact-support-form
+        [limitReached]="limitReached()"
+        (created)="onCreated($event)"
+    />
+
+    <section
+        class="account-support__history"
+        [attr.aria-busy]="loading() || null"
+    >
+        <h2 class="account-support__subtitle">{{ "support.mine.title" | transloco }}</h2>
+
+        @if (error(); as message) {
+            <div
+                class="account-support__state"
+                role="alert"
+            >
+                <p>{{ message }}</p>
+                <button
+                    app-button
+                    type="button"
+                    variant="outline"
+                    size="s"
+                    (click)="retry()"
+                >
+                    {{ "support.mine.retry" | transloco }}
+                </button>
+            </div>
+        } @else if (tickets(); as list) {
+            @if (list.length === 0) {
+                <p class="account-support__empty">{{ "support.mine.empty" | transloco }}</p>
+            } @else {
+                <ul class="account-support__tickets">
+                    @for (ticket of list; track ticket.id) {
+                        <li class="account-support__ticket">
+                            <div class="account-support__ticket-head">
+                                <strong class="account-support__ticket-subject">{{ ticket.subject }}</strong>
+                                <span
+                                    class="account-support__status"
+                                    [attr.data-status]="ticket.status"
+                                    >{{ statusLabelKey[ticket.status] | transloco }}</span
+                                >
+                            </div>
+                            <p class="account-support__meta">
+                                #{{ ticket.number }} · {{ categoryLabelKey[ticket.category] | transloco }} ·
+                                {{ formatDate(ticket.createdAt) }}
+                            </p>
+                            <p class="account-support__body">{{ ticket.body }}</p>
+
+                            @if (ticket.reply) {
+                                <div class="account-support__reply">
+                                    <p class="account-support__reply-label">
+                                        {{ "support.mine.reply" | transloco }}
+                                        @if (ticket.repliedAt) {
+                                            · {{ formatDate(ticket.repliedAt) }}
+                                        }
+                                    </p>
+                                    <p class="account-support__body">{{ ticket.reply }}</p>
+                                </div>
+                            } @else if (ticket.status === "OPEN") {
+                                <p class="account-support__waiting">{{ "support.mine.waiting" | transloco }}</p>
+                            }
+                        </li>
+                    }
+                </ul>
+            }
+        }
+    </section>
+</section>

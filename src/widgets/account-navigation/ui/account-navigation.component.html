@@ -1,0 +1,23 @@
+<nav
+    class="account-nav"
+    [attr.aria-label]="'a11y.accountSections' | transloco"
+>
+    @for (item of items(); track item.path) {
+        <a
+            [routerLink]="item.path"
+            routerLinkActive="is-active"
+            [attr.aria-current]="rla.isActive ? 'page' : null"
+            class="account-nav__link"
+            #rla="routerLinkActive"
+        >
+            @if (item.icon) {
+                <app-icon
+                    [name]="item.icon"
+                    class="account-nav__icon"
+                    aria-hidden="true"
+                />
+            }
+            <span class="account-nav__label">{{ item.label | transloco }}</span>
+        </a>
+    }
+</nav>

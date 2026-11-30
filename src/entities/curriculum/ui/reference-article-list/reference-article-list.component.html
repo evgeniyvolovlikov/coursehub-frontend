@@ -1,0 +1,67 @@
+<div class="article-list">
+    @for (group of groups(); track group.module?.id ?? "all") {
+        <section
+            class="article-list__group"
+            [attr.aria-label]="
+                group.module
+                    ? ('curriculum.module' | transloco: { number: group.module.number, title: group.module.title })
+                    : null
+            "
+        >
+            @if (group.module; as module) {
+                <h3 class="article-list__module">
+                    <span class="article-list__module-number">{{ module.number }}</span>
+                    {{ module.title }}
+                </h3>
+            }
+
+            <ul class="article-list__items">
+                @for (article of group.items; track article.id) {
+                    <li class="article-list__item">
+                        <button
+                            type="button"
+                            class="article-list__article"
+                            [class.article-list__article--selected]="article.id === selectedArticleId()"
+                            [attr.aria-current]="article.id === selectedArticleId() ? 'true' : null"
+                            (click)="articleSelect.emit(article.id)"
+                        >
+                            <app-article-code-badge
+                                [code]="article.code"
+                                [kind]="article.kind"
+                                [planned]="isPlanned(article)"
+                            />
+                            <span class="article-list__title">{{ article.title }}</span>
+                            @if (isPlanned(article)) {
+                                <span class="article-list__draft">{{ "reference.draft" | transloco }}</span>
+                            }
+                        </button>
+
+                        <div class="article-list__lessons">
+                            <span class="article-list__lessons-label">
+                                {{ "reference.lessonsLabel" | transloco: { count: article.lessons.length } }}
+                            </span>
+                            @for (lesson of article.lessons; track lesson) {
+                                @if (lesson === currentLessonNumber()) {
+                                    <span
+                                        class="article-list__lesson article-list__lesson--current"
+                                        [attr.title]="'reference.currentLesson' | transloco"
+                                        >{{ lesson }}</span
+                                    >
+                                } @else {
+                                    <button
+                                        type="button"
+                                        class="article-list__lesson"
+                                        [attr.aria-label]="'reference.watchInLesson' | transloco: { lesson }"
+                                        (click)="lessonSelect.emit(lesson)"
+                                    >
+                                        {{ lesson }}
+                                    </button>
+                                }
+                            }
+                        </div>
+                    </li>
+                }
+            </ul>
+        </section>
+    }
+</div>

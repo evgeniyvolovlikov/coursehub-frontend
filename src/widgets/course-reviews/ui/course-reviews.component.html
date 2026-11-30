@@ -1,0 +1,78 @@
+<app-modal
+    [(isOpen)]="isOpen"
+    size="xl"
+    [ariaLabel]="'reviews.section.eyebrow' | transloco"
+>
+    <div class="course-reviews">
+        <h2 class="course-reviews__title">{{ "reviews.section.heading" | transloco }}</h2>
+        <p class="course-reviews__lead">{{ "reviews.section.lead" | transloco }}</p>
+
+        <div class="course-reviews__layout">
+            <div class="course-reviews__aside">
+                @if (store.summary(); as summary) {
+                    @if (summary.count > 0) {
+                        <app-review-summary
+                            [summary]="summary"
+                            [filter]="store.ratingFilter()"
+                            (filterChange)="store.setRatingFilter($event)"
+                        />
+                    } @else {
+                        <p class="course-reviews__state">{{ "reviews.summary.empty" | transloco }}</p>
+                    }
+                }
+                <app-leave-review />
+            </div>
+
+            <div class="course-reviews__feed">
+                @if (store.isLoading() && !store.summary()) {
+                    <p class="course-reviews__state">{{ "common.states.loading" | transloco }}</p>
+                } @else if (store.error() && store.items().length === 0) {
+                    <div
+                        class="course-reviews__state course-reviews__state--error"
+                        role="alert"
+                    >
+                        {{ "reviews.list.loadError" | transloco }}
+                        <button
+                            app-button
+                            type="button"
+                            variant="clear"
+                            size="s"
+                            (click)="retry()"
+                        >
+                            {{ "reviews.list.retry" | transloco }}
+                        </button>
+                    </div>
+                } @else if (store.items().length === 0 && store.ratingFilter()) {
+                    <p class="course-reviews__state">{{ "reviews.list.empty" | transloco }}</p>
+                }
+
+                <ul class="course-reviews__list">
+                    @for (review of store.items(); track review.id) {
+                        <li>
+                            <app-review-item
+                                [review]="review"
+                                [busy]="store.isBusy(review.id)"
+                                (hideRequested)="moderate(review, true)"
+                                (restoreRequested)="moderate(review, false)"
+                            />
+                        </li>
+                    }
+                </ul>
+
+                @if (store.hasMore()) {
+                    <button
+                        app-button
+                        type="button"
+                        variant="outline"
+                        size="s"
+                        class="course-reviews__more"
+                        [loading]="store.isLoadingMore()"
+                        (click)="store.loadMore()"
+                    >
+                        {{ "reviews.list.more" | transloco }}
+                    </button>
+                }
+            </div>
+        </div>
+    </div>
+</app-modal>

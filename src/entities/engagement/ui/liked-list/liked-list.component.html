@@ -1,0 +1,117 @@
+<app-card>
+    <div class="liked-list__header">
+        <app-icon
+            name="heart"
+            aria-hidden="true"
+        />
+        <h3 class="liked-list__title">{{ "likes.title" | transloco }}</h3>
+    </div>
+
+    @if (likes()) {
+        <app-tabs
+            #tabs
+            class="liked-list__tabs"
+            [items]="tabItems()"
+            [(value)]="activeTab"
+            [ariaLabel]="'likes.tabs.aria' | transloco"
+        />
+
+        <div
+            role="tabpanel"
+            class="liked-list__panel"
+            tabindex="0"
+            [id]="tabs.panelId(activeTab())"
+            [attr.aria-labelledby]="tabs.tabId(activeTab())"
+        >
+            @if (activeTab() === "lessons") {
+                @if (lessonRows().length > 0) {
+                    <ul class="liked-list__items">
+                        @for (row of lessonRows(); track row.item.id) {
+                            <li class="liked-list__item">
+                                <app-icon
+                                    class="liked-list__kind"
+                                    name="play-fill"
+                                    size="s"
+                                    aria-hidden="true"
+                                />
+                                <a
+                                    class="liked-list__link"
+                                    [routerLink]="row.link"
+                                    [queryParams]="row.query"
+                                >
+                                    <span class="liked-list__name">{{ row.item.number }}. {{ row.item.title }}</span>
+                                    <span class="liked-list__meta">
+                                        @if (row.item.moduleNumber; as moduleNumber) {
+                                            {{ "likes.module" | transloco: { number: moduleNumber } }} ·
+                                        }
+                                        {{ "likes.minutes" | transloco: { minutes: row.minutes } }} ·
+                                        {{ row.item.courseTitle }}
+                                    </span>
+                                </a>
+                                <app-icon
+                                    name="arrow-right"
+                                    size="s"
+                                    aria-hidden="true"
+                                />
+                            </li>
+                        }
+                    </ul>
+                } @else {
+                    <p class="liked-list__state">{{ "likes.emptyLessons" | transloco }}</p>
+                }
+            } @else {
+                @if (articleRows().length > 0) {
+                    <ul class="liked-list__items">
+                        @for (row of articleRows(); track row.item.id) {
+                            <li class="liked-list__item">
+                                @if (row.badge; as badge) {
+                                    <app-article-code-badge
+                                        class="liked-list__kind"
+                                        [code]="badge.code"
+                                        [kind]="badge.kind"
+                                    />
+                                } @else {
+                                    <app-icon
+                                        class="liked-list__kind"
+                                        name="book-open"
+                                        size="s"
+                                        aria-hidden="true"
+                                    />
+                                }
+                                <a
+                                    class="liked-list__link"
+                                    [routerLink]="row.link"
+                                >
+                                    <span class="liked-list__name">{{ row.item.title }}</span>
+                                    <span class="liked-list__meta">
+                                        {{ "likes.readingTime" | transloco: { minutes: row.item.readingTimeMinutes } }}
+                                    </span>
+                                </a>
+                                <app-icon
+                                    name="arrow-right"
+                                    size="s"
+                                    aria-hidden="true"
+                                />
+                            </li>
+                        }
+                    </ul>
+                } @else {
+                    <p class="liked-list__state">{{ "likes.emptyArticles" | transloco }}</p>
+                }
+            }
+
+            @if (truncated(); as counts) {
+                <p class="liked-list__more">{{ "likes.more" | transloco: counts }}</p>
+            }
+        </div>
+    } @else if (error(); as message) {
+        <p
+            class="liked-list__state"
+            role="alert"
+        >
+            {{ message }}
+        </p>
+    } @else if (loading()) {
+        <p class="liked-list__state">{{ "common.states.loading" | transloco }}</p>
+    }
+</app-card>

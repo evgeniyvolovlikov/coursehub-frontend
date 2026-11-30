@@ -1,0 +1,92 @@
+/*
+ * Темы оформления. Подключается в index.scss ПОСЛЕ tokens: переопределяет только цвета,
+ * размеры/отступы/шрифты остаются в _tokens.scss.
+ *
+ * Компоненты не содержат захардкоженных цветов — всё через токены, поэтому
+ * тёмная тема = переопределение токенов, без правок в компонентах.
+ * Контраст тёмной палитры проверен по WCAG 2.2 AA (≥ 4.5:1 для текста):
+ *   text-primary 11.9 · text-secondary 5.7 · text-muted 4.6 · brand-primary 4.9 (на --bg-card)
+ */
+
+:root {
+    color-scheme: light;
+
+    /*
+     * Текст на заливках бренда/статусов. Новые токены: раньше кнопки использовали
+     * --text-on-dark, но этот же токен красит текст на тёмных поверхностях (код, шапка),
+     * и в тёмной теме его нельзя сделать тёмным — белый на светлом индиго давал ~3:1.
+     */
+    --brand-on-primary: #fff;
+    --status-on-error: #fff;
+    --status-on-success: #fff;
+}
+
+:root[data-theme='dark'] {
+    color-scheme: dark;
+
+    /* --- ФОНЫ --- */
+    --bg-main: #0f172a;
+    --bg-card: #1e293b;
+    --bg-code: #020617;
+
+    /* --- ТЕКСТ --- */
+    --text-primary: #e2e8f0;
+    --text-secondary: #94a3b8;
+
+    /* Светлее, чем «зеркальный» #64748b: тот давал 3:1 на карточке — ниже AA */
+    --text-muted: #8391a7;
+    --text-on-dark: #f8fafc;
+    --text-light: #fff;
+
+    /* --- БРЕНД: на тёмном фоне индиго светлее, иначе ссылки и акценты нечитаемы --- */
+    --brand-primary: #818cf8;
+    --brand-hover: #a5b4fc;
+    --brand-light: rgb(129 140 248 / 16%);
+    --brand-on-primary: #0f172a;
+
+    /* Заливка кнопок: тёмный текст на светлом индиго — 6:1. Акцентный текст на --brand-light — 5.7:1 */
+    --brand-fill: #818cf8;
+    --brand-fill-hover: #a5b4fc;
+    --brand-strong: #a5b4fc;
+
+    /* --- СТАТУСЫ: светлые оттенки для текста, полупрозрачные подложки --- */
+    --status-success: #34d399;
+    --status-success-bg: rgb(16 185 129 / 14%);
+    --status-error: #f87171;
+    --status-error-bg: rgb(239 68 68 / 14%);
+    --status-warning: #fbbf24;
+    --status-warning-bg: rgb(245 158 11 / 14%);
+    --status-on-error: #0f172a;
+    --status-on-success: #0f172a;
+
+    /* --- ГРАНИЦЫ --- */
+    --border-light: #334155;
+    --border-focus: #818cf8;
+
+    /* --- ТЕНИ: на тёмном фоне тень должна быть плотнее, иначе её не видно --- */
+    --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 40%);
+    --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 45%), 0 2px 4px -1px rgb(0 0 0 / 30%);
+
+    /* --- ОВЕРЛЕИ --- */
+    --overlay-backdrop: rgb(0 0 0 / 60%);
+    --overlay-backdrop-light: rgb(0 0 0 / 40%);
+    --overlay-light: rgb(15 23 42 / 75%);
+    --overlay-dark: rgb(2 6 23 / 80%);
+
+    /* --- ФОКУС --- */
+    --focus-ring: 0 0 0 4px rgb(129 140 248 / 30%);
+    --focus-ring-soft: 0 0 0 3px rgb(129 140 248 / 25%);
+
+    /* --- КОД --- */
+    --bg-code-header: rgb(255 255 255 / 4%);
+    --border-code-header: rgb(226 232 240 / 12%);
+}
+
+/* ThemeStore ставит класс на один кадр смены темы: без «переливания» каждого элемента */
+.theme-switching,
+.theme-switching *,
+.theme-switching *::before,
+.theme-switching *::after {
+    /* stylelint-disable-next-line declaration-no-important */
+    transition: none !important;
+}

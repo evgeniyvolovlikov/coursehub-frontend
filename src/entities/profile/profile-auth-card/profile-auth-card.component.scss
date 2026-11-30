@@ -1,0 +1,84 @@
+@use 'media' as m;
+
+:host {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    gap: var(--unit-4);
+    width: 100%;
+    text-align: left;
+    padding-top: var(--unit-4);
+    background-color: transparent;
+
+    @include m.media-above('md') {
+        gap: var(--unit-5);
+        padding: var(--unit-16) 0 var(--unit-4) 0;
+    }
+}
+
+.avatar {
+    display: flex;
+    flex-shrink: 0;
+    justify-content: center;
+    align-items: center;
+    width: 4.5rem;
+    height: 4.5rem;
+    border-radius: var(--radius-full);
+    color: var(--brand-on-primary);
+    font-size: var(--font-size-xl);
+    overflow: hidden;
+    background-color: var(--brand-fill);
+    font-weight: var(--font-weight-medium);
+
+    @include m.media-above('md') {
+        width: 5rem;
+        height: 5rem;
+        font-size: var(--font-size-xxl);
+    }
+
+    &__img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+}
+
+/* min-width: 0 — иначе flex-элемент не уже своего текста, и длинное имя вылезает за экран */
+.info {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: var(--unit-1);
+    min-width: 0;
+}
+
+.name {
+    margin: 0;
+    color: var(--text-primary);
+    font-size: var(--font-size-xxl);
+
+    /* 1.15, а не 1: имя в две строки не слипается, диакритика не налезает на строку выше */
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    font-weight: var(--font-weight-medium);
+
+    /* Логин без пробелов (до 29 символов) переносится, а не растягивает страницу */
+    overflow-wrap: anywhere;
+
+    @include m.media-above('md') {
+        font-size: var(--font-size-xxxl);
+    }
+}
+
+.account-type {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--unit-1);
+    margin: 0;
+    color: var(--text-secondary);
+    font-size: var(--font-size-sm);
+    line-height: var(--line-height-normal);
+    font-weight: var(--font-weight-regular);
+}

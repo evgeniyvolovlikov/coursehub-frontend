@@ -1,0 +1,32 @@
+<section class="article-content">
+    <div class="article-content__hero">
+        @if (article().coverImage; as cover) {
+            <app-cover-image
+                [src]="cover.url"
+                [alt]="cover.alt"
+                [priority]="true"
+            />
+        } @else {
+            <app-cover-image
+                [src]="null"
+                [alt]="'article.coverAlt' | transloco"
+                [priority]="true"
+            />
+        }
+    </div>
+
+    <article class="article-content__main">
+        <app-article-header [article]="article()" />
+
+        <hr
+            class="article-content__divider"
+            aria-hidden="true"
+        />
+
+        <div class="article-content__blocks">
+            @for (block of blocks(); track block.key) {
+                <app-article-block-renderer [block]="block" />
+            }
+        </div>
+    </article>
+</section>

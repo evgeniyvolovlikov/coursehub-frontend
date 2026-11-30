@@ -1,0 +1,133 @@
+<div class="course-page">
+    <div class="course-page__header">
+        @if (canEditContent()) {
+            <button
+                app-button
+                type="button"
+                variant="fab"
+                class="course-page__edit"
+                (click)="onEditCourse()"
+                [attr.aria-label]="'course.page.edit' | transloco"
+                [attr.title]="'course.page.editShort' | transloco"
+            >
+                <app-icon
+                    name="pencil-to-square"
+                    size="l"
+                />
+            </button>
+        }
+
+        <button
+            app-button
+            type="button"
+            variant="outline"
+            size="s"
+            class="course-page__overview"
+            (click)="openOverview()"
+            aria-haspopup="dialog"
+        >
+            <app-icon
+                name="list-check"
+                size="s"
+                aria-hidden="true"
+            />
+            {{ "course.page.syllabus" | transloco }}
+        </button>
+
+        @if (features.reviews) {
+            <button
+                app-button
+                type="button"
+                variant="outline"
+                size="s"
+                class="course-page__reviews"
+                (click)="openReviews()"
+                aria-haspopup="dialog"
+            >
+                <app-icon
+                    name="star"
+                    size="s"
+                    aria-hidden="true"
+                />
+                {{ "reviews.section.eyebrow" | transloco }}
+            </button>
+        }
+
+        @if (continueLesson(); as next) {
+            <button
+                app-button
+                type="button"
+                color="primary"
+                size="s"
+                class="course-page__continue"
+                (click)="openContinue()"
+                [attr.title]="next.title"
+            >
+                <app-icon
+                    name="play-fill"
+                    size="s"
+                    aria-hidden="true"
+                />
+                {{ "playback.continue" | transloco: { number: next.sequenceOrder } }}
+            </button>
+        }
+
+        <button
+            app-button
+            type="button"
+            variant="filled"
+            class="course-page__burger"
+            (click)="toggleMobileMenu()"
+            [attr.aria-expanded]="isMobileMenuOpen()"
+            aria-controls="course-mobile-menu"
+            [attr.aria-label]="'course.page.openMenu' | transloco"
+        >
+            <app-icon
+                name="bars"
+                size="l"
+            />
+        </button>
+    </div>
+
+    <app-sidebar-layout>
+        <div
+            sidebar
+            class="course-page__sidebar-content"
+        >
+            <app-course-sidebar-content />
+        </div>
+        <div>
+            @if (features.certificates) {
+                <app-claim-certificate [courseSlug]="slug()" />
+            }
+            <app-course-lesson-content [commentFocus]="commentFocus()" />
+        </div>
+    </app-sidebar-layout>
+
+    <app-drawer
+        [(isOpen)]="isMobileMenuOpen"
+        [showCloseBtn]="true"
+    >
+        <div
+            class="course-page__mobile-menu"
+            id="course-mobile-menu"
+        >
+            <app-course-sidebar-content />
+        </div>
+    </app-drawer>
+
+    <app-articles-drawer-sidebar />
+
+    <app-course-syllabus-overview
+        [courseSlug]="slug()"
+        [(isOpen)]="isOverviewOpen"
+        (articleSelect)="openArticle($event)"
+    />
+
+    @if (features.reviews) {
+        <app-course-reviews
+            [courseSlug]="slug()"
+            [(isOpen)]="isReviewsOpen"
+        />
+    }
+</div>

@@ -1,0 +1,200 @@
+@use 'media' as m;
+@use '../../landing' as l;
+
+:host {
+    display: block;
+}
+
+.benefits {
+    @include l.section;
+}
+
+.benefits__container {
+    @include l.container;
+}
+
+.benefits__grid {
+    @include l.grid(2, 3);
+
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+/* Карточка — сам li (а не app-card внутри): так её части встают в общие строки сетки */
+.benefits__card {
+    @include l.card;
+    @include l.subgrid-card(2);
+}
+
+.benefits__head {
+    display: flex;
+    align-items: center;
+    gap: var(--unit-3);
+    margin-bottom: var(--unit-2);
+}
+
+.benefits__icon {
+    flex-shrink: 0;
+    color: var(--brand-strong);
+}
+
+.benefits__title {
+    margin: 0;
+    color: var(--text-primary);
+    font-size: var(--font-size-lg);
+}
+
+.benefits__text {
+    margin: 0;
+    color: var(--text-secondary);
+    font-size: var(--font-size-sm);
+    line-height: var(--line-height-relaxed);
+}
+
+.benefits__table-box {
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-md);
+    background: var(--bg-card);
+    margin-top: var(--unit-14);
+    overflow-x: auto;
+
+    &:focus-visible {
+        outline: var(--focus-ring-width) solid var(--border-focus);
+        outline-offset: var(--focus-ring-offset);
+    }
+}
+
+.benefits__table {
+    width: 100%;
+    min-width: 40rem;
+    font-size: var(--font-size-sm);
+    border-collapse: collapse;
+
+    th,
+    td {
+        padding: var(--unit-4) var(--unit-6);
+        text-align: left;
+        border-bottom: 1px solid var(--border-light);
+        vertical-align: top;
+    }
+
+    tbody tr:last-child > * {
+        border-bottom: 0;
+    }
+
+    thead th {
+        background: var(--bg-main);
+        color: var(--text-secondary);
+        font-family: var(--font-family-mono);
+        font-size: var(--font-size-xs);
+        letter-spacing: var(--letter-spacing-wide);
+        font-weight: var(--font-weight-medium);
+        text-transform: uppercase;
+    }
+
+    tbody th {
+        width: 22%;
+        color: var(--text-primary);
+        font-weight: var(--font-weight-semibold);
+    }
+
+    td {
+        color: var(--text-secondary);
+    }
+}
+
+/* Колонка «Этот курс» — акцентная подложка, текст основного цвета */
+.benefits__table .benefits__ours {
+    background: var(--brand-light);
+    color: var(--text-primary);
+}
+
+.benefits__table thead .benefits__ours {
+    color: var(--brand-primary);
+}
+
+/*
+ * Узкий экран: каждая строка — карточка «критерий → разрозненные видео → этот курс».
+ * Заголовок колонки берётся из data-label, шапка таблицы скрыта визуально,
+ * но остаётся для экранных дикторов (caption + th scope="row").
+ */
+@include m.media-below('md') {
+    .benefits__table-box {
+        border: 0;
+        background: transparent;
+        overflow-x: visible;
+    }
+
+    .benefits__table {
+        display: block;
+        min-width: 0;
+
+        thead {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            overflow: hidden;
+            clip-path: inset(50%);
+            white-space: nowrap;
+        }
+
+        tbody {
+            display: flex;
+            flex-direction: column;
+            gap: var(--unit-3);
+        }
+
+        tr {
+            display: block;
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-md);
+            background: var(--bg-card);
+            overflow: hidden;
+        }
+
+        th,
+        td {
+            display: block;
+            padding: var(--unit-3) var(--unit-4);
+        }
+
+        tbody th {
+            width: auto;
+        }
+
+        /* Внутренние разделители карточки; рамку снаружи даёт сама карточка */
+        tbody tr:last-child > * {
+            border-bottom: 1px solid var(--border-light);
+        }
+
+        tbody tr > :last-child {
+            border-bottom: 0;
+        }
+
+        td::before {
+            display: block;
+            color: var(--text-muted);
+            font-family: var(--font-family-mono);
+            font-size: var(--font-size-xs);
+            letter-spacing: var(--letter-spacing-wide);
+            content: attr(data-label);
+            margin-bottom: var(--unit-1);
+            text-transform: uppercase;
+        }
+
+        td.benefits__ours::before {
+            color: var(--brand-primary);
+        }
+    }
+}
+
+.benefits__sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}

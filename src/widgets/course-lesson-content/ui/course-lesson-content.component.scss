@@ -1,0 +1,111 @@
+@use 'media' as m;
+
+:host {
+    display: block;
+    width: 100%;
+}
+
+.lesson-content {
+    display: flex;
+    flex-direction: column;
+    gap: var(--unit-4);
+    height: 100%;
+
+    @include m.media-below('lg') {
+        gap: var(--unit-4);
+    }
+
+    &__main {
+        display: flex;
+        flex-direction: column;
+        gap: var(--unit-6);
+        padding: var(--unit-8);
+        border: 1px solid var(--border-light);
+        border-radius: var(--radius-md);
+        font-family: var(--font-family-sans);
+        background-color: var(--bg-card);
+
+        @include m.media-below('lg') {
+            gap: var(--unit-4);
+            padding: var(--unit-4);
+        }
+    }
+
+    &__state {
+        margin: 0;
+        color: var(--text-muted);
+        font-size: var(--font-size-sm);
+
+        &--error {
+            color: var(--status-error);
+        }
+    }
+
+    /* Слева — просмотры и «нравится», справа — «Отметить просмотренным» */
+    &__actions {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: center;
+        gap: var(--unit-3);
+    }
+
+    /* Отдельная карточка под уроком; scroll-margin — чтобы шапка не перекрыла заголовок */
+    &__comments {
+        padding: var(--unit-8);
+        border: 1px solid var(--border-light);
+        border-radius: var(--radius-md);
+        background-color: var(--bg-card);
+        scroll-margin-top: var(--unit-16);
+
+        @include m.media-below('lg') {
+            padding: var(--unit-4);
+        }
+    }
+
+    &__next {
+        display: flex;
+        justify-content: flex-end;
+    }
+}
+
+.lesson-content__pending {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--unit-2);
+    padding: var(--unit-6) var(--unit-4);
+    border: 1px dashed var(--border-color, currentColor);
+    border-radius: var(--radius-md, 8px);
+    background: var(--surface-secondary, transparent);
+
+    &-title {
+        margin: 0;
+        color: var(--text-primary);
+        font-size: var(--font-size-lg);
+        font-weight: var(--font-weight-bold);
+    }
+
+    &-text {
+        margin: 0;
+        color: var(--text-muted);
+        font-size: var(--font-size-sm);
+        line-height: var(--line-height-normal);
+    }
+
+    &-action {
+        padding: var(--unit-2) var(--unit-3);
+        border: none;
+        border-radius: var(--radius-sm, 4px);
+        background: var(--brand-primary);
+        color: var(--text-on-brand, #fff);
+        font: inherit;
+        font-size: var(--font-size-sm);
+        cursor: pointer;
+
+        &:focus-visible {
+            outline: 2px solid var(--brand-primary);
+            outline-offset: 2px;
+        }
+    }
+}

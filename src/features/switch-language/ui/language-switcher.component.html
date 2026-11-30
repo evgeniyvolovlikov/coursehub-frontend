@@ -1,0 +1,80 @@
+<!-- impeccable-disable broken-image -- src задаётся Angular-биндингом [src]/[ngSrc], статический анализ его не видит -->
+<ng-container *transloco="let t">
+    <app-dropdown
+        #dropdown
+        class="language-switcher"
+        align="end"
+        [ariaLabel]="t('language.label')"
+    >
+        <!--
+            Кнопку-триггер (role="button", Enter/Space, aria-expanded) рисует dropdown,
+            её доступное имя берётся из содержимого: скрытый текст «Язык интерфейса: Русский».
+            Видимое «RU» скрыто от скринридера, чтобы не читалось дважды.
+        -->
+        <span
+            dropdownTrigger
+            class="language-switcher__trigger"
+            [class.language-switcher__trigger--busy]="store.isSwitching()"
+        >
+            <span class="language-switcher__sr-only"> {{ t("language.label") }}: {{ store.current().label }} </span>
+            <img
+                class="language-switcher__flag"
+                [src]="store.current().flagUrl"
+                alt=""
+                width="20"
+                height="15"
+            />
+            <span
+                class="language-switcher__code"
+                aria-hidden="true"
+            >
+                {{ store.current().shortLabel }}
+            </span>
+            <app-icon
+                class="language-switcher__chevron"
+                name="chevron-down"
+                size="s"
+            />
+        </span>
+
+        <ul
+            dropdownContent
+            class="language-switcher__menu"
+            role="none"
+            (keydown)="onMenuKeydown($event)"
+        >
+            @for (option of store.options; track option.code) {
+                @let isActive = option.code === store.lang();
+                <li role="none">
+                    <button
+                        type="button"
+                        role="menuitemradio"
+                        class="language-switcher__item"
+                        [class.language-switcher__item--active]="isActive"
+                        [attr.aria-checked]="isActive"
+                        [attr.lang]="option.code"
+                        [disabled]="store.isSwitching()"
+                        (click)="select(option.code, dropdown)"
+                    >
+                        <img
+                            class="language-switcher__flag"
+                            [src]="option.flagUrl"
+                            alt=""
+                            width="20"
+                            height="15"
+                            loading="lazy"
+                        />
+                        <span class="language-switcher__label">{{ option.label }}</span>
+                        @if (isActive) {
+                            <app-icon
+                                class="language-switcher__check"
+                                name="check"
+                                size="s"
+                            />
+                        }
+                    </button>
+                </li>
+            }
+        </ul>
+    </app-dropdown>
+</ng-container>

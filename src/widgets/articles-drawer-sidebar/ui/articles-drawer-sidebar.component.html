@@ -1,0 +1,268 @@
+<!--
+    Кнопку можно перетащить по экрану: отпущенная, она прилипает к левому или правому
+    краю, и справочник открывается с той же стороны (выбор запоминается в браузере).
+-->
+<div
+    class="draw-sidebar"
+    [appDragDock]="dock.dock()"
+    (dockChange)="dock.set($event)"
+>
+    <button
+        app-button
+        type="button"
+        variant="fab"
+        size="xl"
+        color="primary"
+        (click)="toggleArticlesOpen()"
+        [attr.aria-label]="'reference.drawer.open' | transloco"
+        [attr.title]="('reference.drawer.openHint' | transloco) + '. ' + ('reference.drawer.dockHint' | transloco)"
+        aria-keyshortcuts="Shift+ArrowLeft Shift+ArrowRight Shift+ArrowUp Shift+ArrowDown"
+    >
+        <span
+            class="draw-sidebar__content"
+            aria-hidden="true"
+        >
+            <app-icon
+                name="book-open"
+                size="m"
+            />
+            <span>A-Z</span>
+        </span>
+    </button>
+</div>
+
+<app-drawer
+    [(isOpen)]="isArticlesOpen"
+    [side]="dock.dock().side"
+    [closeBtnPosition]="dock.dock().side"
+>
+    <div
+        class="drawer-inner-content__title"
+        drawer-header
+    >
+        {{ "reference.drawer.title" | transloco }}
+    </div>
+
+    <div class="drawer-inner-content">
+        <div
+            class="drawer-inner-content__panel drawer-inner-content__panel--nav"
+            [class.drawer-inner-content__panel--shifted]="!!selectedArticleId()"
+        >
+            <div class="drawer-inner-content__scroll-wrapper">
+                @if (isFilterMode()) {
+                    @if (store.isLoading()) {
+                        <p
+                            class="drawer-inner-content__state"
+                            role="status"
+                        >
+                            {{ "reference.drawer.loading" | transloco }}
+                        </p>
+                    } @else if (store.error(); as message) {
+                        <div
+                            class="drawer-inner-content__state drawer-inner-content__state--error"
+                            role="alert"
+                        >
+                            <p>{{ message }}</p>
+                            <button
+                                app-button
+                                type="button"
+                                variant="outline"
+                                size="s"
+                                (click)="store.refresh()"
+                            >
+                                {{ "reference.drawer.retry" | transloco }}
+                            </button>
+                        </div>
+                    } @else if (store.result(); as result) {
+                        <app-reference-filter-bar
+                            class="drawer-inner-content__filter"
+                            [filter]="store.filter()"
+                            [shownScope]="result.scope"
+                            [scopes]="store.scopes()"
+                            [kindCounts]="result.kindCounts"
+                            [lessonNumber]="store.lessonNumber()"
+                            [module]="store.context().module"
+                            (filterChange)="onFilterChange($event)"
+                        />
+
+                        @if (result.fallbackToModule) {
+                            <p class="drawer-inner-content__hint">
+                                {{ "reference.moduleFallbackHint" | transloco: { number: store.lessonNumber() } }}
+                            </p>
+                        }
+
+                        @if (result.total) {
+                            <app-reference-article-list
+                                [groups]="result.groups"
+                                [currentLessonNumber]="store.lessonNumber()"
+                                [selectedArticleId]="selectedArticleId()"
+                                (articleSelect)="onArticleSelected($event)"
+                                (lessonSelect)="onLessonNumberSelected($event)"
+                            />
+                        } @else {
+                            <div
+                                class="drawer-inner-content__state"
+                                aria-live="polite"
+                            >
+                                <p>{{ "reference.drawer.nothingFound" | transloco }}</p>
+                                @if (widerLabel(); as label) {
+                                    <button
+                                        app-button
+                                        type="button"
+                                        variant="outline"
+                                        size="s"
+                                        class="drawer-inner-content__widen"
+                                        (click)="widenScope()"
+                                    >
+                                        {{ label }}
+                                    </button>
+                                }
+                            </div>
+                        }
+                    }
+
+                    <button
+                        type="button"
+                        class="drawer-inner-content__tree-link"
+                        (click)="showTree.set(true)"
+                    >
+                        {{ "reference.drawer.allArticles" | transloco }}
+                    </button>
+                } @else {
+                    @if (store.hasCourseContext()) {
+                        <button
+                            app-button
+                            type="button"
+                            variant="clear"
+                            size="m"
+                            class="drawer-inner-content__back"
+                            (click)="showTree.set(false)"
+                            [attr.aria-label]="'reference.drawer.backToFilterAria' | transloco"
+                        >
+                            <div class="back">
+                                <app-icon
+                                    aria-hidden="true"
+                                    name="arrow-left"
+                                    size="m"
+                                />
+                                {{ "reference.drawer.backToFilter" | transloco }}
+                            </div>
+                        </button>
+                    }
+
+                    <app-article-navigation
+                        [selectedId]="selectedArticleId()"
+                        [isAdmin]="canEditContent()"
+                        (articleSelected)="onArticleSelected($event)"
+                        (editArticle)="onEditArticle($event)"
+                        (deleteArticle)="requestDeleteArticle($event)"
+                    />
+                }
+            </div>
+        </div>
+
+        <div
+            class="drawer-inner-content__panel drawer-inner-content__panel--article"
+            [class.drawer-inner-content__panel--active]="!!selectedArticleId()"
+        >
+            <div class="drawer-inner-content__scroll-wrapper">
+                @if (selectedArticleId(); as id) {
+                    <div class="drawer-inner-content__article-bar">
+                        <button
+                            app-button
+                            type="button"
+                            variant="clear"
+                            size="m"
+                            class="drawer-inner-content__back"
+                            (click)="backToNavigation()"
+                            [attr.aria-label]="'reference.drawer.backToListAria' | transloco"
+                        >
+                            <div class="back">
+                                <app-icon
+                                    aria-hidden="true"
+                                    name="arrow-left"
+                                    size="m"
+                                />
+                                {{ "reference.drawer.backToList" | transloco }}
+                            </div>
+                        </button>
+
+                        @if (canEditContent()) {
+                            <button
+                                app-button
+                                type="button"
+                                variant="outline"
+                                size="s"
+                                (click)="onEditArticle(id)"
+                            >
+                                <div class="back">
+                                    <app-icon
+                                        aria-hidden="true"
+                                        name="pencil-to-square"
+                                        size="s"
+                                    />
+                                    {{ "navAdmin.tree.edit" | transloco }}
+                                </div>
+                            </button>
+                        }
+                    </div>
+
+                    <app-article-view
+                        [articleId]="id"
+                        (lessonSelect)="onArticleLessonSelected($event)"
+                    >
+                        <app-engagement-bar
+                            articleActions
+                            target="ARTICLE"
+                            [targetId]="id"
+                            [isAuthenticated]="isAuthenticated()"
+                            [recordViewOnOpen]="true"
+                            [likesDisabled]="isAdmin()"
+                            (authRequired)="openAuth()"
+                        />
+                    </app-article-view>
+                }
+            </div>
+        </div>
+    </div>
+</app-drawer>
+
+@if (deleteTargetId(); as targetId) {
+    <app-modal
+        [isOpen]="true"
+        size="xs"
+        [ariaLabel]="'reference.drawer.delete.title' | transloco"
+        (isOpenChange)="!$event && cancelDelete()"
+    >
+        <div class="delete-confirm">
+            <p class="delete-confirm__title">{{ "reference.drawer.delete.title" | transloco }}</p>
+            <p class="delete-confirm__text">{{ "reference.drawer.delete.text" | transloco }}</p>
+
+            <div class="delete-confirm__actions">
+                <button
+                    app-button
+                    type="button"
+                    variant="outline"
+                    [disabled]="isDeleting()"
+                    (click)="cancelDelete()"
+                >
+                    {{ "reference.drawer.delete.cancel" | transloco }}
+                </button>
+                <button
+                    app-button
+                    type="button"
+                    variant="filled"
+                    color="error"
+                    [disabled]="isDeleting()"
+                    (click)="confirmDelete()"
+                >
+                    @if (!isDeleting()) {
+                        <span>{{ "reference.drawer.delete.confirm" | transloco }}</span>
+                    } @else {
+                        <span>{{ "reference.drawer.delete.pending" | transloco }}</span>
+                    }
+                </button>
+            </div>
+        </div>
+    </app-modal>
+}

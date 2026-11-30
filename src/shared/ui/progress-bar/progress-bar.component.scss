@@ -1,0 +1,32 @@
+.progress-bar {
+    display: flex;
+    align-items: center;
+    gap: var(--unit-2);
+
+    &__container {
+        width: 100%;
+        height: var(--track-height);
+        border-radius: var(--radius-full);
+        overflow: hidden;
+        background-color: var(--border-light);
+    }
+
+    &__fill {
+        height: 100%;
+        transition: width var(--transition-base);
+        background-color: var(--brand-primary);
+    }
+
+    &__text {
+        min-width: 3ch; // «100%» не прыгает при анимации
+        color: var(--text-primary);
+        font-size: var(--font-size-sm);
+        font-weight: var(--font-weight-medium);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .progress-bar__fill {
+        transition: none;
+    }
+}

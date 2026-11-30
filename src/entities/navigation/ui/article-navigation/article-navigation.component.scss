@@ -1,0 +1,122 @@
+:host {
+    display: block;
+    width: 100%;
+}
+
+.article-nav {
+    display: flex;
+    flex-direction: column;
+    gap: var(--unit-6);
+
+    &__state {
+        margin: 0;
+        padding: var(--unit-4);
+        color: var(--text-muted);
+        font-size: var(--font-size-sm);
+
+        &--error {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: var(--unit-3);
+        }
+    }
+
+    &__state-text {
+        margin: 0;
+    }
+
+    &__section {
+        display: flex;
+        flex-direction: column;
+        gap: var(--unit-1);
+    }
+
+    &__section-title {
+        margin: 0 0 var(--unit-2) 0;
+        color: var(--text-muted);
+        font-size: var(--font-size-sm);
+        letter-spacing: 0.05em;
+        font-weight: var(--font-weight-bold);
+        text-transform: uppercase;
+    }
+
+    &__categories,
+    &__list {
+        display: flex;
+        flex-direction: column;
+        gap: var(--unit-2);
+        margin: 0;
+        padding: 0;
+        list-style: none;
+    }
+
+    &__list {
+        gap: var(--unit-1);
+    }
+
+    &__list-item {
+        display: block;
+    }
+
+    &__item-row {
+        display: flex;
+        align-items: center;
+        gap: var(--unit-1);
+        width: 100%;
+        border-radius: var(--radius-sm);
+        transition: background-color var(--transition-fast);
+    }
+
+    &__actions {
+        display: flex;
+        flex-shrink: 0;
+        align-items: center;
+        gap: var(--unit-1);
+        transition: opacity var(--transition-fast);
+
+        button {
+            padding: 0;
+        }
+    }
+
+    /*
+     * Была <a app-link variant="secondary"> — стили ссылки переносим на кнопку явно:
+     * цвета и hover повторяют app-link--secondary, reset.scss уже обнулил фон/рамку кнопки.
+     */
+    &__link {
+        display: flex;
+        flex: 1;
+        justify-content: space-between;
+        align-items: center;
+        gap: var(--unit-2);
+        width: 100%;
+        min-width: 0;
+        padding: var(--unit-1) var(--unit-2);
+        border-radius: var(--radius-sm);
+        color: var(--text-muted);
+        text-align: left;
+        cursor: pointer;
+        transition: color var(--transition-fast);
+        font-weight: var(--font-weight-medium);
+
+        &:hover {
+            color: var(--text-primary);
+        }
+
+        &:focus-visible {
+            outline: var(--focus-ring-width) solid var(--border-focus);
+            outline-offset: var(--focus-ring-offset);
+        }
+
+        &.is-selected {
+            color: var(--brand-primary);
+            background-color: var(--brand-light);
+        }
+    }
+
+    &__link-text {
+        font-size: var(--font-size-sm);
+        line-height: var(--line-height-tight);
+    }
+}

@@ -1,0 +1,19 @@
+<div
+    class="loader-backdrop"
+    [class.is-global]="isGlobal()"
+>
+    <div
+        class="loader-container"
+        role="status"
+        aria-live="polite"
+    >
+        <div
+            class="spinner"
+            aria-hidden="true"
+        ></div>
+
+        @if (label()) {
+            <span class="loader-label">{{ label() }}</span>
+        }
+    </div>
+</div>

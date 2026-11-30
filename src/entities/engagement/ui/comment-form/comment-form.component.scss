@@ -1,0 +1,33 @@
+:host {
+    display: block;
+}
+
+.comment-form {
+    display: flex;
+    flex-direction: column;
+    gap: var(--unit-2);
+
+    &__footer {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: center;
+        gap: var(--unit-3);
+    }
+
+    &__counter {
+        color: var(--text-muted);
+        font-size: var(--font-size-xs);
+        font-variant-numeric: tabular-nums;
+
+        &--over {
+            color: var(--status-error);
+        }
+    }
+
+    &__actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--unit-2);
+    }
+}

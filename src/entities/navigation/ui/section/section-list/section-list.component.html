@@ -1,0 +1,99 @@
+<div class="section-list">
+    <div class="section-list__header">
+        <h3>{{ "navAdmin.sections.title" | transloco }}</h3>
+        <button
+            app-button
+            type="button"
+            variant="outline"
+            size="m"
+            [disabled]="isMutating()"
+            (click)="addSection.emit()"
+        >
+            {{ "navAdmin.sections.add" | transloco }}
+        </button>
+    </div>
+
+    <div class="section-list__items">
+        @for (section of sections(); track section.id) {
+            <div
+                class="nav-item-card"
+                [class.nav-item-card--active]="section.id === selectedSectionId()"
+            >
+                <div class="nav-item-card__main">
+                    <span class="nav-item-card__order">#{{ section.orderIndex }}</span>
+                    <button
+                        type="button"
+                        class="nav-item-card__title-btn"
+                        (click)="sectionSelect.emit(section.id)"
+                    >
+                        <span class="nav-item-card__title">{{ section.title }}</span>
+                    </button>
+                </div>
+                <div class="nav-item-card__right">
+                    <div class="nav-item-card__actions">
+                        <button
+                            app-button
+                            type="button"
+                            variant="filled"
+                            size="s"
+                            [disabled]="isMutating()"
+                            (click)="requestEdit.emit(section)"
+                        >
+                            {{ "navAdmin.edit" | transloco }}
+                        </button>
+                        <button
+                            app-button
+                            type="button"
+                            variant="filled"
+                            color="error"
+                            size="s"
+                            [disabled]="isMutating()"
+                            (click)="requestDeleteSection(section)"
+                        >
+                            {{ "navAdmin.delete" | transloco }}
+                        </button>
+                    </div>
+                </div>
+            </div>
+        } @empty {
+            <p class="empty-text">{{ "navAdmin.sections.empty" | transloco }}</p>
+        }
+    </div>
+</div>
+
+@if (deletingSection(); as target) {
+    <app-modal
+        [isOpen]="true"
+        size="s"
+        [ariaLabel]="'navAdmin.sections.confirmTitle' | transloco: { title: target.title }"
+        (isOpenChange)="!$event && cancelDeleteSection()"
+    >
+        <div class="delete-confirm">
+            <p class="delete-confirm__title">
+                {{ "navAdmin.sections.confirmTitle" | transloco: { title: target.title } }}
+            </p>
+            <p class="delete-confirm__text">{{ "navAdmin.sections.confirmText" | transloco }}</p>
+            <div class="delete-confirm__actions">
+                <button
+                    app-button
+                    type="button"
+                    variant="outline"
+                    [disabled]="isMutating()"
+                    (click)="cancelDeleteSection()"
+                >
+                    {{ "navAdmin.cancel" | transloco }}
+                </button>
+                <button
+                    app-button
+                    type="button"
+                    variant="filled"
+                    color="error"
+                    [disabled]="isMutating()"
+                    (click)="confirmDeleteSection()"
+                >
+                    {{ "navAdmin.delete" | transloco }}
+                </button>
+            </div>
+        </div>
+    </app-modal>
+}

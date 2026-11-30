@@ -1,0 +1,121 @@
+@use 'field' as field;
+
+:host {
+    display: block;
+    width: 100%;
+}
+
+.app-tags-input {
+    display: flex;
+    flex-direction: column;
+    gap: var(--unit-1);
+
+    &__label {
+        color: var(--text-secondary);
+        font-size: var(--font-size-sm);
+        font-weight: var(--font-weight-medium);
+    }
+
+    &__container {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: var(--unit-2);
+        width: 100%;
+        min-height: var(--unit-10);
+        padding: var(--unit-1) var(--unit-2);
+        border: 1px solid var(--border-light);
+        border-radius: var(--radius-md);
+        cursor: text;
+        transition:
+            border-color var(--transition-fast),
+            box-shadow var(--transition-fast);
+        background-color: var(--bg-card);
+
+        &:focus-within {
+            border-color: var(--border-focus);
+        }
+
+        &--disabled {
+            opacity: var(--opacity-disabled);
+            cursor: not-allowed;
+            background-color: var(--bg-main);
+        }
+    }
+
+    &__tag {
+        display: inline-flex;
+        align-items: center;
+        gap: var(--unit-1);
+        padding: var(--unit-1) var(--unit-2);
+        border: 1px solid var(--border-light);
+        border-radius: var(--radius-sm);
+        color: var(--text-primary);
+        font-size: var(--font-size-sm);
+        background-color: var(--bg-main);
+    }
+
+    &__remove {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        width: var(--unit-4);
+        height: var(--unit-4);
+        padding: 0;
+        border: none;
+        background: transparent;
+        color: var(--text-muted);
+        cursor: pointer;
+        transition: color var(--transition-fast);
+
+        svg {
+            width: 100%;
+            height: 100%;
+        }
+
+        &:hover,
+        &:focus-visible {
+            color: var(--status-error);
+        }
+
+        &:disabled {
+            cursor: not-allowed;
+        }
+    }
+
+    &__field {
+        flex: 1 1 var(--unit-10);
+        min-width: var(--unit-10);
+        padding: var(--unit-1) 0;
+        border: none;
+        background: transparent;
+        color: var(--text-primary);
+        font-family: inherit;
+        font-size: var(--font-size-base);
+        outline: none;
+
+        &::placeholder {
+            color: var(--text-muted);
+        }
+
+        &:disabled {
+            cursor: not-allowed;
+        }
+    }
+
+    &__required-mark {
+        color: var(--status-error);
+        margin-left: var(--unit-1);
+    }
+
+    &__error {
+        color: var(--status-error);
+        font-size: var(--font-size-xs);
+        font-weight: var(--font-weight-medium);
+    }
+
+    /* Контейнер с тегами — «поле»: фокус у вложенного input, поэтому в миксине есть :focus-within */
+    &--error &__container {
+        @include field.error-underline;
+    }
+}

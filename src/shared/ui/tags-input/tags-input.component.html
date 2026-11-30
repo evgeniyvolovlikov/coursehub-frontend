@@ -1,0 +1,81 @@
+<div
+    class="app-tags-input"
+    [class.app-tags-input--error]="showError()"
+>
+    @if (label()) {
+        <label
+            [for]="id()"
+            class="app-tags-input__label"
+        >
+            {{ label() }}
+            @if (isRequired()) {
+                <span
+                    class="app-tags-input__required-mark"
+                    aria-hidden="true"
+                    >*</span
+                >
+            }
+        </label>
+    }
+    <div
+        class="app-tags-input__container"
+        [class.app-tags-input__container--disabled]="isDisabled()"
+        [class.app-tags-input__container--error]="showError()"
+    >
+        @for (tag of tags(); track tag; let i = $index) {
+            <span class="app-tags-input__tag">
+                <span class="app-tags-input__tag-text">{{ tag }}</span>
+                <button
+                    type="button"
+                    class="app-tags-input__remove"
+                    [disabled]="isDisabled()"
+                    (click)="removeTag(i)"
+                    [attr.aria-label]="'a11y.removeTag' | transloco: { tag }"
+                >
+                    <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true"
+                    >
+                        <line
+                            x1="18"
+                            y1="6"
+                            x2="6"
+                            y2="18"
+                        ></line>
+                        <line
+                            x1="6"
+                            y1="6"
+                            x2="18"
+                            y2="18"
+                        ></line>
+                    </svg>
+                </button>
+            </span>
+        }
+        <input
+            [id]="id()"
+            type="text"
+            class="app-tags-input__field"
+            [placeholder]="tags().length === 0 ? placeholder() : ''"
+            [disabled]="isDisabled()"
+            [attr.aria-required]="isRequired() || null"
+            [attr.aria-invalid]="showError() || null"
+            [attr.aria-describedby]="errorText() ? id() + '-error' : null"
+            (keydown)="onFieldKeydown($event)"
+            (blur)="onFieldBlur($event)"
+        />
+    </div>
+    @if (errorText()) {
+        <span
+            class="app-tags-input__error"
+            [id]="id() + '-error'"
+            >{{ errorText() }}</span
+        >
+    }
+</div>

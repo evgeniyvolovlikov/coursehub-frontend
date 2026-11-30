@@ -1,0 +1,127 @@
+@use 'media' as m;
+
+:host {
+    display: block;
+    width: 100%;
+
+    /* Высота сайдбара = высота экрана минус отступы родителя */
+    height: calc(100dvh - var(--unit-8));
+
+    @include m.media-below('lg') {
+        height: calc(100dvh - var(--unit-4));
+    }
+}
+
+.sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: var(--unit-4);
+    height: 100%;
+    overflow: hidden; /* скроллится только список уроков, не вся колонка */
+
+    @include m.media-below('lg') {
+        gap: var(--unit-2);
+    }
+
+    &__state {
+        margin: 0;
+        color: var(--text-muted);
+        font-size: var(--font-size-sm);
+
+        &--error {
+            color: var(--status-error);
+        }
+    }
+}
+
+app-course-progress {
+    flex-shrink: 0;
+}
+
+/*
+ * position: relative — абсолютно позиционированные потомки (скрытый текст для
+ * скринридеров) обрезаются и прокручиваются вместе со списком, а не растягивают страницу
+ */
+.lessons-container {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+    gap: var(--unit-2);
+    min-height: 0;
+    padding: var(--unit-4) 0;
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-md);
+
+    // margin-bottom: var(--unit-8);
+    background-color: var(--bg-card);
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: var(--text-muted) transparent;
+
+    @include m.media-below('lg') {
+        border: unset;
+        border-radius: unset;
+        background-color: unset;
+    }
+
+    &::-webkit-scrollbar {
+        width: var(--unit-1);
+    }
+
+    &::-webkit-scrollbar-thumb {
+        border-radius: var(--radius-full);
+        background-color: var(--text-muted);
+
+        &:hover {
+            background-color: var(--text-secondary);
+        }
+    }
+}
+
+.section-title {
+    flex-shrink: 0;
+    margin: 0;
+    padding: 0 var(--unit-4);
+    color: var(--text-primary);
+    font-size: var(--font-size-base);
+    text-align: left;
+    font-weight: var(--font-weight-bold);
+
+    &__number {
+        color: var(--text-muted);
+        font-family: var(--font-family-mono);
+        margin-right: var(--unit-1);
+        font-weight: var(--font-weight-semibold);
+    }
+}
+
+.lessons-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--unit-1);
+    width: 100%;
+    margin: 0;
+    padding: 0 var(--unit-4);
+    list-style: none;
+}
+
+.empty-state {
+    margin: 0;
+    padding: 0 var(--unit-4);
+    color: var(--text-muted);
+    font-size: var(--font-size-sm);
+}
+
+.section-title__badge {
+    display: inline-block;
+    padding: 0 var(--unit-1);
+    border: 1px solid var(--border-color, currentColor);
+    border-radius: var(--radius-sm, 4px);
+    color: var(--text-muted);
+    font-size: var(--font-size-xs);
+    margin-left: var(--unit-1);
+    font-weight: var(--font-weight-normal, 400);
+    vertical-align: middle;
+    white-space: nowrap;
+}

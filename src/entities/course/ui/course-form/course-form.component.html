@@ -1,0 +1,51 @@
+<form
+    [formGroup]="form()"
+    (ngSubmit)="onSubmit()"
+    class="course-form"
+>
+    <app-input
+        formControlName="title"
+        [label]="'courseAdmin.form.title' | transloco"
+    />
+    <app-input
+        formControlName="slug"
+        label="Slug (URL)"
+    />
+    <app-textarea
+        formControlName="description"
+        [label]="'courseAdmin.form.description' | transloco"
+        [rows]="4"
+    />
+
+    <app-input
+        formControlName="priceRub"
+        [label]="'marketplace.priceRub' | transloco"
+        placeholder="1990,00"
+    />
+    <p>{{ "marketplace.priceHint" | transloco }}</p>
+
+    @if (canPublish()) {
+        <app-checkbox formControlName="isPublished">{{ "courseAdmin.form.published" | transloco }}</app-checkbox>
+    } @else {
+        <p>{{ "marketplace.publicationHint" | transloco }}</p>
+    }
+
+    <div class="course-form__actions mt-4">
+        <button
+            app-button
+            type="submit"
+            variant="filled"
+            [disabled]="form().invalid || isSubmitting()"
+        >
+            {{ (isEditMode() ? "courseAdmin.form.saveChanges" : "courseAdmin.form.create") | transloco }}
+        </button>
+        <button
+            app-button
+            type="button"
+            variant="outline"
+            (click)="cancel.emit()"
+        >
+            {{ "courseAdmin.form.cancel" | transloco }}
+        </button>
+    </div>
+</form>

@@ -1,0 +1,22 @@
+<div
+    class="callout-box"
+    [attr.data-variant]="data().noteType"
+>
+    <div
+        class="callout-box__icon"
+        aria-hidden="true"
+    >
+        @switch (data().noteType) {
+            @case ("WARNING") {
+                <app-icon [name]="'triangle-exclamation-fill'" />
+            }
+            @case ("ERROR") {
+                <app-icon [name]="'circle-xmark-fill'" />
+            }
+            @default {
+                <app-icon [name]="'circle-info-fill'" />
+            }
+        }
+    </div>
+    <div class="callout-box__content">{{ data().text }}</div>
+</div>

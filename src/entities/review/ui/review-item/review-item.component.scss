@@ -1,0 +1,120 @@
+:host {
+    display: block;
+}
+
+.review-item {
+    display: flex;
+    flex-direction: column;
+    gap: var(--unit-2);
+    height: 100%;
+    padding: var(--unit-5);
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-md);
+    background-color: var(--bg-card);
+
+    &--hidden {
+        opacity: 0.75;
+        border-style: dashed;
+    }
+
+    /* На модерации: виден только автору и админу */
+    &--pending {
+        border-style: dashed;
+    }
+
+    &__header {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: var(--unit-2) var(--unit-3);
+        font-size: var(--font-size-sm);
+    }
+
+    &__author {
+        display: inline-flex;
+        align-items: center;
+        gap: var(--unit-2);
+        min-width: 0;
+        color: var(--text-primary);
+        font-weight: var(--font-weight-semibold);
+    }
+
+    &__photo {
+        flex-shrink: 0;
+        width: 1.5rem;
+        height: 1.5rem;
+        border-radius: var(--radius-full);
+        object-fit: cover;
+
+        &--initial {
+            display: inline-grid;
+            color: var(--brand-on-primary);
+            font-size: var(--font-size-xs);
+            background-color: var(--brand-fill);
+            font-weight: var(--font-weight-bold);
+            place-items: center;
+            user-select: none;
+        }
+    }
+
+    /* Логин без пробелов (до 29 символов) переносится, а не выталкивает дату */
+    &__name {
+        min-width: 0;
+        overflow-wrap: anywhere;
+    }
+
+    &__meta {
+        color: var(--text-muted);
+        font-size: var(--font-size-xs);
+    }
+
+    &__badge {
+        padding: 0 var(--unit-2);
+        border-radius: var(--radius-full);
+        color: var(--status-warning);
+        font-size: var(--font-size-xs);
+        background-color: var(--status-warning-bg);
+    }
+
+    /* Переносы строк из текста сохраняются; HTML не интерпретируется */
+    &__body {
+        margin: 0;
+        color: var(--text-primary);
+        line-height: var(--line-height-relaxed);
+        white-space: pre-line;
+        overflow-wrap: anywhere;
+    }
+
+    &__actions {
+        display: flex;
+        gap: var(--unit-3);
+        margin-top: auto;
+    }
+
+    &__action {
+        padding: 0;
+        border: none;
+        background: none;
+        color: var(--text-secondary);
+        font-size: var(--font-size-sm);
+        cursor: pointer;
+
+        &:hover:not(:disabled) {
+            color: var(--brand-primary);
+        }
+
+        &:focus-visible {
+            outline: var(--focus-ring-width) solid var(--border-focus);
+            outline-offset: var(--focus-ring-offset);
+        }
+
+        &:disabled {
+            opacity: 0.5;
+            cursor: default;
+        }
+
+        &--danger:hover:not(:disabled) {
+            color: var(--status-error);
+        }
+    }
+}

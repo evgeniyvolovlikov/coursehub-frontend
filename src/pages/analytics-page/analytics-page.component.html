@@ -1,0 +1,204 @@
+<section class="analytics-page">
+    <header class="analytics-page__header">
+        <div>
+            <h1 class="analytics-page__title">{{ "analytics.page.title" | transloco }}</h1>
+            @if (rangeLabel(); as range) {
+                <p class="analytics-page__range">{{ "analytics.page.range" | transloco: { range } }}</p>
+            }
+        </div>
+        <div
+            class="analytics-page__periods"
+            role="group"
+            [attr.aria-label]="'analytics.page.periods' | transloco"
+        >
+            @for (days of periods; track days) {
+                <button
+                    app-button
+                    type="button"
+                    size="s"
+                    [variant]="period() === days ? 'filled' : 'outline'"
+                    [color]="period() === days ? 'primary' : 'default'"
+                    [attr.aria-pressed]="period() === days"
+                    (click)="period.set(days)"
+                >
+                    {{ "analytics.page.days" | transloco: { days } }}
+                </button>
+            }
+        </div>
+    </header>
+
+    @if (demoMode) {
+        <p role="status">{{ "demoFeatures.analytics" | transloco }}</p>
+    }
+
+    @if (error(); as message) {
+        <div
+            class="analytics-page__state"
+            role="alert"
+        >
+            <p>{{ message }}</p>
+            <button
+                app-button
+                type="button"
+                variant="outline"
+                size="s"
+                (click)="retry()"
+            >
+                {{ "analytics.page.retry" | transloco }}
+            </button>
+        </div>
+    } @else if (summary(); as data) {
+        <div
+            class="analytics-page__content"
+            [attr.aria-busy]="loading() || null"
+        >
+            <ul class="analytics-page__tiles">
+                @for (tile of tiles(); track tile.label) {
+                    <li class="analytics-page__tile">
+                        <span class="analytics-page__tile-label">{{ tile.label }}</span>
+                        <strong class="analytics-page__tile-value">{{ tile.value }}</strong>
+                        <span class="analytics-page__tile-hint">{{ tile.hint }}</span>
+                    </li>
+                }
+            </ul>
+
+            <app-card>
+                <app-traffic-chart [daily]="data.daily" />
+                <details class="analytics-page__table-toggle">
+                    <summary>{{ "analytics.page.dailyTable" | transloco }}</summary>
+                    <table class="analytics-page__table">
+                        <thead>
+                            <tr>
+                                <th scope="col">{{ "analytics.page.day" | transloco }}</th>
+                                <th scope="col">{{ "analytics.page.visitors" | transloco }}</th>
+                                <th scope="col">{{ "analytics.page.views" | transloco }}</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @for (day of data.daily; track day.date) {
+                                <tr>
+                                    <td>{{ formatDay(day.date) }}</td>
+                                    <td>{{ day.visitors }}</td>
+                                    <td>{{ day.pageViews }}</td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </details>
+            </app-card>
+
+            <app-card>
+                <h2 class="analytics-page__section-title">{{ "analytics.page.funnel" | transloco }}</h2>
+                <app-funnel-chart [funnel]="data.funnel" />
+            </app-card>
+
+            <div class="analytics-page__grid">
+                <app-card>
+                    <h2 class="analytics-page__section-title">{{ "analytics.page.pages" | transloco }}</h2>
+                    @if (data.topPages.length > 0) {
+                        <table class="analytics-page__table">
+                            <thead>
+                                <tr>
+                                    <th scope="col">{{ "analytics.page.path" | transloco }}</th>
+                                    <th scope="col">{{ "analytics.page.views" | transloco }}</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @for (page of data.topPages; track page.path) {
+                                    <tr>
+                                        <td class="analytics-page__cell-text">{{ page.path }}</td>
+                                        <td>{{ page.views }}</td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    } @else {
+                        <p class="analytics-page__empty">{{ "analytics.page.noData" | transloco }}</p>
+                    }
+                </app-card>
+
+                <app-card>
+                    <h2 class="analytics-page__section-title">{{ "analytics.page.lessons" | transloco }}</h2>
+                    @if (data.topLessons.length > 0) {
+                        <table class="analytics-page__table">
+                            <thead>
+                                <tr>
+                                    <th scope="col">{{ "analytics.page.lesson" | transloco }}</th>
+                                    <th scope="col">{{ "analytics.page.opens" | transloco }}</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @for (lesson of data.topLessons; track lesson.lessonId) {
+                                    <tr>
+                                        <td class="analytics-page__cell-text">
+                                            {{ lesson.sequenceOrder }}. {{ lesson.title }}
+                                        </td>
+                                        <td>{{ lesson.opens }}</td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    } @else {
+                        <p class="analytics-page__empty">{{ "analytics.page.noData" | transloco }}</p>
+                    }
+                </app-card>
+
+                <app-card>
+                    <h2 class="analytics-page__section-title">{{ "analytics.page.sources" | transloco }}</h2>
+                    @if (data.referrers.length > 0) {
+                        <table class="analytics-page__table">
+                            <thead>
+                                <tr>
+                                    <th scope="col">{{ "analytics.page.site" | transloco }}</th>
+                                    <th scope="col">{{ "analytics.page.visitors" | transloco }}</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @for (referrer of data.referrers; track referrer.host) {
+                                    <tr>
+                                        <td class="analytics-page__cell-text">{{ referrer.host }}</td>
+                                        <td>{{ referrer.visitors }}</td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    } @else {
+                        <p class="analytics-page__empty">{{ "analytics.page.noReferrers" | transloco }}</p>
+                    }
+                </app-card>
+
+                <app-card>
+                    <h2 class="analytics-page__section-title">{{ "analytics.page.signupProviders" | transloco }}</h2>
+                    @if (data.signupsByProvider.length > 0) {
+                        <table class="analytics-page__table">
+                            <thead>
+                                <tr>
+                                    <th scope="col">{{ "analytics.page.provider" | transloco }}</th>
+                                    <th scope="col">{{ "analytics.page.signups" | transloco }}</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @for (row of data.signupsByProvider; track row.provider) {
+                                    <tr>
+                                        <td class="analytics-page__cell-text">
+                                            {{ providerLabelKey[row.provider] | transloco }}
+                                        </td>
+                                        <td>{{ row.count }}</td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    } @else {
+                        <p class="analytics-page__empty">{{ "analytics.page.noSignups" | transloco }}</p>
+                    }
+                </app-card>
+            </div>
+
+            <p class="analytics-page__note">
+                {{ "analytics.page.note" | transloco }}
+            </p>
+        </div>
+    } @else if (loading()) {
+        <div class="analytics-page__state">{{ "analytics.page.loading" | transloco }}</div>
+    }
+</section>

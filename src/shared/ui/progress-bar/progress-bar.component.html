@@ -1,0 +1,18 @@
+<div class="progress-bar">
+    <div
+        class="progress-bar__container"
+        role="progressbar"
+        [attr.aria-label]="ariaLabel() ?? ('a11y.progress' | transloco)"
+        [attr.aria-valuenow]="clampedValue()"
+        aria-valuemin="0"
+        aria-valuemax="100"
+    >
+        <div
+            class="progress-bar__fill"
+            [style.width.%]="clampedValue()"
+        ></div>
+    </div>
+    @if (showValue()) {
+        <span class="progress-bar__text">{{ clampedValue() }}%</span>
+    }
+</div>

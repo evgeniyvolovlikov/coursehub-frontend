@@ -1,0 +1,67 @@
+:host {
+    display: block;
+    width: 100%;
+}
+
+/*
+ * Кнопка провайдера: цвета задаются переменными кнопки (--btn-*), а не перебиваются
+ * через ::ng-deep и !important. Класс .oauth-btn стоит на хосте app-button в шаблоне
+ * этого компонента, поэтому обычная инкапсуляция до него достаёт.
+ */
+.oauth-btn {
+    --btn-height: var(--unit-12);
+    --btn-padding-x: 0;
+    --btn-color: var(--text-on-dark);
+    --icon-box: var(--unit-12);
+
+    overflow: hidden;
+
+    &[data-provider='github'] {
+        --btn-bg: var(--social-github);
+        --btn-border: var(--social-github);
+        --btn-bg-hover: var(--social-github-hover);
+        --btn-border-hover: var(--social-github-hover);
+    }
+
+    &[data-provider='yandex'] {
+        --btn-bg: var(--social-yandex);
+        --btn-border: var(--social-yandex);
+        --btn-bg-hover: var(--social-yandex-hover);
+        --btn-border-hover: var(--social-yandex-hover);
+    }
+
+    &[data-provider='google'] {
+        --btn-bg: var(--social-google);
+        --btn-border: var(--social-google);
+        --btn-bg-hover: var(--social-google-hover);
+        --btn-border-hover: var(--social-google-hover);
+    }
+}
+
+/* Содержимое кнопки: иконка в квадрате слева, подпись по центру оставшегося места */
+.provider-layout {
+    display: grid;
+    align-items: center;
+    width: 100%;
+    height: var(--btn-height);
+    grid-template-columns: var(--icon-box) 1fr var(--icon-box);
+
+    &__icon-box {
+        display: grid;
+        height: 100%;
+        color: var(--text-on-dark);
+        place-items: center;
+
+        &--card {
+            border-radius: var(--radius-sm) 0 0 var(--radius-sm);
+            background-color: var(--bg-card);
+        }
+    }
+
+    &__text {
+        color: var(--text-on-dark);
+        font-size: var(--font-size-sm);
+        text-align: center;
+        font-weight: var(--font-weight-medium);
+    }
+}

@@ -1,0 +1,49 @@
+:host {
+    display: inline-block;
+    flex-shrink: 0;
+}
+
+.circular-progress {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: var(--circular-progress-size, var(--unit-16));
+    aspect-ratio: 1;
+}
+
+.circular-progress__svg {
+    width: 100%;
+    height: 100%;
+    transform: rotate(-90deg);
+}
+
+.circular-progress__track {
+    fill: none;
+    stroke: var(--border-light);
+}
+
+.circular-progress__indicator {
+    transition: stroke-dashoffset var(--transition-base);
+    fill: none;
+    stroke: var(--brand-primary);
+    stroke-linecap: round;
+}
+
+.circular-progress__label {
+    position: absolute;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    pointer-events: none;
+}
+
+.circular-progress__value {
+    color: var(--text-primary);
+    font-size: var(--font-size-xxxl);
+    line-height: var(--line-height-none);
+    font-weight: var(--font-weight-bold);
+    pointer-events: none;
+}

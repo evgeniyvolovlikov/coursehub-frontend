@@ -1,0 +1,31 @@
+@use 'media' as m;
+
+:host {
+    display: block;
+}
+
+.course-form {
+    display: flex;
+    flex-direction: column;
+    gap: var(--unit-4);
+
+    @include m.media-below('sm') {
+        gap: var(--unit-3);
+    }
+
+    &__actions {
+        display: flex;
+        gap: var(--unit-3);
+        margin-bottom: var(--unit-4);
+
+        @include m.media-below('sm') {
+            flex-direction: column-reverse;
+            gap: var(--unit-2);
+            margin-bottom: var(--unit-3);
+
+            button {
+                width: 100%;
+            }
+        }
+    }
+}

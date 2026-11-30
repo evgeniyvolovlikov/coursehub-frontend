@@ -1,0 +1,120 @@
+<nav
+    class="article-nav"
+    [attr.aria-label]="'navAdmin.tree.aria' | transloco"
+>
+    @if (isLoading()) {
+        <p
+            class="article-nav__state"
+            role="status"
+        >
+            {{ "navAdmin.tree.loading" | transloco }}
+        </p>
+    } @else if (error(); as message) {
+        <div
+            class="article-nav__state article-nav__state--error"
+            role="alert"
+        >
+            <p class="article-nav__state-text">{{ message }}</p>
+            <button
+                app-button
+                type="button"
+                variant="outline"
+                size="s"
+                (click)="retry()"
+            >
+                {{ "navAdmin.tree.retry" | transloco }}
+            </button>
+        </div>
+    } @else if (hasContent()) {
+        @for (section of tree(); track section.id) {
+            <section class="article-nav__section">
+                <h2 class="article-nav__section-title">{{ section.title }}</h2>
+
+                <ul class="article-nav__categories">
+                    @for (category of section.items; track category.id) {
+                        <li class="article-nav__category">
+                            <app-accordion [isOpen]="false">
+                                <ng-container ngProjectAs="[accordion-title]">
+                                    {{ category.title }}
+                                </ng-container>
+
+                                <ul class="article-nav__list">
+                                    @for (article of category.children; track article.id) {
+                                        <li class="article-nav__list-item">
+                                            <div class="article-nav__item-row">
+                                                <!--
+                                                    БЫЛО: <a href="javascript:void(0)"> — псевдоссылка без адреса:
+                                                    нарушает CSP без 'unsafe-inline', читается скринридером как
+                                                    ссылка и дублирует обработку Enter. Действие = <button>.
+                                                -->
+                                                <button
+                                                    type="button"
+                                                    class="article-nav__link"
+                                                    [class.is-selected]="article.id === selectedId()"
+                                                    [attr.aria-current]="article.id === selectedId() ? 'true' : null"
+                                                    (click)="onArticleClick(article.id)"
+                                                >
+                                                    <span class="article-nav__link-text">{{ article.title }}</span>
+                                                </button>
+
+                                                @if (article.tag) {
+                                                    <app-badge
+                                                        size="sm"
+                                                        variant="outline"
+                                                    >
+                                                        {{ article.tag }}
+                                                    </app-badge>
+                                                }
+
+                                                @if (isAdmin()) {
+                                                    <div class="article-nav__actions">
+                                                        <button
+                                                            app-button
+                                                            type="button"
+                                                            variant="clear"
+                                                            size="s"
+                                                            (click)="onEditArticle(article.id, $event)"
+                                                            [attr.aria-label]="
+                                                                'navAdmin.tree.editArticleAria'
+                                                                    | transloco: { title: article.title }
+                                                            "
+                                                            [attr.title]="'navAdmin.tree.edit' | transloco"
+                                                        >
+                                                            <app-icon
+                                                                name="pencil-to-square"
+                                                                size="s"
+                                                            />
+                                                        </button>
+                                                        <button
+                                                            app-button
+                                                            type="button"
+                                                            variant="clear"
+                                                            size="s"
+                                                            (click)="onDeleteArticle(article.id, $event)"
+                                                            [attr.aria-label]="
+                                                                'navAdmin.tree.deleteArticleAria'
+                                                                    | transloco: { title: article.title }
+                                                            "
+                                                            [attr.title]="'navAdmin.tree.delete' | transloco"
+                                                        >
+                                                            <app-icon
+                                                                name="trash-bin"
+                                                                size="s"
+                                                            />
+                                                        </button>
+                                                    </div>
+                                                }
+                                            </div>
+                                        </li>
+                                    }
+                                </ul>
+                            </app-accordion>
+                        </li>
+                    }
+                </ul>
+            </section>
+        }
+    } @else {
+        <p class="article-nav__state">{{ "navAdmin.tree.empty" | transloco }}</p>
+    }
+</nav>

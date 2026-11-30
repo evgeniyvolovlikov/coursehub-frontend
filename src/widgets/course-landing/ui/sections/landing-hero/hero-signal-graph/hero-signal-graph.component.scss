@@ -1,0 +1,179 @@
+/*
+ * Угол вращения сферы — зарегистрированное свойство: его можно анимировать, и узлы
+ * наследуют его, чтобы поворачиваться обратно («билборд»). Без этого узел-кружок
+ * на 90° вставал бы к зрителю ребром и пропадал. Браузер без @property просто
+ * показывает неподвижную сферу.
+ */
+@property --graph-spin {
+    syntax: '<angle>';
+    inherits: true;
+    initial-value: 0deg;
+}
+
+:host {
+    /* Радиус и всё остальное — от ширины блока (cqi): граф масштабируется целиком */
+    --r: 33cqi;
+    --graph-tilt: -14deg;
+    --graph-node: var(--brand-primary);
+    --graph-hot: #0891b2;
+    --graph-hot-glow: rgb(8 145 178 / 55%);
+    --graph-orbit: color-mix(in srgb, var(--brand-primary) 34%, transparent);
+
+    position: relative;
+    display: block;
+    width: 100%;
+    max-width: 40rem;
+    aspect-ratio: 1;
+    margin-inline: auto;
+    container-type: inline-size;
+    pointer-events: none;
+    user-select: none;
+}
+
+:host-context([data-theme='dark']) {
+    --graph-hot: #67e8f9;
+    --graph-hot-glow: rgb(103 232 249 / 70%);
+}
+
+.graph__glow {
+    position: absolute;
+    border-radius: 50%;
+    background: radial-gradient(
+        circle,
+        color-mix(in srgb, var(--brand-primary) 24%, transparent),
+        transparent 62%
+    );
+    inset: -12%;
+}
+
+.graph__stage {
+    position: absolute;
+    perspective: 220cqi;
+    inset: 0;
+}
+
+.graph__sphere {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    animation: graph-spin 48s linear infinite paused;
+    transform: rotateX(var(--graph-tilt)) rotateY(var(--graph-spin));
+    transform-style: preserve-3d;
+}
+
+.graph__orbit {
+    position: absolute;
+    width: calc(var(--r) * 2 + 12cqi);
+    height: calc(var(--r) * 2 + 12cqi);
+    margin: calc(var(--r) * -1 - 6cqi) 0 0 calc(var(--r) * -1 - 6cqi);
+    border: 1px solid var(--graph-orbit);
+    border-radius: 50%;
+    transform: rotateY(var(--orbit-angle)) rotateX(72deg);
+
+    &:nth-child(2) {
+        opacity: 0.75;
+    }
+
+    &:nth-child(3) {
+        opacity: 0.5;
+    }
+}
+
+.graph__node {
+    --size: clamp(3px, 0.8cqi, 5px);
+
+    position: absolute;
+    width: var(--size);
+    height: var(--size);
+    margin: calc(var(--size) / -2) 0 0 calc(var(--size) / -2);
+    border-radius: 50%;
+    background: var(--graph-node);
+    transform: translate3d(
+            calc(var(--x) * var(--r)),
+            calc(var(--y) * var(--r)),
+            calc(var(--z) * var(--r))
+        )
+        rotateY(calc(var(--graph-spin) * -1)) rotateX(calc(var(--graph-tilt) * -1));
+
+    &--hot {
+        --size: clamp(6px, 1.4cqi, 9px);
+
+        background: var(--graph-hot);
+        animation: graph-pulse 2.8s ease-in-out infinite paused;
+        box-shadow: 0 0 14px var(--graph-hot-glow);
+    }
+}
+
+:host(.is-live) {
+    .graph__sphere,
+    .graph__node--hot {
+        animation-play-state: running;
+    }
+}
+
+.graph__label {
+    position: absolute;
+    /* stylelint-disable-next-line declaration-property-unit-allowed-list */
+    padding: 1.6cqi 2.2cqi;
+    border: 1px solid var(--graph-orbit);
+    border-radius: var(--radius-md);
+    background: color-mix(in srgb, var(--bg-card) 88%, transparent);
+    color: var(--text-primary);
+    font-family: var(--font-family-mono);
+    font-size: clamp(0.6875rem, 2.4cqi, 0.9375rem);
+    line-height: 1.2;
+    box-shadow: var(--shadow-sm);
+    white-space: nowrap;
+    backdrop-filter: blur(6px);
+
+    &--accent {
+        color: var(--graph-hot);
+        border-color: color-mix(in srgb, var(--graph-hot) 45%, transparent);
+    }
+
+    &[data-position='top-start'] {
+        top: 16%;
+        left: 2%;
+    }
+
+    &[data-position='top-end'] {
+        top: 28%;
+        right: 0;
+    }
+
+    &[data-position='bottom-start'] {
+        bottom: 14%;
+        left: 8%;
+    }
+
+    &[data-position='bottom-end'] {
+        right: 6%;
+        bottom: 22%;
+    }
+}
+
+@keyframes graph-spin {
+    to {
+        --graph-spin: 360deg;
+    }
+}
+
+@keyframes graph-pulse {
+    0%,
+    100% {
+        opacity: 0.55;
+    }
+
+    50% {
+        opacity: 1;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .graph__sphere,
+    .graph__node--hot {
+        animation: none;
+    }
+}

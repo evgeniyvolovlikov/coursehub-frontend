@@ -1,0 +1,23 @@
+:host {
+    display: block;
+    width: 100%;
+    min-width: 0;
+}
+
+.content-placeholder {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: var(--unit-3);
+    min-height: var(--unit-16);
+    padding: var(--unit-4);
+    border: 1px solid var(--border-focus);
+    border-radius: var(--radius-lg);
+    background: var(--brand-light);
+    color: var(--brand-strong);
+    font-size: var(--font-size-sm);
+    line-height: var(--line-height-normal);
+    text-align: center;
+    overflow-wrap: anywhere;
+}

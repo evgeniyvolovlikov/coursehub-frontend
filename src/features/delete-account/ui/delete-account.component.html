@@ -1,0 +1,83 @@
+<app-card class="account-deletion-block">
+    <div class="block-header">
+        <app-icon
+            name="trash-bin"
+            size="m"
+        />
+        <h3 class="block-title">{{ "account.delete.title" | transloco }}</h3>
+    </div>
+
+    <div class="block-description">
+        <p class="text-body">{{ "account.delete.description" | transloco }}</p>
+    </div>
+
+    <div class="block-actions">
+        <button
+            app-button
+            type="button"
+            variant="filled"
+            size="l"
+            color="error"
+            [disabled]="isProcessing()"
+            (click)="onDeleteAccount()"
+        >
+            {{ "account.delete.button" | transloco }}
+        </button>
+    </div>
+</app-card>
+
+<app-modal
+    [isOpen]="isDeleting()"
+    (isOpenChange)="!$event && closeModal()"
+    size="s"
+    [ariaLabel]="'account.delete.modalAria' | transloco"
+>
+    <div class="modal-content">
+        <div class="modal-header">
+            <app-icon
+                class="icon-danger"
+                name="trash-bin"
+                size="m"
+            />
+            <h3 class="modal-title">{{ "account.delete.modalTitle" | transloco }}</h3>
+        </div>
+
+        <p class="modal-body">{{ "account.delete.modalBody" | transloco }}</p>
+
+        <div
+            class="modal-warning"
+            role="alert"
+        >
+            <app-icon
+                name="triangle-exclamation-fill"
+                size="s"
+            />
+            <strong>{{ "account.delete.irreversible" | transloco }}</strong>
+        </div>
+
+        <p class="modal-confirm-question">{{ "account.delete.question" | transloco }}</p>
+
+        <div class="modal-actions">
+            <button
+                app-button
+                type="button"
+                variant="outline"
+                [disabled]="isProcessing()"
+                (click)="closeModal()"
+            >
+                {{ "account.delete.cancel" | transloco }}
+            </button>
+
+            <button
+                app-button
+                type="button"
+                variant="filled"
+                color="error"
+                [loading]="isProcessing()"
+                (click)="confirmDeletion()"
+            >
+                {{ "account.delete.confirm" | transloco }}
+            </button>
+        </div>
+    </div>
+</app-modal>

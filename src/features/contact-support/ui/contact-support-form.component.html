@@ -1,0 +1,49 @@
+<form
+    class="contact-support"
+    [formGroup]="form"
+    novalidate
+    (ngSubmit)="submit()"
+>
+    <h2 class="contact-support__title">{{ "support.form.title" | transloco }}</h2>
+    <p class="contact-support__lead">{{ "support.form.lead" | transloco }}</p>
+
+    <app-select
+        formControlName="category"
+        [label]="'support.form.category' | transloco"
+        [options]="categoryOptions()"
+    />
+    <app-input
+        formControlName="subject"
+        [label]="'support.form.subject' | transloco"
+        [placeholder]="'support.form.subjectPlaceholder' | transloco"
+    />
+    <app-textarea
+        formControlName="body"
+        [label]="'support.form.body' | transloco"
+        [placeholder]="'support.form.bodyPlaceholder' | transloco"
+        [rows]="6"
+    />
+
+    @if (limitReached()) {
+        <p
+            class="contact-support__limit"
+            role="status"
+        >
+            {{ "support.form.limit" | transloco: { count: limits.MAX_OPEN_PER_USER } }}
+        </p>
+    }
+
+    <div class="contact-support__actions">
+        <button
+            app-button
+            type="submit"
+            color="primary"
+            variant="filled"
+            [loading]="sending()"
+            [disabled]="sending() || limitReached()"
+        >
+            {{ "support.form.submit" | transloco }}
+        </button>
+        <span class="contact-support__hint">{{ "support.form.hint" | transloco }}</span>
+    </div>
+</form>

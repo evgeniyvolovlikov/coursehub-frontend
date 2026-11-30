@@ -1,0 +1,43 @@
+<app-modal
+    [(isOpen)]="isOpen"
+    size="xl"
+    [ariaLabel]="'course.syllabus.title' | transloco"
+>
+    <div class="overview">
+        <h2 class="overview__title">{{ "course.syllabus.title" | transloco }}</h2>
+        <p class="overview__lead">
+            {{ "course.syllabus.lead" | transloco }}
+        </p>
+
+        @if (store.isLoading()) {
+            <p
+                class="overview__state"
+                role="status"
+            >
+                {{ "course.syllabus.loading" | transloco }}
+            </p>
+        } @else if (store.error(); as message) {
+            <div
+                class="overview__state overview__state--error"
+                role="alert"
+            >
+                <p>{{ message }}</p>
+                <button
+                    app-button
+                    type="button"
+                    variant="outline"
+                    size="s"
+                    (click)="retry()"
+                >
+                    {{ "course.syllabus.retry" | transloco }}
+                </button>
+            </div>
+        } @else if (store.coverage(); as coverage) {
+            <app-course-coverage-table
+                [coverage]="coverage"
+                [isAdmin]="isAdmin()"
+                (articleSelect)="onArticleSelect($event)"
+            />
+        }
+    </div>
+</app-modal>

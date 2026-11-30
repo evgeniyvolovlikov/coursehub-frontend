@@ -1,0 +1,81 @@
+<app-card>
+    <section
+        class="site-content"
+        aria-labelledby="demo-site-content-title"
+    >
+        <header class="site-content__header">
+            <h2
+                id="demo-site-content-title"
+                class="site-content__title"
+            >
+                {{ "templateSettings.title" | transloco }}
+            </h2>
+            <p class="site-content__hint">{{ "templateSettings.hint" | transloco }}</p>
+        </header>
+        <form
+            class="site-content__form"
+            [formGroup]="form"
+            (ngSubmit)="save()"
+        >
+            <app-input
+                formControlName="brand"
+                [label]="'templateSettings.brand' | transloco"
+            />
+            <app-input
+                formControlName="title"
+                [label]="'templateSettings.heroTitle' | transloco"
+            />
+            <app-textarea
+                formControlName="subtitle"
+                [label]="'templateSettings.subtitle' | transloco"
+                [rows]="3"
+            />
+            <app-input
+                formControlName="author"
+                [label]="'templateSettings.author' | transloco"
+            />
+            <app-textarea
+                formControlName="biography"
+                [label]="'templateSettings.biography' | transloco"
+                [rows]="3"
+            />
+            <app-input
+                formControlName="primaryCta"
+                [label]="'templateSettings.primaryCta' | transloco"
+            />
+            <app-input
+                formControlName="faqQuestion"
+                [label]="'templateSettings.faqQuestion' | transloco"
+            />
+            <app-textarea
+                formControlName="faqAnswer"
+                [label]="'templateSettings.faqAnswer' | transloco"
+                [rows]="3"
+            />
+            <div class="site-content__actions">
+                <button
+                    app-button
+                    type="submit"
+                    [disabled]="form.invalid"
+                >
+                    {{ "common.actions.save" | transloco }}
+                </button>
+                <button
+                    app-button
+                    type="button"
+                    variant="outline"
+                    (click)="reset()"
+                >
+                    {{ "templateSettings.reset" | transloco }}
+                </button>
+                <a
+                    app-button
+                    variant="outline"
+                    routerLink="/"
+                >
+                    {{ "templateSettings.preview" | transloco }}
+                </a>
+            </div>
+        </form>
+    </section>
+</app-card>

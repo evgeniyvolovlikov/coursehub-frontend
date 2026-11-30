@@ -1,0 +1,43 @@
+@if (store.toasts().length > 0) {
+    <!--
+        Каждое уведомление само объявляет себя: ошибка — role="alert" (сразу),
+        остальное — role="status" (вежливо). БЫЛО: role="alert" у всех внутри
+        role="log" с aria-live — скринридер читал уведомление дважды.
+    -->
+    <section
+        class="toast-container"
+        [attr.aria-label]="'a11y.notifications' | transloco"
+    >
+        @for (toast of store.toasts(); track toast.id) {
+            <div
+                class="toast"
+                [class.toast--leaving]="store.isLeaving(toast.id)"
+                [attr.data-type]="toast.type"
+                [attr.role]="toast.type === 'error' ? 'alert' : 'status'"
+            >
+                <span
+                    class="toast__icon"
+                    aria-hidden="true"
+                >
+                    <app-icon
+                        [name]="iconFor(toast.type)"
+                        size="m"
+                    />
+                </span>
+                <span class="toast__message">{{ toast.message }}</span>
+                <button
+                    type="button"
+                    class="toast__close"
+                    (click)="store.dismiss(toast.id)"
+                    [attr.aria-label]="'a11y.closeNotification' | transloco"
+                >
+                    <app-icon
+                        name="xmark"
+                        size="s"
+                        aria-hidden="true"
+                    />
+                </button>
+            </div>
+        }
+    </section>
+}

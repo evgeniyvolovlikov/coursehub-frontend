@@ -1,0 +1,41 @@
+<div
+    class="circular-progress"
+    role="progressbar"
+    aria-valuemin="0"
+    aria-valuemax="100"
+    [attr.aria-valuenow]="normalizedValue()"
+    [style.--circular-progress-size]="size() + 'px'"
+>
+    <svg
+        [attr.viewBox]="viewBox()"
+        class="circular-progress__svg"
+        aria-hidden="true"
+    >
+        <circle
+            class="circular-progress__track"
+            [attr.cx]="center()"
+            [attr.cy]="center()"
+            [attr.r]="radius()"
+            [attr.stroke-width]="strokeWidth()"
+        />
+        <circle
+            class="circular-progress__indicator"
+            [attr.cx]="center()"
+            [attr.cy]="center()"
+            [attr.r]="radius()"
+            [attr.stroke-width]="strokeWidth()"
+            [attr.stroke-dasharray]="circumference()"
+            [attr.stroke-dashoffset]="strokeDashoffset()"
+        />
+    </svg>
+
+    @if (showLabel()) {
+        <div
+            class="circular-progress__label"
+            aria-hidden="true"
+        >
+            <span class="circular-progress__value">{{ normalizedValue() }}%</span>
+            <ng-content></ng-content>
+        </div>
+    }
+</div>

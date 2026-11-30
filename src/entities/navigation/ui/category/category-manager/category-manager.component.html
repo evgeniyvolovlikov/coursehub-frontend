@@ -1,0 +1,23 @@
+<div class="category-manager">
+    <app-category-list
+        [categories]="categories()"
+        [sections]="sections()"
+        [isMutating]="isMutating()"
+        (addCategory)="openCreateModal()"
+        (requestEdit)="requestEdit.emit($event)"
+        (deleteCategory)="deleteCategory.emit($event)"
+    />
+
+    <app-category-form-modal
+        [sections]="sections()"
+        [categoryToEdit]="categoryToEdit()"
+        [isMutating]="isMutating()"
+        [error]="error()"
+        [isOpen]="isModalOpen()"
+        [nextOrder]="nextOrder()"
+        (isOpenChange)="onModalOpenChange($event)"
+        (createCategory)="createCategory.emit($event)"
+        (updateCategory)="updateCategory.emit($event)"
+        (cancelEdit)="cancelEdit.emit()"
+    />
+</div>

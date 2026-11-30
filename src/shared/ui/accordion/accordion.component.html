@@ -1,0 +1,27 @@
+<div
+    class="accordion"
+    [class.is-open]="isOpen()"
+>
+    <button
+        type="button"
+        class="accordion__summary"
+        [id]="contentId + '-summary'"
+        [attr.aria-expanded]="isOpen()"
+        [attr.aria-controls]="contentId"
+        (click)="toggle()"
+    >
+        <ng-content select="[accordion-title]"></ng-content>
+    </button>
+
+    <div
+        #contentRef
+        class="accordion__content"
+        role="region"
+        [id]="contentId"
+        [attr.aria-labelledby]="contentId + '-summary'"
+        [attr.aria-hidden]="!isOpen()"
+        [inert]="!isOpen()"
+    >
+        <ng-content></ng-content>
+    </div>
+</div>

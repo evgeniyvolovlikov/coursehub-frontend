@@ -1,0 +1,9 @@
+<a
+    routerLink="/"
+    class="app-logo"
+    [attr.aria-label]="demoMode ? brand() || ('templateLanding.logo' | transloco) : ('a11y.toHome' | transloco)"
+>
+    <span class="app-logo__accent">
+        {{ demoMode ? brand() || ("templateLanding.logo" | transloco) : "CourseHub" }}
+    </span>
+</a>

@@ -1,0 +1,221 @@
+:host {
+    display: block;
+}
+
+.draw-sidebar {
+    /* До гидратации (SSR) — справа внизу; в браузере top/left/right ставит DragDockDirective */
+    position: fixed;
+    right: var(--unit-4);
+    bottom: var(--unit-4);
+    z-index: var(--z-fixed);
+    display: block;
+    border-radius: var(--radius-full);
+    transition:
+        transform var(--transition-base),
+        opacity var(--transition-fast);
+    box-shadow: var(--shadow-md);
+
+    /* Тач-перетаскивание кнопки не должно листать страницу */
+    touch-action: none;
+    user-select: none;
+    -webkit-touch-callout: none;
+
+    &:active {
+        transform: scale(0.95);
+    }
+
+    /* Пока тащим — кнопка «в руке»: крупнее, с тенью, курсор-захват */
+    &.is-dragging {
+        z-index: var(--z-popover);
+        cursor: grabbing;
+        transition: none;
+        box-shadow: var(--shadow-lg, var(--shadow-md));
+        transform: scale(1.08);
+    }
+
+    &--hidden {
+        opacity: 0;
+        transform: scale(0.95) translateY(24px);
+        pointer-events: none;
+    }
+
+    &__content {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        gap: var(--unit-1);
+        font-size: var(--font-size-xs);
+        line-height: var(--line-height-none);
+        letter-spacing: var(--letter-spacing-wide);
+        font-weight: var(--font-weight-bold);
+    }
+}
+
+.drawer-inner-content {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    min-height: 100%;
+    overflow: hidden;
+
+    &__title {
+        color: var(--text-primary);
+        font-size: var(--font-size-lg);
+        font-weight: var(--font-weight-bold);
+    }
+
+    &__panel {
+        position: absolute;
+        overflow: hidden;
+        transition: transform var(--transition-base);
+        background-color: var(--bg-card);
+        inset: 0;
+        overscroll-behavior: contain;
+    }
+
+    &__scroll-wrapper {
+        width: 100%;
+        height: 100%;
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        scrollbar-width: none;
+
+        button:not([app-button]) {
+            padding: 0;
+        }
+
+        /*
+         * «Искать по всему курсу»: у app-button высота фиксированная, а в узком дровере
+         * подпись переносится на две строки — кнопка растёт по тексту. Вложенность —
+         * чтобы перебить размеры app-button--size-s.
+         */
+        .drawer-inner-content__widen {
+            height: auto;
+            min-height: var(--unit-8);
+            padding: var(--unit-1) var(--unit-4);
+            text-align: center;
+        }
+
+        &::-webkit-scrollbar {
+            display: none;
+        }
+    }
+
+    &__filter {
+        margin-bottom: var(--unit-4);
+    }
+
+    &__hint {
+        margin: 0 0 var(--unit-3);
+        color: var(--text-secondary);
+        font-size: var(--font-size-sm);
+        line-height: var(--line-height-normal);
+    }
+
+    &__tree-link {
+        display: block;
+        padding: var(--unit-2) 0;
+        color: var(--text-muted);
+        font-size: var(--font-size-sm);
+        text-align: left;
+        cursor: pointer;
+        margin-top: var(--unit-6);
+        text-decoration: underline;
+
+        &:hover,
+        &:focus-visible {
+            color: var(--brand-primary);
+        }
+    }
+
+    &__state {
+        margin: 0;
+        padding: var(--unit-4) 0;
+        color: var(--text-muted);
+        font-size: var(--font-size-sm);
+
+        p {
+            margin: 0 0 var(--unit-3);
+        }
+
+        &--error {
+            color: var(--status-error);
+        }
+    }
+
+    &__panel--nav {
+        transform: translateX(0);
+
+        &.drawer-inner-content__panel--shifted {
+            transform: translateX(-100%);
+        }
+    }
+
+    &__panel--article {
+        transform: translateX(100%);
+
+        &.drawer-inner-content__panel--active {
+            transform: translateX(0);
+        }
+    }
+}
+
+/*
+ * «К статьям курса» / «Назад к списку». БЫЛО: отступ снизу стоял на содержимом
+ * внутри кнопки фиксированной высоты — подпись вылезала из кнопки, и подсветка
+ * при наведении «уезжала» вверх относительно текста; слева — полный padding кнопки.
+ * СТАЛО: отступ — у самой кнопки, padding меньше и компенсирован слева,
+ * поэтому стрелка стоит по краю контента, а подсветка — вокруг кнопки.
+ */
+.drawer-inner-content__back {
+    --btn-padding-x: var(--unit-2);
+
+    margin: 0 0 var(--unit-6) calc(-1 * var(--unit-1));
+}
+
+/* Над статьёй: «Назад к списку» слева, «Редактировать» (только админ) справа */
+.drawer-inner-content__article-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--unit-2);
+    margin-bottom: var(--unit-6);
+
+    .drawer-inner-content__back {
+        margin-bottom: 0;
+    }
+}
+
+.back {
+    display: flex;
+    align-items: center;
+    gap: var(--unit-1);
+}
+
+.delete-confirm {
+    display: flex;
+    flex-direction: column;
+    gap: var(--unit-4);
+    text-align: center;
+
+    &__title {
+        margin: 0;
+        color: var(--text-primary);
+        font-size: var(--font-size-lg);
+        font-weight: var(--font-weight-bold);
+    }
+
+    &__text {
+        margin: 0;
+        color: var(--text-muted);
+        font-size: var(--font-size-sm);
+    }
+
+    &__actions {
+        display: flex;
+        justify-content: center;
+        gap: var(--unit-3);
+    }
+}

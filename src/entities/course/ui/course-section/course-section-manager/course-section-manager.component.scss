@@ -1,0 +1,19 @@
+@use 'media' as m;
+
+:host {
+    display: block;
+}
+
+.course-section-manager {
+    display: flex;
+    flex-direction: column;
+    gap: var(--unit-3);
+    margin: var(--unit-4) 0 var(--unit-6);
+    padding: var(--unit-4);
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-md);
+
+    @include m.media-below('md') {
+        padding: var(--unit-2);
+    }
+}

@@ -1,0 +1,22 @@
+/*
+ * Geist (OFL 1.1), вариативный 100–900. WOFF2 с подмножеством символов: латиница,
+ * кириллица, типографские знаки, стрелки и ≈ ≠ ≤ ≥. Было: TTF по 169 КБ, стало ~44 КБ.
+ * Новые символы вне набора браузер возьмёт из системного шрифта — если такие появятся
+ * в текстах, пересоберите файлы pyftsubset с расширенным --unicodes.
+ * Обычное начертание предзагружается в index.html: оно нужно первому экрану.
+ */
+@font-face {
+    font-family: Geist;
+    font-weight: 100 900;
+    font-style: normal;
+    font-display: swap;
+    src: url('/fonts/Geist-Variable.woff2') format('woff2');
+}
+
+@font-face {
+    font-family: Geist;
+    font-weight: 100 900;
+    font-style: italic;
+    font-display: swap;
+    src: url('/fonts/Geist-Italic-Variable.woff2') format('woff2');
+}

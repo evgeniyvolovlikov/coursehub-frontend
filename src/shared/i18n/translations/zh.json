@@ -1,0 +1,1324 @@
+{
+    "demoScenario": {
+        "open": "体验示例课程",
+        "back": "返回模板",
+        "switchMessage": "两种模式已保存的数据都会保留。未保存的表单修改将丢失。",
+        "error": "无法切换演示模式，请检查浏览器存储。"
+    },
+    "demoFeatures": {
+        "analytics": "演示分析：指标均为模拟数据，不收集访客统计。",
+        "certificate": "演示证书。仅在当前浏览器有效，不是教育资格证明。",
+        "local": "演示：仅使用虚构信息。数据保存在当前浏览器，不发送邮件。",
+        "supportSaved": "回复已保存在本地，未发送邮件。",
+        "newsletter": "演示订阅：仅使用测试地址与虚构订阅者，不发送真实邮件。",
+        "confirm": "确认演示订阅",
+        "unsubscribe": "取消演示订阅",
+        "testSent": "已模拟测试发送。",
+        "campaignSent": "演示邮件活动已保存，未发送真实邮件。"
+    },
+    "articleManagement": {
+        "title": "文章管理",
+        "hint": "所有文章（含草稿和归档）。下方为分类、章节和新建文章表单。",
+        "deleteTitle": "删除文章“{title}”？",
+        "deleteMessage": "文章及其课时关联将被删除。",
+        "deleted": "文章已删除",
+        "error": "无法完成文章操作",
+        "preview": "预览",
+        "empty": "暂无文章。",
+        "previous": "上一页",
+        "next": "下一页"
+    },
+    "templateSettings": {
+        "title": "网站内容",
+        "hint": "更改仅保存在当前浏览器和语言中。留空将使用默认占位内容。请勿输入个人数据。",
+        "brand": "品牌名称",
+        "heroTitle": "课程标题",
+        "subtitle": "首页介绍",
+        "author": "作者姓名",
+        "biography": "作者介绍",
+        "primaryCta": "主按钮文字",
+        "faqQuestion": "第一个常见问题",
+        "faqAnswer": "第一个常见问题的答案",
+        "reset": "恢复占位内容",
+        "preview": "预览网站",
+        "saved": "内容已保存",
+        "saveError": "无法在浏览器中保存内容。"
+    },
+    "templateLanding": {
+        "logo": "您的标志",
+        "introVideo": "此处展示您的课程介绍视频",
+        "price": "价格",
+        "unsectioned": "未分组课时",
+        "emptyLessons": "暂无课时。",
+        "unavailable": "主要课程暂不可用。",
+        "seoTitle": "CourseHub — 在线课程网站模板",
+        "seoDescription": "展示包含销售页面、课程大纲和账户的教育网站模板。"
+    },
+    "contentPlaceholder": {
+        "video": "此处展示您的视频课时",
+        "image": "此处展示您的图片",
+        "avatar": "此处展示作者照片",
+        "logo": "此处展示您的标志",
+        "banner": "此处展示课程封面",
+        "illustration": "此处展示您的插图",
+        "document": "此处展示学习资料"
+    },
+    "marketplace": {
+        "manageCourses": "课程管理",
+        "manageCoursesLead": "在演示平台中创建、编辑和删除课程。",
+        "deleteCourseTitle": "删除课程“{title}”？",
+        "deleteCourseMessage": "课程及相关学习数据将从本地演示中删除。重置演示数据可恢复初始状态。",
+        "deleteCourseError": "无法删除课程。",
+        "selectCourse": "选择课程",
+        "article": "文章",
+        "articleMultipleCourses": "此文章关联多个课程，当前表单无法编辑其关联。",
+        "catalog": "课程目录",
+        "owned": "我的课程",
+        "catalogLead": "选择课程并查看课程大纲。",
+        "ownedLead": "创建课程并管理自己的草稿。",
+        "loading": "正在加载课程…",
+        "error": "无法加载课程。",
+        "retry": "重试",
+        "empty": "暂无已发布课程。",
+        "ownedEmpty": "您尚未创建课程。",
+        "open": "打开课程",
+        "edit": "编辑",
+        "create": "创建课程",
+        "draft": "草稿",
+        "published": "已发布",
+        "pendingReview": "审核中",
+        "rejected": "已拒绝",
+        "moderation": "课程审核",
+        "moderationLead": "发布前审核课程。",
+        "moderationEmpty": "暂无待审核课程。",
+        "submitReview": "提交审核",
+        "withdrawReview": "撤回申请",
+        "approve": "通过",
+        "reject": "拒绝",
+        "moderationError": "无法更改课程状态。",
+        "editLocked": "审核中及发布后无法编辑。",
+        "library": "我的课程库",
+        "libraryLead": "您有权访问的课程。",
+        "libraryEmpty": "课程库暂无课程。",
+        "priceRub": "价格（卢布）",
+        "priceHint": "0 至 1,000,000 卢布，最多两位小数。",
+        "demoPurchase": "模拟购买（无需付款）",
+        "inLibrary": "已加入课程库",
+        "purchaseError": "无法获取课程访问权限。",
+        "publicationHint": "课程由管理员发布。"
+    },
+    "common": {
+        "actions": {
+            "save": "保存",
+            "cancel": "取消",
+            "delete": "删除",
+            "retry": "重试",
+            "confirm": "确认"
+        },
+        "states": {
+            "loading": "加载中…",
+            "saving": "正在保存…"
+        }
+    },
+    "header": {
+        "login": "登录",
+        "logout": "退出",
+        "profile": "个人资料",
+        "createArticle": "创建文章",
+        "createCourse": "创建课程",
+        "defaultUser": "用户"
+    },
+    "language": {
+        "label": "界面语言"
+    },
+    "errors": {
+        "network": "无法连接服务器，请检查网络连接",
+        "languageLoad": "语言加载失败，请重试",
+        "api": {
+            "contract": "服务器返回了意外格式的数据。我们已经知晓此问题",
+            "network": "无法连接服务器。请检查网络连接后重试",
+            "tooManyRequests": "请求过于频繁。请稍等一分钟后重试",
+            "unavailable": "服务暂时不可用，请稍后再试"
+        },
+        "unexpected": "出了点问题。如果问题再次出现，请刷新页面"
+    },
+    "toast": {
+        "saved": "更改已保存",
+        "welcome": "{name}，欢迎回来！"
+    },
+    "preferences": {
+        "title": "界面设置",
+        "subtitle": "立即生效，并保存在此设备上",
+        "language": {
+            "label": "语言",
+            "description": "菜单、按钮和系统消息的语言。课程内容不会被翻译"
+        },
+        "theme": {
+            "label": "主题",
+            "description": "“跟随系统”将使用设备的设置",
+            "options": {
+                "light": "浅色",
+                "dark": "深色",
+                "system": "跟随系统"
+            },
+            "systemHint": "设备当前使用：{theme}",
+            "current": {
+                "light": "浅色主题",
+                "dark": "深色主题"
+            },
+            "toggle": {
+                "toDark": "切换到深色主题",
+                "toLight": "切换到浅色主题"
+            }
+        }
+    },
+    "videoPlayer": {
+        "label": "视频课程“{title}”",
+        "labelUntitled": "视频播放器",
+        "noSource": "本课视频尚未上传",
+        "invalidSource": "无法打开视频：不支持的链接",
+        "loadError": "播放器加载失败，请刷新页面"
+    },
+    "reviews": {
+        "section": {
+            "eyebrow": "评价",
+            "heading": "学员怎么说",
+            "lead": "评价来自至少完成 10 节课的学员"
+        },
+        "summary": {
+            "outOf": "满分 5",
+            "empty": "还没有评价，来写第一条吧",
+            "count": "{count} 条评价",
+            "filterAll": "全部",
+            "filterLabel": "显示 {rating} 星评价",
+            "filterGroup": "按评分筛选"
+        },
+        "rating": {
+            "value": "评分 {rating}（满分 5）",
+            "input": "你的评分",
+            "option": "{rating} 星"
+        },
+        "form": {
+            "title": "你的评价",
+            "placeholder": "喜欢什么？哪里可以改进？也可以只打分",
+            "submit": "发布",
+            "update": "保存",
+            "cancel": "取消",
+            "tooLong": "最多 {max} 个字符",
+            "ratingRequired": "请选择 1 到 5 星",
+            "publication": "我同意以我的用户名和头像发布评价 —",
+            "publicationLink": "个人数据发布同意书",
+            "moderationNote": "评价经管理员审核后显示在网站上。"
+        },
+        "me": {
+            "guest": "登录后即可评价",
+            "login": "登录",
+            "progress": "完成 {required} 节课后即可评价。已完成：{completed}",
+            "toCourse": "继续学习",
+            "admin": "管理员不评价自己的课程",
+            "yours": "你的评价",
+            "edit": "编辑",
+            "delete": "删除",
+            "hiddenNote": "评价已被管理员拒绝，仅你可见。你可以修改后重新提交或删除",
+            "pendingNote": "你的评价正在审核，通过后将显示在网站上。目前仅你可见"
+        },
+        "item": {
+            "edited": "已编辑",
+            "hidden": "已拒绝",
+            "hide": "拒绝",
+            "restore": "发布",
+            "deletedAuthor": "已注销用户",
+            "pending": "审核中",
+            "unpublish": "取消发布"
+        },
+        "list": {
+            "more": "显示更多",
+            "empty": "没有该评分的评价",
+            "loadError": "无法加载评价",
+            "retry": "重试"
+        },
+        "toast": {
+            "saved": "评价已提交审核",
+            "updated": "修改已提交审核",
+            "deleted": "评价已删除",
+            "hidden": "评价已拒绝",
+            "restored": "评价已发布",
+            "error": "无法保存评价"
+        },
+        "confirmDelete": {
+            "title": "删除你的评价？",
+            "message": "评分和文字将被删除，之后可以重新写。",
+            "confirm": "删除"
+        },
+        "confirmHide": {
+            "title": "隐藏这条评价？",
+            "message": "它将从列表中消失，也不计入评分。可随时恢复。",
+            "confirm": "隐藏"
+        },
+        "hero": {
+            "aria": "课程评分 {average}（满分 5），共 {count} 条评价。查看评价"
+        }
+    },
+    "certificate": {
+        "card": {
+            "aria": "证书：{name} 已完成课程「{course}」",
+            "title": "结业证书",
+            "subtitle": "课程结业证明",
+            "certifies": "兹证明",
+            "completed": "已顺利完成以下课程的学习",
+            "lessons": "{count, plural, other {共 # 课}}",
+            "issuedAt": "颁发日期",
+            "code": "验证码",
+            "verify": "验证真伪：{url}"
+        },
+        "list": {
+            "title": "我的证书",
+            "empty": "暂无证书。将课程的所有课时标记为已观看，即可获得带验证码的证书。",
+            "loading": "正在加载证书...",
+            "loadError": "无法加载证书"
+        },
+        "claim": {
+            "aria": "课程结业证书",
+            "title": "课程已完成，恭喜！",
+            "lead": "{count, plural, other {已观看全部 # 课}}。领取带验证码的证书",
+            "issuedTitle": "已获得证书",
+            "issuedLead": "验证码 {code}",
+            "open": "查看证书",
+            "submit": "领取证书",
+            "toast": {
+                "issued": "证书已颁发",
+                "error": "证书颁发失败"
+            }
+        },
+        "page": {
+            "documentTitle": "证书 — {name}",
+            "loading": "正在加载证书...",
+            "notFoundTitle": "未找到证书",
+            "notFound": "没有验证码为 {code} 的证书。请检查链接或验证码。",
+            "loadError": "证书加载失败",
+            "retry": "重试",
+            "verified": "真实有效的证书 · 颁发于 {date}",
+            "heading": "{name} — 「{course}」",
+            "actions": "证书操作",
+            "downloadPng": "下载 PNG",
+            "print": "打印 / PDF",
+            "copyLink": "复制链接",
+            "linkedIn": "添加到 LinkedIn",
+            "recipient": "获得者",
+            "course": "课程",
+            "lessons": "课程课时数",
+            "code": "验证码",
+            "toast": {
+                "exportError": "图片保存失败",
+                "copied": "链接已复制",
+                "copyError": "链接复制失败"
+            },
+            "seoDescription": "{name} 已在 CourseHub 完成课程「{course}」。可通过验证码 {code} 验证证书真伪。"
+        }
+    },
+    "playback": {
+        "continue": "继续 · 第 {number} 课",
+        "cardHint": "上次学到第 {number} 课：{title}"
+    },
+    "seo": {
+        "courseTitle": "{title} — {count, plural, other {共 # 课}} | CourseHub",
+        "landingTitle": "CourseHub — 在线课程创作平台",
+        "landingDescription": "用于创建课程大纲、课时和学习材料的演示平台。"
+    },
+    "newsletter": {
+        "form": {
+            "emailLabel": "邮箱",
+            "emailPlaceholder": "you@example.com",
+            "submit": "订阅",
+            "consent": "我同意接收有关新课程和文章的邮件，并同意为此处理我的邮箱地址。可随时退订。",
+            "consentRequired": "请勾选同意后再订阅",
+            "emailRequired": "请输入邮箱",
+            "emailInvalid": "请检查邮箱地址，似乎有误",
+            "tooMany": "尝试次数过多，请稍等一分钟再试",
+            "failed": "订阅失败，请稍后再试",
+            "hint": "我们会发送一封确认邮件——确认后才会开始发送。每月最多几封。",
+            "sentTitle": "请查收邮件",
+            "sentText": "我们已向 {email} 发送邮件。请点击其中的链接确认订阅。如果该地址已订阅，则不会收到新邮件。",
+            "another": "使用其他邮箱"
+        },
+        "landing": {
+            "title": "还没准备好开始？",
+            "lead": "订阅后，新模块、文章和题目讲解上线时我们会通知您。"
+        },
+        "confirm": {
+            "title": "确认订阅",
+            "working": "正在确认订阅...",
+            "doneTitle": "订阅已确认",
+            "doneText": "谢谢！我们会为您发送新课程和文章。可通过任意邮件中的链接退订。",
+            "invalidText": "确认链接已过期或失效。请重新订阅，以获取新的邮件。"
+        },
+        "unsubscribe": {
+            "title": "退订邮件",
+            "text": "不想再收到 CourseHub 的邮件？点击按钮，我们将停止发送。",
+            "button": "退订",
+            "working": "正在退订...",
+            "doneTitle": "您已退订",
+            "doneText": "您将不再收到邮件。改变主意了？可在首页重新订阅。",
+            "invalidText": "退订链接已损坏。请从邮件中打开完整链接，或在邮件客户端中点击“退订”。"
+        },
+        "invalidTitle": "链接无效",
+        "errorTitle": "出了点问题",
+        "errorText": "服务器没有响应。请检查网络后重试。",
+        "retry": "重试",
+        "toCourse": "前往课程",
+        "toHome": "返回首页"
+    },
+    "a11y": {
+        "accountSections": "账户栏目",
+        "close": "关闭",
+        "closeModal": "关闭对话框",
+        "closeNotification": "关闭通知",
+        "closePanel": "关闭面板",
+        "confirmation": "确认",
+        "dialog": "对话框",
+        "menu": "菜单",
+        "notifications": "通知",
+        "pageLoading": "页面加载中…",
+        "panel": "面板",
+        "password": {
+            "hidden": "密码已隐藏",
+            "hide": "隐藏密码",
+            "show": "显示密码",
+            "shown": "密码已显示"
+        },
+        "progress": "进度",
+        "removeTag": "删除标签 {tag}",
+        "skipToContent": "跳到主要内容",
+        "toHome": "CourseHub 首页",
+        "user": "用户"
+    },
+    "account": {
+        "delete": {
+            "button": "删除账户",
+            "cancel": "取消",
+            "confirm": "是的，删除",
+            "description": "你可以在这里删除账户。这是最后的手段——请仅在确定时使用。",
+            "error": "无法删除账户",
+            "irreversible": "此操作无法撤销。",
+            "modalAria": "确认删除账户",
+            "modalBody": "你将被自动退出登录，账户将从系统中清除。",
+            "modalTitle": "确认删除",
+            "question": "确定要继续吗？",
+            "title": "删除账户"
+        },
+        "nav": {
+            "analytics": "数据分析",
+            "newsletter": "邮件订阅",
+            "profile": "个人资料",
+            "settings": "账户",
+            "support": "客服支持",
+            "supportInbox": "用户请求"
+        },
+        "overview": {
+            "empty": "暂无学习进度",
+            "loading": "正在加载课程…"
+        },
+        "profile": {
+            "updateError": "无法更新个人资料"
+        },
+        "username": {
+            "cancel": "取消",
+            "description": "其他用户将看到你的用户名。",
+            "edit": "编辑",
+            "error": "无法更新用户名",
+            "label": "新用户名",
+            "pattern": "3 至 30 个字符：小写拉丁字母、数字和“_”",
+            "save": "保存",
+            "title": "用户名",
+            "updated": "用户名已更新"
+        }
+    },
+    "analytics": {
+        "chart": {
+            "bar": "{date}：{value}",
+            "switch": "图表显示内容",
+            "title": "每日{metric}"
+        },
+        "funnel": {
+            "CERTIFICATES": "证书",
+            "LESSON_OPENERS": "打开课时",
+            "SIGNUPS": "注册",
+            "VIDEO_COMPLETERS": "看完视频",
+            "VIDEO_STARTERS": "开始观看",
+            "VISITORS": "访客",
+            "fromPrevious": "· 占上一步 {percent}",
+            "ofVisitors": "占访客 {percent}"
+        },
+        "metric": {
+            "pageViews": "浏览量",
+            "visitors": "访客"
+        },
+        "page": {
+            "dailyTable": "每日数据表",
+            "day": "日期",
+            "days": "{days} 天",
+            "funnel": "转化漏斗",
+            "lesson": "课时",
+            "lessons": "课时",
+            "loadError": "无法加载数据分析",
+            "loading": "正在加载数据分析…",
+            "noData": "暂无数据",
+            "noReferrers": "暂无来自其他网站的访问",
+            "note": "不使用 cookie 和第三方脚本：访客通过 IP 与浏览器的每日哈希识别，二者本身不被存储。管理员、机器人及开启“请勿追踪”的浏览器不计入统计。原始事件保留 180 天。",
+            "opens": "打开次数",
+            "pages": "页面",
+            "path": "路径",
+            "periods": "时间段",
+            "range": "{range} · 按 UTC 计日",
+            "retry": "重试",
+            "site": "网站",
+            "sources": "来源",
+            "title": "数据分析",
+            "views": "浏览量",
+            "visitors": "访客",
+            "signupProviders": "按登录方式统计注册",
+            "provider": "登录方式",
+            "signups": "注册数",
+            "noSignups": "此期间暂无注册"
+        },
+        "tiles": {
+            "certificates": "证书",
+            "certificatesHint": "本期发放",
+            "pageViews": "页面浏览量",
+            "pageViewsHint": "所有页面跳转",
+            "signups": "注册",
+            "signupsHint": "新账户",
+            "visitors": "访客",
+            "visitorsHint": "每日独立访客之和"
+        }
+    },
+    "article": {
+        "complexity": {
+            "space": "空间复杂度",
+            "time": "时间复杂度"
+        },
+        "coverAlt": "默认图片",
+        "errors": {
+            "create": "无法创建文章",
+            "delete": "无法删除文章",
+            "loadList": "无法加载文章",
+            "notFound": "文章不存在或无法访问",
+            "update": "无法更新文章"
+        },
+        "inCourse": "课程中",
+        "inCourseModules": "课程中 · {modules}",
+        "lessonNumber": "第 {number} 课",
+        "lessons": "文章相关课时",
+        "loading": "正在加载文章…",
+        "moduleRef": "模块 {number} · {title}",
+        "notFound": "未找到文章",
+        "readingTime": "约 {minutes} 分钟",
+        "retry": "重试",
+        "summary": "内容摘要",
+        "tags": "文章标签",
+        "unknownFormat": "未知格式"
+    },
+    "articleForm": {
+        "block": {
+            "code": {
+                "code": "代码",
+                "filename": "文件名（可选）",
+                "language": "语言"
+            },
+            "complexity": {
+                "description": "说明（可选）",
+                "space": "空间复杂度",
+                "time": "时间复杂度"
+            },
+            "features": {
+                "add": "+ 添加特性",
+                "itemText": "特性描述",
+                "itemTitle": "特性标题",
+                "items": "列表项",
+                "remove": "删除特性",
+                "sectionPlaceholder": "输入特性列表的标题",
+                "sectionTitle": "分节标题（例如“主要特性”）"
+            },
+            "image": {
+                "alt": "替代文本",
+                "caption": "图片说明",
+                "url": "图片 URL"
+            },
+            "note": {
+                "ERROR": "错误",
+                "INFO": "信息",
+                "WARNING": "警告",
+                "text": "注释内容",
+                "type": "注释类型"
+            },
+            "text": {
+                "content": "内容",
+                "format": "格式"
+            }
+        },
+        "blockType": {
+            "CODE": "代码",
+            "COMPLEXITY": "复杂度",
+            "FEATURES": "特性",
+            "IMAGE": "图片",
+            "NOTE": "注释",
+            "TEXT": "文本"
+        },
+        "blocks": {
+            "add": "+ {label}",
+            "empty": "还没有内容块。请使用上方工具栏添加内容",
+            "legend": "内容块",
+            "remove": "删除",
+            "unknown": "未知的内容块类型"
+        },
+        "cancel": "取消",
+        "code": {
+            "checking": "正在检查…",
+            "hint": "形如“Гл-08”的编号会把文章加入课程大纲和课时侧栏。文章所属模块根据其课时编号自动确定。",
+            "kind": "类型",
+            "kindOption": "{prefix} · {label}",
+            "kindPlaceholder": "无编号",
+            "legend": "课程侧栏",
+            "lessons": "课时（全局编号：28 或 12–14, 79）",
+            "lessonsAria": "文章相关课时",
+            "missing": "课程中没有这一课",
+            "module": "模块 {number}",
+            "number": "编号（1–99）",
+            "priority": "优先级",
+            "priorityPlaceholder": "未设置"
+        },
+        "cover": {
+            "alt": "替代文本",
+            "caption": "图片说明（可选）",
+            "legend": "封面",
+            "url": "图片 URL"
+        },
+        "errors": {
+            "codeIncomplete": "编号由两部分组成：请选择类型并填写编号，或同时清空两项。",
+            "kindNumberRange": "文章编号必须是 {min} 到 {max} 之间的整数。",
+            "lessonsInvalid": "课时编号：用逗号分隔的整数，范围用短横线表示（12–14, 28）。",
+            "lessonsRequired": "有编号的文章必须至少关联一个课时。",
+            "lessonsTooMany": "一篇文章最多关联 {max} 个课时。"
+        },
+        "main": {
+            "category": "分类",
+            "categoryPlaceholder": "选择分类",
+            "description": "完整描述",
+            "lead": "导语段落",
+            "legend": "基本信息",
+            "level": "难度",
+            "problemId": "题目 ID（Problem ID）",
+            "readingTime": "阅读时长（分钟）",
+            "slug": "Slug（URL）",
+            "status": "状态",
+            "title": "标题"
+        },
+        "priority": {
+            "P1": "P1 — 课程上线前",
+            "P2": "P2 — 随首个课时所在模块",
+            "P3": "P3 — 按需"
+        },
+        "save": "保存",
+        "seo": {
+            "description": "SEO 描述",
+            "keywords": "输入关键词",
+            "legend": "SEO 设置"
+        },
+        "status": {
+            "ARCHIVED": "已归档",
+            "DRAFT": "草稿",
+            "PUBLISHED": "已发布"
+        },
+        "tags": {
+            "legend": "标签",
+            "placeholder": "输入标签后按 Enter"
+        },
+        "titleEdit": "编辑文章",
+        "titleNew": "新文章",
+        "toast": {
+            "created": "文章已创建",
+            "lessonsError": "文章已保存，但未能关联课时",
+            "missingLessons": "课程中不存在这些课时：{lessons}",
+            "saveError": "无法保存文章",
+            "updated": "文章已更新"
+        }
+    },
+    "auth": {
+        "demo": {
+            "title": "CourseHub 演示登录",
+            "subtitle": "演示账户。无需注册或个人信息。",
+            "student": "学生",
+            "author": "作者",
+            "admin": "管理员",
+            "failed": "登录失败，请重试。",
+            "reset": "重置演示数据",
+            "resetMessage": "本地课程、文章、购买记录、学习进度和评价将恢复初始状态，您将退出演示账户。",
+            "disclaimer": "演示项目。数据仅保存在浏览器中。",
+            "projectLinks": "源代码链接"
+        },
+        "callback": {
+            "denied": "登录已取消",
+            "failed": "登录失败，请重试",
+            "serverError": "登录服务暂时不可用，请稍后再试",
+            "working": "正在完成登录…"
+        },
+        "dialog": {
+            "aria": "登录 CourseHub",
+            "providers": "登录方式",
+            "subtitle": "登录以保存你的学习进度",
+            "title": "登录 CourseHub"
+        },
+        "providers": {
+            "yandex": "Yandex ID",
+            "github": "GitHub",
+            "google": "Google"
+        },
+        "consent": {
+            "before": "我同意",
+            "consentLink": "个人数据处理",
+            "middle": "并确认已阅读",
+            "privacyLink": "个人数据处理政策",
+            "required": "请勾选同意后登录"
+        }
+    },
+    "comments": {
+        "confirmDelete": {
+            "confirm": "删除",
+            "message": "内容将被永久删除，无法恢复。",
+            "title": "删除评论？"
+        },
+        "confirmHide": {
+            "confirm": "隐藏",
+            "message": "其他用户将无法再看到它。可随时恢复。",
+            "title": "隐藏评论？"
+        },
+        "deletedUser": "已删除的用户",
+        "deletedUserMention": "已删除的用户",
+        "empty": "还没有评论。来提出第一个问题吧！",
+        "errors": {
+            "delete": "无法删除评论",
+            "load": "无法加载评论",
+            "loadReplies": "无法加载回复",
+            "notFound": "该评论已被删除或隐藏",
+            "reply": "无法发送回复",
+            "restore": "无法恢复评论",
+            "save": "无法保存更改",
+            "send": "无法发送评论"
+        },
+        "form": {
+            "cancel": "取消",
+            "placeholder": "写下评论…",
+            "submit": "发送",
+            "tooLong": "最多 {max} 个字符"
+        },
+        "guestHint": "登录后即可提问或回复。",
+        "item": {
+            "delete": "删除",
+            "deletedStub": "该评论已删除",
+            "edit": "编辑",
+            "edited": "已编辑",
+            "hidden": "已隐藏",
+            "hiddenStub": "该评论已被管理员隐藏",
+            "hide": "隐藏",
+            "restore": "恢复",
+            "save": "保存"
+        },
+        "loadMore": "显示更多评论",
+        "loading": "正在加载评论…",
+        "login": "登录",
+        "moreReplies": "显示更多回复（{count}）",
+        "reply": "回复",
+        "replyPlaceholder": "你的回复…",
+        "replyTo": "回复 @{name}…",
+        "retry": "重试",
+        "title": "评论",
+        "toast": {
+            "deleted": "评论已删除",
+            "hidden": "评论已隐藏",
+            "restored": "评论已恢复"
+        }
+    },
+    "course": {
+        "errors": {
+            "create": "无法创建课程",
+            "load": "无法加载课程",
+            "progress": "无法加载学习进度",
+            "update": "无法更新课程"
+        },
+        "page": {
+            "edit": "编辑课程",
+            "editShort": "编辑",
+            "openMenu": "打开课程菜单",
+            "syllabus": "课程大纲"
+        },
+        "progress": {
+            "continue": "继续学习",
+            "stats": "课程统计",
+            "title": "学习进度",
+            "watched": "已观看："
+        },
+        "sidebar": {
+            "aria": "课程课时",
+            "empty": "课时即将上线",
+            "loading": "正在加载课程…",
+            "unsectioned": "未分组",
+            "moduleInDevelopment": "开发中"
+        },
+        "syllabus": {
+            "lead": "模块、课时与侧栏文章：术语表、速查表、算法和面试题。",
+            "loading": "正在加载课程大纲…",
+            "retry": "重试",
+            "title": "课程大纲"
+        }
+    },
+    "courseAdmin": {
+        "errors": {
+            "createSection": "无法创建分组",
+            "deleteSection": "无法删除分组",
+            "saveChanges": "无法保存更改",
+            "saveCourse": "无法保存课程",
+            "saveRanges": "无法保存模块范围",
+            "updateSection": "无法更新分组"
+        },
+        "form": {
+            "cancel": "取消",
+            "create": "创建课程",
+            "description": "课程简介",
+            "published": "已发布",
+            "saveChanges": "保存更改",
+            "title": "课程名称"
+        },
+        "manage": {
+            "allLessons": "全部课时",
+            "filterAria": "课时筛选",
+            "titleEdit": "编辑课程",
+            "titleNew": "创建新课程",
+            "unsectioned": "未分组（{count}）"
+        },
+        "ranges": {
+            "cancel": "取消",
+            "empty": "请先创建课程分组。",
+            "from": "起始课时",
+            "hint": "课时所属模块根据其编号计算：课时归入包含该编号范围的模块。各范围从第 1 课起首尾相接。两个边界都留空，该分组即不再作为模块。",
+            "incomplete": "模块 {number}：请填写两个边界，或同时清空以使该分组不再作为模块。",
+            "required": "请至少为一个模块设置范围。",
+            "save": "保存范围",
+            "title": "模块范围",
+            "to": "结束课时"
+        },
+        "sectionForm": {
+            "cancel": "取消",
+            "name": "分组名称",
+            "order": "顺序（模块编号：2 → “02”）",
+            "save": "保存",
+            "slug": "URL 地址（slug）",
+            "titleEdit": "编辑课程分组",
+            "titleNew": "新建课程分组"
+        },
+        "sectionList": {
+            "add": "+ 添加分组",
+            "cancel": "取消",
+            "confirmText": "该分组下的分类将失去与其的关联。",
+            "confirmTitle": "删除分组“{title}”？",
+            "delete": "删除",
+            "deleteAria": "删除：{title}",
+            "edit": "编辑",
+            "editAria": "编辑：{title}",
+            "empty": "尚未添加分组",
+            "title": "导航分组"
+        },
+        "toast": {
+            "courseCreated": "课程已创建",
+            "courseUpdated": "课程已更新",
+            "lessonCreated": "课时已创建",
+            "lessonDeleted": "课时已删除",
+            "lessonUpdated": "课时已更新",
+            "rangesReassigned": "范围已保存，已为 {count} 个课时重新计算模块",
+            "rangesSaved": "模块范围已保存",
+            "sectionCreated": "分组已创建",
+            "sectionDeleted": "分组已删除",
+            "sectionUpdated": "分组已更新"
+        }
+    },
+    "coverage": {
+        "articles": "文章数",
+        "caption": "按课程模块划分的侧栏文章",
+        "codes": "编号",
+        "created": "已创建 {created}/{total}",
+        "lessons": "课时",
+        "module": "模块",
+        "note": "合计为课程中不重复的文章数。关联到多个模块课时的文章会在每个模块中分别计入，因此各模块之和（{sum}）大于合计。",
+        "openArticle": "打开文章 {code}",
+        "openArticleTitled": "打开文章 {code}“{title}”",
+        "problems": {
+            "articlesWithoutLessons": "有编号但未关联课时的文章：{codes}",
+            "lessonsOutsideModules": "不属于任何模块但含文章的课时：{lessons}"
+        },
+        "total": "合计",
+        "withArticles": "含文章"
+    },
+    "curriculum": {
+        "errors": {
+            "coverage": "无法加载课程大纲"
+        },
+        "kind": {
+            "ALGORITHM": "算法",
+            "CHEATSHEET": "速查表",
+            "GLOSSARY": "术语表",
+            "INTERVIEW_TASK": "面试题",
+            "planned": "{label} · 编写中"
+        },
+        "module": "模块 {number} · {title}",
+        "ranges": {
+            "duplicateOrder": "模块序号 {number} 重复出现。",
+            "gap": "第 {from}–{to} 课不属于任何模块。",
+            "module": "模块 {number}",
+            "notInteger": "{module}：范围边界必须是从 1 开始的整数。",
+            "notSet": "尚未设置模块范围，但课程中已有至第 {to} 课的课时。",
+            "orderMismatch": "{module}（第 {from}–{to} 课）排在模块 {previous} 之前，却包含更靠后的课时。",
+            "overlap": "{module}：第 {from}–{to} 课已属于其他模块。",
+            "reversed": "{module}：范围起点（{from}）大于终点（{to}）。"
+        }
+    },
+    "engagement": {
+        "commentsAria": "{count} 条评论。前往评论区",
+        "errors": {
+            "like": "无法保存点赞"
+        },
+        "like": {
+            "add": "赞",
+            "adminHint": "管理员的点赞不计入统计",
+            "aria": "{action}。{likes}",
+            "remove": "取消赞"
+        },
+        "likes": "{count} 个赞",
+        "views": "{count} 次观看"
+    },
+    "guards": {
+        "unsaved": {
+            "cancel": "留下",
+            "confirm": "不保存并离开",
+            "message": "离开此页面后，所做的更改将会丢失。",
+            "title": "未保存的更改"
+        }
+    },
+    "lessonAdmin": {
+        "block": {
+            "content": "内容",
+            "format": "格式"
+        },
+        "errors": {
+            "create": "无法创建课时",
+            "delete": "无法删除课时",
+            "load": "无法加载课时",
+            "update": "无法更新课时"
+        },
+        "form": {
+            "cancel": "取消",
+            "codeEditor": "配套代码编辑器练习",
+            "description": "描述",
+            "duration": "时长（秒）",
+            "free": "免费观看",
+            "module": "模块",
+            "moduleHint": "根据课时编号确定",
+            "name": "课时名称",
+            "noRanges": "课程尚未设置模块范围：课时将暂不归属模块，设置范围后会自动分配。",
+            "order": "序号",
+            "outOfRanges": "编号不在任何模块范围内——服务器不会保存该课时。请先扩展范围。",
+            "save": "保存",
+            "titleEdit": "编辑课时",
+            "titleNew": "新课时",
+            "video": "视频链接"
+        },
+        "list": {
+            "add": "+ 添加课时",
+            "cancel": "取消",
+            "confirmText": "该课时将从课程中永久删除。",
+            "confirmTitle": "删除课时“{title}”？",
+            "delete": "删除",
+            "deleteAria": "删除：{title}",
+            "edit": "编辑",
+            "editAria": "编辑：{title}",
+            "empty": "尚未添加课时",
+            "free": "免费",
+            "meta": "{minutes} 分钟 | {access}",
+            "module": "模块 {number}",
+            "paid": "付费",
+            "title": "课程课时"
+        }
+    },
+    "navAdmin": {
+        "cancel": "取消",
+        "categories": {
+            "add": "+ 添加分类",
+            "confirmText": "该分类下的文章将失去与其的关联。",
+            "confirmTitle": "删除分类“{title}”？",
+            "empty": "尚未添加分类",
+            "title": "导航分类"
+        },
+        "category": {
+            "name": "分类名称",
+            "section": "所属分组",
+            "sectionPlaceholder": "选择分组",
+            "titleEdit": "编辑分类",
+            "titleNew": "新建分类"
+        },
+        "delete": "删除",
+        "deleteAria": "删除：{title}",
+        "edit": "编辑",
+        "editAria": "编辑：{title}",
+        "errors": {
+            "createCategory": "无法创建分类",
+            "createSection": "无法创建分组",
+            "deleteCategory": "无法删除分类",
+            "deleteSection": "无法删除分组",
+            "generic": "无法完成该操作",
+            "loadTree": "无法加载导航",
+            "updateCategory": "无法更新分类",
+            "updateSection": "无法更新分组"
+        },
+        "management": {
+            "title": "导航管理"
+        },
+        "order": "排序",
+        "save": "保存",
+        "section": {
+            "name": "分组名称",
+            "titleEdit": "编辑分组",
+            "titleNew": "新建分组"
+        },
+        "sections": {
+            "add": "+ 添加分组",
+            "confirmText": "该分组下的分类将失去与其的关联。",
+            "confirmTitle": "删除分组“{title}”？",
+            "empty": "尚未添加分组",
+            "title": "导航分组"
+        },
+        "toast": {
+            "categoryCreated": "分类已创建",
+            "categoryDeleted": "分类已删除",
+            "categoryUpdated": "分类已更新",
+            "sectionCreated": "分组已创建",
+            "sectionDeleted": "分组已删除",
+            "sectionUpdated": "分组已更新"
+        },
+        "tree": {
+            "aria": "文章导航",
+            "delete": "删除",
+            "deleteArticleAria": "删除文章“{title}”",
+            "edit": "编辑",
+            "editArticleAria": "编辑文章“{title}”",
+            "empty": "文章即将上线",
+            "loading": "正在加载导航…",
+            "retry": "重试"
+        }
+    },
+    "newsletterAdmin": {
+        "campaigns": {
+            "empty": "暂无推送记录。",
+            "error": "发送出错",
+            "failed": "· 未送达 {count}",
+            "meta": "{date} · 已发送 {sent}/{total}",
+            "progress": "发送进度",
+            "resume": "继续发送",
+            "title": "推送记录"
+        },
+        "confirm": {
+            "message": "已确认的订阅者（{count} 人）将收到“{subject}”。发送后无法撤销。",
+            "ok": "发送给全部",
+            "title": "发送本期推送？"
+        },
+        "form": {
+            "body": "正文",
+            "bodyPlaceholder": "段落之间空一行。https://… 链接将可点击。",
+            "hint": "邮件以纯文本加简洁排版发送：正文中的 HTML 不会执行。请先给自己发送测试邮件。",
+            "sendAll": "发送给全部（{count}）",
+            "subject": "邮件主题",
+            "subjectPlaceholder": "模块 02：Signals 已开放",
+            "test": "发给自己测试",
+            "title": "新一期推送"
+        },
+        "lead": "通过邮件确认的订阅。每封邮件都包含退订链接，并支持在邮件客户端中一键退订。",
+        "loadError": "无法加载邮件订阅",
+        "retry": "重试",
+        "smtpWarning": "服务器未配置 SMTP（SMTP_HOST）：邮件不会发出，而是写入后端日志。仍可订阅和发起推送，但不会有人收到。",
+        "status": {
+            "FAILED": "已中止",
+            "SENDING": "发送中",
+            "SENT": "已发送"
+        },
+        "tiles": {
+            "confirmed": "订阅者",
+            "confirmedHint": "已确认邮箱——会收到推送",
+            "pending": "待确认",
+            "pendingHint": "尚未点击邮件中的链接",
+            "unsubscribed": "已退订",
+            "unsubscribedHint": "不再向其发送推送"
+        },
+        "title": "邮件订阅",
+        "toast": {
+            "resumeError": "无法继续推送",
+            "resumed": "已继续发送",
+            "startError": "无法发起推送",
+            "started": "推送已开始——邮件在后台发送",
+            "testError": "无法发送测试邮件",
+            "testSent": "测试邮件已发送到你的邮箱"
+        }
+    },
+    "notifications": {
+        "deletedActor": "已删除的用户",
+        "empty": "这里会显示对你评论的回复。",
+        "errors": {
+            "load": "无法加载通知"
+        },
+        "lessonMeta": "第 {number} 课 · {title} · {time}",
+        "more": "显示更多",
+        "readAll": "全部标为已读",
+        "replied": "回复了你的评论",
+        "title": "通知",
+        "unread": "通知：{count} 条未读",
+        "unreadMark": "未读"
+    },
+    "profile": {
+        "accountType": "账户类型："
+    },
+    "reference": {
+        "currentLesson": "你当前在这一课",
+        "draft": "草稿",
+        "drawer": {
+            "allArticles": "全部参考文章（含大纲以外的文章）→",
+            "backToFilter": "返回课程文章",
+            "backToFilterAria": "返回课程文章筛选",
+            "backToList": "返回列表",
+            "backToListAria": "返回文章列表",
+            "delete": {
+                "cancel": "取消",
+                "confirm": "删除",
+                "done": "文章已删除",
+                "error": "删除文章时出错",
+                "pending": "正在删除…",
+                "text": "此操作无法撤销。",
+                "title": "删除文章？"
+            },
+            "lessonNotPublished": "第 {number} 课尚未发布",
+            "loading": "正在加载课程文章…",
+            "nothingFound": "未找到相关内容。",
+            "open": "打开参考资料",
+            "openHint": "参考资料：本课文章及全部文章",
+            "retry": "重试",
+            "searchIn": {
+                "course": "在整个课程中搜索",
+                "lesson": "在本课中搜索",
+                "module": "在本模块中搜索"
+            },
+            "title": "参考资料",
+            "dockHint": "将按钮拖到屏幕左侧或右侧，参考资料将从该侧打开。键盘：Shift + 方向键"
+        },
+        "emptyLesson": "本课暂无文章。",
+        "emptyModule": "本课所在模块暂无文章——随课程更新陆续上线。",
+        "errors": {
+            "course": "无法加载课程文章",
+            "lesson": "无法加载本课文章"
+        },
+        "filter": {
+            "course": "整个课程",
+            "kindCount": "{label}：{count}",
+            "kindGroup": "文章类型",
+            "lesson": "课时",
+            "lessonNumber": "第 {number} 课",
+            "module": "模块",
+            "moduleNumber": "模块 {number}",
+            "reset": "重置",
+            "scopeGroup": "搜索范围",
+            "searchLabel": "搜索文章",
+            "searchPlaceholder": "标题或编号：гл08、signal"
+        },
+        "lessonHeading": "第 {number} 课的文章",
+        "lessonsLabel": "课时：",
+        "moduleFallbackHint": "第 {number} 课没有专属文章——显示其所在模块的文章。",
+        "moduleHeading": "模块 {number} 的文章 · {title}",
+        "moduleHeadingPlain": "模块文章",
+        "moreLessons": "也出现在课时：",
+        "watchInLesson": "在第 {lesson} 课中观看"
+    },
+    "routes": {
+        "accountSettings": "账户设置",
+        "analytics": "数据分析",
+        "certificate": "证书",
+        "course": "课程",
+        "editArticle": "编辑文章",
+        "editCourse": "编辑课程",
+        "newArticle": "新文章",
+        "newCourse": "新课程",
+        "newsletter": "邮件订阅",
+        "newsletterConfirm": "确认订阅",
+        "newsletterUnsubscribe": "退订邮件",
+        "profile": "个人资料",
+        "support": "客服支持",
+        "supportInbox": "用户请求",
+        "legal": {
+            "privacy": "隐私政策",
+            "consent": "数据处理同意书",
+            "publication": "发布同意书",
+            "terms": "使用条款",
+            "cookies": "Cookie 政策"
+        }
+    },
+    "time": {
+        "hoursAgo": "{n} 小时前",
+        "justNow": "刚刚",
+        "minutesAgo": "{n} 分钟前",
+        "yesterday": "昨天"
+    },
+    "validation": {
+        "email": "邮箱格式不正确",
+        "fallback": "无效的值",
+        "max": "数值不能大于 {n}",
+        "maxItemLength": "每项最多 {n} 个字符",
+        "maxItems": "最多 {n} 项",
+        "maxlength": "最多 {n} 个字符",
+        "min": "数值不能小于 {n}",
+        "minlength": "最少 {n} 个字符",
+        "pattern": "格式无效：仅限小写拉丁字母、数字、“-”和“_”",
+        "required": "此项为必填项",
+        "requiredSelect": "请选择一项",
+        "requiredTags": "请至少添加一个标签",
+        "reserved": "该名称已被保留"
+    },
+    "lessonUi": {
+        "card": {
+            "articles": "本课文章：{codes}",
+            "completed": "已完成",
+            "paid": "付费课时",
+            "pending": "即将推出"
+        },
+        "errors": {
+            "forbidden": "该课时仅对订阅用户开放",
+            "load": "无法加载课时",
+            "progress": "无法更新进度",
+            "unauthorizedOpen": "登录后即可打开课时",
+            "unauthorizedProgress": "登录后即可保存进度"
+        },
+        "view": {
+            "loading": "正在加载课时…",
+            "next": "下一课",
+            "notSelected": "未选择课时",
+            "unknownFormat": "未知格式",
+            "watched": "已观看"
+        },
+        "pending": {
+            "title": "课程制作中",
+            "text": "课时内容正在准备中，完成后将自动显示。",
+            "goTo": "前往课程 {{title}}"
+        }
+    },
+    "likes": {
+        "title": "我的点赞",
+        "tabs": {
+            "aria": "显示内容",
+            "lessons": "课时 · {count}",
+            "articles": "文章 · {count}"
+        },
+        "module": "模块 {number}",
+        "minutes": "{minutes} 分钟",
+        "readingTime": "约 {minutes} 分钟阅读",
+        "emptyLessons": "点击课时中的爱心，将其保存在这里以便快速访问。",
+        "emptyArticles": "在参考资料中点赞文章——它们会汇集在这里。",
+        "more": "显示最近 {shown} 条，共 {total} 条",
+        "loadError": "无法加载点赞内容"
+    },
+    "support": {
+        "title": "客服支持",
+        "lead": "课程问题、网站错误或登录问题——请写信给我们。回复将显示在此处。",
+        "category": {
+            "QUESTION": "课程问题",
+            "BUG": "网站错误",
+            "ACCOUNT": "账户与登录",
+            "OTHER": "其他"
+        },
+        "status": {
+            "OPEN": "等待回复",
+            "ANSWERED": "已回复",
+            "CLOSED": "已关闭"
+        },
+        "form": {
+            "title": "新请求",
+            "lead": "请描述发生了什么：哪个页面、哪个浏览器、您期望看到什么。",
+            "category": "主题",
+            "subject": "简述",
+            "subjectPlaceholder": "例如：第 28 课的视频无法播放",
+            "body": "消息",
+            "bodyPlaceholder": "请详细说明…",
+            "submit": "发送",
+            "hint": "我们通常在 1–2 个工作日内回复。",
+            "limit": "您有 {count} 个请求等待回复。我们回复后即可提交新的请求。",
+            "sent": "请求已发送，回复将显示在此页面",
+            "error": "无法发送请求"
+        },
+        "mine": {
+            "title": "我的请求",
+            "empty": "暂无请求。",
+            "reply": "客服回复",
+            "waiting": "等待客服回复。",
+            "loadError": "无法加载请求",
+            "retry": "重试"
+        }
+    },
+    "supportAdmin": {
+        "title": "用户请求",
+        "lead": "回复将显示在用户的个人资料中。",
+        "filter": {
+            "aria": "请求状态",
+            "OPEN": "等待回复",
+            "ANSWERED": "已回复",
+            "CLOSED": "已关闭",
+            "ALL": "全部"
+        },
+        "empty": "这里是空的。",
+        "loadError": "无法加载请求",
+        "retry": "重试",
+        "reply": "您的回复",
+        "answer": "回复",
+        "editReply": "修改回复",
+        "close": "关闭",
+        "form": {
+            "label": "回复",
+            "placeholder": "您好！…",
+            "send": "发送回复",
+            "cancel": "取消"
+        },
+        "confirm": {
+            "title": "关闭请求？",
+            "message": "“{subject}”将移至已关闭，无法再回复。",
+            "ok": "关闭"
+        },
+        "toast": {
+            "replied": "回复已发送给用户",
+            "repliedNoEmail": "回复已保存，用户可在个人资料中看到",
+            "replyError": "无法发送回复",
+            "closed": "请求已关闭",
+            "closeError": "无法关闭请求"
+        }
+    },
+    "cookies": {
+        "banner": {
+            "aria": "Cookie 提示",
+            "text": "本站使用登录所必需的 Cookie，并在您允许的情况下进行自有访问统计，不使用第三方统计工具。",
+            "more": "了解更多",
+            "necessary": "仅必要",
+            "accept": "接受"
+        },
+        "page": {
+            "current": "您在此浏览器中的选择：",
+            "change": "更改选择",
+            "choice": {
+                "all": "允许统计",
+                "necessary": "仅必要 Cookie",
+                "none": "尚未选择"
+            }
+        }
+    },
+    "legal": {
+        "nav": "文件"
+    }
+}

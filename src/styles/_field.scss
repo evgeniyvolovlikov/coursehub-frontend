@@ -1,0 +1,28 @@
+/*
+ * Общие состояния полей ввода (input, textarea, select, tags-input).
+ *
+ * Ошибка — красная линия снизу, рамка поля остаётся обычной.
+ *
+ * БЫЛО: красный border-bottom + inset-тень. У скруглённого поля цвет рамки меняется
+ * посреди дуги угла: серый бок переходил в красный низ «заусенцем», а тень повторяла
+ * скругление и загибалась вверх.
+ * СТАЛО: рамка одного цвета со всех сторон, а линия — фон-полоска высотой 2px у нижнего
+ * края, ровно между скруглениями (ширина минус два радиуса). Цвета на дугах не стыкуются,
+ * вёрстка не сдвигается: размеры рамки не меняются.
+ *
+ * В фокусе рамка принимает цвет фокуса, красная линия остаётся: видно и где курсор,
+ * и что в поле ошибка.
+ */
+$error-line-width: 2px;
+
+@mixin error-underline {
+    background-image: linear-gradient(var(--status-error), var(--status-error));
+    background-repeat: no-repeat;
+    background-position: center bottom;
+    background-size: calc(100% - 2 * var(--radius-md)) $error-line-width;
+
+    &:focus,
+    &:focus-within {
+        border-color: var(--border-focus);
+    }
+}

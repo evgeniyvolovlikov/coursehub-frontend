@@ -1,0 +1,64 @@
+@use 'media' as m;
+
+.course-reviews {
+    display: flex;
+    flex-direction: column;
+    gap: var(--unit-4);
+
+    &__title {
+        margin: 0;
+        color: var(--text-primary);
+        font-size: var(--font-size-xl);
+        font-weight: var(--font-weight-bold);
+    }
+
+    &__lead {
+        margin: 0;
+        color: var(--text-secondary);
+        font-size: var(--font-size-sm);
+    }
+
+    /* Слева — сводка и форма, справа — лента; на узком экране — друг под другом */
+    &__layout {
+        display: grid;
+        align-items: start;
+        gap: var(--unit-6) var(--unit-8);
+        grid-template-columns: minmax(0, 1fr);
+
+        @include m.media-above('lg') {
+            grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+        }
+    }
+
+    &__aside,
+    &__feed {
+        display: flex;
+        flex-direction: column;
+        gap: var(--unit-4);
+    }
+
+    &__state {
+        margin: 0;
+        color: var(--text-muted);
+        font-size: var(--font-size-sm);
+
+        &--error {
+            display: flex;
+            align-items: center;
+            gap: var(--unit-2);
+            color: var(--status-error);
+        }
+    }
+
+    &__list {
+        display: grid;
+        gap: var(--unit-3);
+        margin: 0;
+        padding: 0;
+        list-style: none;
+    }
+
+    &__more {
+        align-self: center;
+    }
+}

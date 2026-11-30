@@ -1,0 +1,100 @@
+<section
+    class="category-list"
+    aria-labelledby="nav-categories-title"
+>
+    <div class="category-list__header">
+        <h3 id="nav-categories-title">{{ "navAdmin.categories.title" | transloco }}</h3>
+        <button
+            app-button
+            type="button"
+            variant="outline"
+            size="m"
+            [disabled]="isMutating()"
+            (click)="addCategory.emit()"
+        >
+            {{ "navAdmin.categories.add" | transloco }}
+        </button>
+    </div>
+
+    @if (categories().length) {
+        <ul class="category-list__items">
+            @for (category of categories(); track category.id) {
+                <li class="nav-item-card">
+                    <div class="nav-item-card__main">
+                        <span class="nav-item-card__order">#{{ category.orderIndex }}</span>
+                        <span class="nav-item-card__title">{{ category.title }}</span>
+                    </div>
+                    <div class="nav-item-card__right">
+                        <span class="nav-item-card__meta">
+                            {{ sectionTitle()(category.sectionId) }}
+                        </span>
+                        <div class="nav-item-card__actions">
+                            <button
+                                app-button
+                                type="button"
+                                variant="filled"
+                                size="s"
+                                [disabled]="isMutating()"
+                                [attr.aria-label]="'navAdmin.editAria' | transloco: { title: category.title }"
+                                (click)="requestEdit.emit(category)"
+                            >
+                                {{ "navAdmin.edit" | transloco }}
+                            </button>
+                            <button
+                                app-button
+                                type="button"
+                                variant="filled"
+                                color="error"
+                                size="s"
+                                [disabled]="isMutating()"
+                                [attr.aria-label]="'navAdmin.deleteAria' | transloco: { title: category.title }"
+                                (click)="requestDeleteCategory(category)"
+                            >
+                                {{ "navAdmin.delete" | transloco }}
+                            </button>
+                        </div>
+                    </div>
+                </li>
+            }
+        </ul>
+    } @else {
+        <p class="empty-text">{{ "navAdmin.categories.empty" | transloco }}</p>
+    }
+</section>
+
+@if (deletingCategory(); as target) {
+    <app-modal
+        [isOpen]="true"
+        size="s"
+        [ariaLabel]="'navAdmin.categories.confirmTitle' | transloco: { title: target.title }"
+        (isOpenChange)="!$event && cancelDeleteCategory()"
+    >
+        <div class="delete-confirm">
+            <h2 class="delete-confirm__title">
+                {{ "navAdmin.categories.confirmTitle" | transloco: { title: target.title } }}
+            </h2>
+            <p class="delete-confirm__text">{{ "navAdmin.categories.confirmText" | transloco }}</p>
+            <div class="delete-confirm__actions">
+                <button
+                    app-button
+                    type="button"
+                    variant="outline"
+                    [disabled]="isMutating()"
+                    (click)="cancelDeleteCategory()"
+                >
+                    {{ "navAdmin.cancel" | transloco }}
+                </button>
+                <button
+                    app-button
+                    type="button"
+                    variant="filled"
+                    color="error"
+                    [disabled]="isMutating()"
+                    (click)="confirmDeleteCategory()"
+                >
+                    {{ "navAdmin.delete" | transloco }}
+                </button>
+            </div>
+        </div>
+    </app-modal>
+}

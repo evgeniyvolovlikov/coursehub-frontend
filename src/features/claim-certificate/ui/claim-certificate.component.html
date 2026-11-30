@@ -1,0 +1,58 @@
+@if (visible()) {
+    <section
+        class="claim-certificate"
+        [class.claim-certificate--issued]="certificate() !== null"
+        aria-live="polite"
+        [attr.aria-label]="'certificate.claim.aria' | transloco"
+    >
+        <span
+            class="claim-certificate__icon"
+            aria-hidden="true"
+        >
+            <app-icon
+                name="graduation-cap"
+                size="l"
+            />
+        </span>
+
+        <div class="claim-certificate__text">
+            @if (certificate(); as issued) {
+                <p class="claim-certificate__title">
+                    {{ "certificate.claim.issuedTitle" | transloco }}
+                </p>
+                <p class="claim-certificate__lead">
+                    {{ "certificate.claim.issuedLead" | transloco: { code: issued.code } }}
+                </p>
+            } @else {
+                <p class="claim-certificate__title">{{ "certificate.claim.title" | transloco }}</p>
+                <p class="claim-certificate__lead">
+                    {{ "certificate.claim.lead" | transloco: { count: progress().totalLessons } }}
+                </p>
+            }
+        </div>
+
+        @if (certificateLink(); as link) {
+            <a
+                app-button
+                variant="outline"
+                size="s"
+                class="claim-certificate__action"
+                [routerLink]="link"
+            >
+                {{ "certificate.claim.open" | transloco }}
+            </a>
+        } @else {
+            <button
+                app-button
+                type="button"
+                color="primary"
+                size="s"
+                class="claim-certificate__action"
+                [loading]="issuing()"
+                (click)="claim()"
+            >
+                {{ "certificate.claim.submit" | transloco }}
+            </button>
+        }
+    </section>
+}

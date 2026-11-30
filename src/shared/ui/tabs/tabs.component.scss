@@ -1,0 +1,80 @@
+:host {
+    display: block;
+    min-width: 0;
+}
+
+/* На узком экране вкладки скроллятся по горизонтали, а не переносятся в кашу */
+.tabs {
+    display: flex;
+    gap: var(--unit-1);
+    overflow-x: auto;
+    border-bottom: 1px solid var(--border-light);
+    scrollbar-width: none;
+
+    &::-webkit-scrollbar {
+        display: none;
+    }
+}
+
+.tabs__tab {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+    gap: 2px;
+    padding: var(--unit-3) var(--unit-4);
+    border: 0;
+    border-radius: var(--radius-md) var(--radius-md) 0 0;
+    background: none;
+    color: var(--text-secondary);
+    font-family: var(--font-family-sans);
+    text-align: left;
+    cursor: pointer;
+    transition:
+        color var(--transition-fast),
+        background-color var(--transition-fast);
+
+    /* Индикатор активной вкладки поверх нижней границы списка */
+    &::after {
+        position: absolute;
+        right: var(--unit-2);
+        bottom: -1px;
+        left: var(--unit-2);
+        height: 2px;
+        border-radius: var(--radius-full);
+        background: transparent;
+        transition: background-color var(--transition-fast);
+        content: '';
+    }
+
+    &:hover {
+        background: var(--bg-card);
+        color: var(--text-primary);
+    }
+
+    &:focus-visible {
+        outline: var(--focus-ring-width) solid var(--border-focus);
+        outline-offset: calc(-1 * var(--focus-ring-width));
+    }
+
+    &--active {
+        color: var(--text-primary);
+
+        &::after {
+            background: var(--brand-primary);
+        }
+    }
+}
+
+.tabs__label {
+    font-size: var(--font-size-base);
+    font-weight: var(--font-weight-semibold);
+    white-space: nowrap;
+}
+
+.tabs__hint {
+    color: var(--text-secondary);
+    font-family: var(--font-family-mono);
+    font-size: var(--font-size-xs);
+    white-space: nowrap;
+}

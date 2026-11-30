@@ -1,0 +1,45 @@
+@use 'floating-button' as fb;
+
+:host {
+    display: block;
+}
+
+.scroll-top {
+    @include fb.floating-button;
+
+    opacity: 0;
+
+    /* Скрыта: visibility убирает кнопку из Tab-порядка и дерева доступности, место не прыгает */
+    visibility: hidden;
+    transition:
+        opacity var(--transition-base),
+        transform var(--transition-base),
+        visibility 0s linear var(--transition-base),
+        border-color var(--transition-fast),
+        color var(--transition-fast);
+    transform: translateY(var(--unit-2));
+}
+
+:host(.is-visible) .scroll-top {
+    opacity: 1;
+    visibility: visible;
+    transition:
+        opacity var(--transition-base),
+        transform var(--transition-base),
+        visibility 0s,
+        border-color var(--transition-fast),
+        color var(--transition-fast);
+    transform: none;
+
+    &:active {
+        transform: scale(0.94);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .scroll-top,
+    :host(.is-visible) .scroll-top {
+        transition: none;
+        transform: none;
+    }
+}

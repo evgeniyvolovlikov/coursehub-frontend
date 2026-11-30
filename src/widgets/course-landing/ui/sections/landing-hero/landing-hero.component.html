@@ -1,0 +1,101 @@
+@let common = t().common;
+@let tr = t().hero;
+<section
+    class="hero"
+    [id]="anchors.top"
+    aria-labelledby="hero-title"
+>
+    <div class="hero__container">
+        <div class="hero__grid">
+            <div class="hero__content">
+                <p class="hero__kicker">{{ tr.chip }}</p>
+
+                <h1
+                    id="hero-title"
+                    class="hero__title"
+                >
+                    <!-- Пробелы вокруг акцента — в словаре: в китайском перед «：» пробела нет -->
+                    {{ tr.titleStart }}<span class="hero__accent">{{ tr.titleAccent }}</span
+                    >{{ tr.titleEnd }}
+                </h1>
+
+                <p class="hero__subtitle">{{ tr.subtitle }}</p>
+
+                <div class="hero__actions">
+                    @if (demoMode) {
+                        @if (template?.courseRoute(); as route) {
+                            <a
+                                app-button
+                                color="primary"
+                                variant="filled"
+                                size="xl"
+                                [routerLink]="route"
+                            >
+                                <app-icon
+                                    name="play-fill"
+                                    size="s"
+                                />
+                                {{ tr.primaryCta }}
+                            </a>
+                        }
+                    } @else {
+                        <a
+                            app-button
+                            color="primary"
+                            variant="filled"
+                            size="xl"
+                            [routerLink]="links.courseRoute"
+                        >
+                            <app-icon
+                                name="play-fill"
+                                size="s"
+                            />
+                            {{ tr.primaryCta }}
+                        </a>
+                    }
+                    <a
+                        app-button
+                        variant="outline"
+                        size="xl"
+                        [routerLink]="[]"
+                        [fragment]="demoMode ? anchors.program : anchors.inside"
+                    >
+                        {{ common.viewProgram }}
+                    </a>
+                </div>
+
+                <p class="hero__micro">{{ tr.micro }}</p>
+                @if (demoMode) {
+                    <button
+                        app-button
+                        type="button"
+                        class="hero__sample"
+                        variant="outline"
+                        color="primary"
+                        (click)="openSample()"
+                    >
+                        {{ (sample ? "demoScenario.back" : "demoScenario.open") | transloco }}
+                    </button>
+                }
+            </div>
+
+            @if (demoMode) {
+                <figure class="hero__graph">
+                    <app-content-placeholder
+                        kind="video"
+                        [label]="'templateLanding.introVideo' | transloco"
+                    />
+                </figure>
+            } @else {
+                <!-- Декоративный граф платформы: для скринридера — одно описание -->
+                <figure
+                    class="hero__graph"
+                    role="img"
+                    [attr.aria-label]="tr.graph.ariaLabel"
+                >
+                    <app-hero-signal-graph />
+                </figure>
+            }
+        </div>
+    </div>
+</section>

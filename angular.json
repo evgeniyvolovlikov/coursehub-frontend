@@ -1,0 +1,236 @@
+{
+    "$schema": "./node_modules/@angular/cli/lib/config/schema.json",
+    "version": 1,
+    "cli": {
+        "packageManager": "npm",
+        "analytics": false
+    },
+    "newProjectRoot": "projects",
+    "projects": {
+        "ngalg": {
+            "projectType": "application",
+            "schematics": {
+                "@schematics/angular:component": {
+                    "style": "scss",
+                    "changeDetection": "OnPush",
+                    "displayBlock": true,
+                    "standalone": true,
+                    "skipTests": true
+                }
+            },
+            "root": "",
+            "sourceRoot": "src",
+            "prefix": "app",
+            "architect": {
+                "build": {
+                    "builder": "@angular/build:application",
+                    "options": {
+                        "outputPath": "dist/ngalg",
+                        "index": "src/index.html",
+                        "browser": "src/index.client.ts",
+                        "tsConfig": "tsconfig.app.json",
+                        "inlineStyleLanguage": "scss",
+                        "allowedCommonJsDependencies": [
+                            "global",
+                            "global/window",
+                            "global/document",
+                            "@videojs/xhr",
+                            "videojs-vtt.js",
+                            "mux.js",
+                            "mux.js/lib/tools/parse-sidx",
+                            "mux.js/lib/utils/clock",
+                            "@xmldom/xmldom",
+                            "@messageformat/core",
+                            "videojs-contrib-quality-levels",
+                            "videojs-hls-quality-selector"
+                        ],
+                        "styles": [
+                            "src/index.scss",
+                            {
+                                "input": "src/styles/video-player.scss",
+                                "bundleName": "video-player",
+                                "inject": false
+                            }
+                        ],
+                        "stylePreprocessorOptions": {
+                            "includePaths": ["src/styles"],
+                            "sass": {
+                                "silenceDeprecations": ["import"]
+                            }
+                        },
+                        "assets": [
+                            {
+                                "glob": "**/*",
+                                "input": "public"
+                            }
+                        ]
+                    },
+                    "configurations": {
+                        "production": {
+                            "server": "src/index.server.ts",
+                            "outputMode": "server",
+                            "ssr": {
+                                "entry": "src/server.ts"
+                            },
+                            "budgets": [
+                                {
+                                    "type": "initial",
+                                    "maximumWarning": "1MB",
+                                    "maximumError": "1.5MB"
+                                },
+                                {
+                                    "type": "anyComponentStyle",
+                                    "maximumWarning": "6kB",
+                                    "maximumError": "10kB"
+                                }
+                            ],
+                            "outputHashing": "all",
+                            "optimization": true,
+                            "sourceMap": false,
+                            "namedChunks": false
+                        },
+                        "demo": {
+                            "outputPath": {
+                                "base": "dist/coursehub-demo",
+                                "browser": "browser"
+                            },
+                            "index": {
+                                "input": "src/index.demo.html",
+                                "output": "index.html"
+                            },
+                            "fileReplacements": [
+                                {
+                                    "replace": "src/environments/environment.ts",
+                                    "with": "src/environments/environment.demo.ts"
+                                },
+                                {
+                                    "replace": "src/shared/config/features.config.ts",
+                                    "with": "src/shared/config/features.demo.config.ts"
+                                },
+                                {
+                                    "replace": "src/shared/ui/icon/bundled-icon-source.ts",
+                                    "with": "src/shared/ui/icon/bundled-icon-source.demo.ts"
+                                }
+                            ],
+                            "assets": [
+                                {
+                                    "glob": "**/*",
+                                    "input": "public",
+                                    "ignore": [
+                                        "images/author.webp",
+                                        "images/articles/**",
+                                        "icons/ngalg-logo.svg"
+                                    ]
+                                }
+                            ],
+                            "budgets": [
+                                {
+                                    "type": "initial",
+                                    "maximumWarning": "1MB",
+                                    "maximumError": "1.5MB"
+                                },
+                                {
+                                    "type": "anyComponentStyle",
+                                    "maximumWarning": "6kB",
+                                    "maximumError": "10kB"
+                                }
+                            ],
+                            "outputHashing": "all",
+                            "optimization": {
+                                "scripts": true,
+                                "styles": {
+                                    "minify": true,
+                                    "inlineCritical": false
+                                },
+                                "fonts": false
+                            },
+                            "sourceMap": false,
+                            "namedChunks": false
+                        },
+                        "development": {
+                            "server": "src/index.server.ts",
+                            "outputMode": "server",
+                            "ssr": {
+                                "entry": "src/server.ts"
+                            },
+                            "optimization": false,
+                            "extractLicenses": false,
+                            "sourceMap": {
+                                "scripts": true,
+                                "styles": true
+                            },
+                            "namedChunks": true,
+                            "fileReplacements": [
+                                {
+                                    "replace": "src/environments/environment.ts",
+                                    "with": "src/environments/environment.development.ts"
+                                }
+                            ]
+                        }
+                    },
+                    "defaultConfiguration": "production"
+                },
+                "serve": {
+                    "builder": "@angular/build:dev-server",
+                    "options": {
+                        "port": 4000
+                    },
+                    "configurations": {
+                        "production": {
+                            "buildTarget": "ngalg:build:production"
+                        },
+                        "development": {
+                            "buildTarget": "ngalg:build:development"
+                        },
+                        "demo": {
+                            "buildTarget": "ngalg:build:demo"
+                        }
+                    },
+                    "defaultConfiguration": "development"
+                },
+                "test": {
+                    "builder": "@angular/build:unit-test",
+                    "options": {
+                        "tsConfig": "config/testing/tsconfig.spec.json",
+                        "buildTarget": "::development",
+                        "providersFile": "config/testing/test-providers.ts",
+                        "setupFiles": ["config/testing/test-setup.ts"],
+                        "include": ["src/**/*.spec.ts"],
+                        "coverageReporters": ["html", "text-summary", "lcov"],
+                        "coverageThresholds": {
+                            "statements": 60,
+                            "branches": 65,
+                            "functions": 60,
+                            "lines": 60
+                        },
+                        "coverageExclude": [
+                            "src/**/*.spec.ts",
+                            "src/testing/**",
+                            "src/environments/**"
+                        ]
+                    }
+                },
+                "storybook": {
+                    "builder": "@storybook/angular-vite:start-storybook",
+                    "options": {
+                        "configDir": "config/storybook",
+                        "port": 6006
+                    }
+                },
+                "build-storybook": {
+                    "builder": "@storybook/angular-vite:build-storybook",
+                    "options": {
+                        "configDir": "config/storybook",
+                        "outputDir": "dist/storybook"
+                    }
+                },
+                "lint": {
+                    "builder": "@angular-eslint/builder:lint",
+                    "options": {
+                        "lintFilePatterns": ["src/**/*.ts", "src/**/*.html", "config/**/*.ts"]
+                    }
+                }
+            }
+        }
+    }
+}

@@ -1,0 +1,77 @@
+<div
+    class="app-select"
+    [class.app-select--error]="showError()"
+>
+    @if (label()) {
+        <label
+            [for]="id()"
+            class="app-select__label"
+        >
+            {{ label() }}
+            @if (isRequired()) {
+                <span
+                    class="app-select__required-mark"
+                    aria-hidden="true"
+                    >*</span
+                >
+            }
+        </label>
+    }
+
+    <div class="app-select__wrapper">
+        <select
+            [id]="id()"
+            class="app-select__field"
+            [disabled]="isDisabled()"
+            [attr.aria-required]="isRequired() || null"
+            [attr.aria-invalid]="showError() || null"
+            [attr.aria-describedby]="errorText() ? id() + '-error' : null"
+            (change)="onSelectChange($event)"
+            (blur)="onBlur()"
+        >
+            @if (placeholder()) {
+                <option
+                    value=""
+                    [selected]="normalizedValue() === ''"
+                >
+                    {{ placeholder() }}
+                </option>
+            }
+
+            @if (groups().length > 0) {
+                @for (group of groups(); track group.label) {
+                    <optgroup [label]="group.label">
+                        @for (opt of group.options; track opt.value) {
+                            <option
+                                [value]="opt.value"
+                                [disabled]="!!opt.disabled"
+                                [selected]="opt.value === normalizedValue()"
+                            >
+                                {{ opt.label }}
+                            </option>
+                        }
+                    </optgroup>
+                }
+            } @else {
+                @for (opt of options(); track opt.value) {
+                    <option
+                        [value]="opt.value"
+                        [disabled]="!!opt.disabled"
+                        [selected]="opt.value === normalizedValue()"
+                    >
+                        {{ opt.label }}
+                    </option>
+                }
+            }
+        </select>
+    </div>
+
+    @if (errorText()) {
+        <span
+            class="app-select__error"
+            [id]="id() + '-error'"
+        >
+            {{ errorText() }}
+        </span>
+    }
+</div>

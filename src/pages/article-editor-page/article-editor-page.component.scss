@@ -1,0 +1,12 @@
+:host {
+    display: block;
+}
+
+.article-editor-page {
+    display: grid;
+    gap: var(--unit-6);
+    min-width: 0;
+    max-width: var(--container-xxl);
+    margin: 0 auto;
+    grid-template-columns: minmax(0, 1fr);
+}

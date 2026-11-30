@@ -1,0 +1,44 @@
+@if (isOpen()) {
+    <button
+        class="modal-backdrop"
+        (click)="onBackdropClick()"
+        aria-hidden="true"
+        type="button"
+        [attr.aria-label]="'a11y.close' | transloco"
+        tabindex="-1"
+    ></button>
+
+    <div
+        class="modal-wrapper"
+        role="dialog"
+        aria-modal="true"
+        [attr.aria-label]="ariaLabel() ?? ('a11y.dialog' | transloco)"
+    >
+        <div
+            #panel
+            [class]="panelClass()"
+            tabindex="-1"
+            (keydown)="onPanelKeydown($event)"
+        >
+            <button
+                app-button
+                type="button"
+                variant="clear"
+                color="default"
+                size="s"
+                (click)="close()"
+                class="modal-panel__close"
+                [attr.aria-label]="'a11y.closeModal' | transloco"
+            >
+                <app-icon
+                    name="xmark"
+                    size="l"
+                />
+            </button>
+
+            <div class="modal-panel__content">
+                <ng-content></ng-content>
+            </div>
+        </div>
+    </div>
+}

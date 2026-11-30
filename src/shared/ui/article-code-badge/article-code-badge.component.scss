@@ -1,0 +1,38 @@
+:host {
+    display: inline-flex;
+    align-items: center;
+    padding: 2px var(--unit-2);
+    border-radius: var(--radius-sm);
+    font-family: var(--font-family-mono);
+    font-size: var(--font-size-xs);
+    line-height: var(--line-height-tight);
+    font-weight: var(--font-weight-semibold);
+    white-space: nowrap;
+
+    &.code-badge--glossary {
+        color: var(--brand-primary);
+        background-color: var(--brand-light);
+    }
+
+    &.code-badge--cheatsheet {
+        color: var(--status-success);
+        background-color: var(--status-success-bg);
+    }
+
+    &.code-badge--algorithm {
+        color: var(--status-warning);
+        background-color: var(--status-warning-bg);
+    }
+
+    &.code-badge--interview-task {
+        color: var(--status-error);
+        background-color: var(--status-error-bg);
+    }
+
+    /* Запланированная статья: код в силлабусе есть, текста ещё нет */
+    &.code-badge--planned {
+        border: 1px dashed currentcolor;
+        opacity: 0.75;
+        background-color: transparent;
+    }
+}

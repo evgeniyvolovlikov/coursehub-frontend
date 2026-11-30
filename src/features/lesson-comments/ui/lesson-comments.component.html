@@ -1,0 +1,140 @@
+<section
+    class="lesson-comments"
+    aria-labelledby="lesson-comments-title"
+>
+    <h2
+        id="lesson-comments-title"
+        class="lesson-comments__title"
+    >
+        {{ "comments.title" | transloco }}
+    </h2>
+
+    @if (isAuthenticated()) {
+        <app-comment-form
+            [pending]="isCreating()"
+            (submitted)="create($event)"
+        />
+    } @else {
+        <div class="lesson-comments__guest">
+            <p class="lesson-comments__hint">{{ "comments.guestHint" | transloco }}</p>
+            <button
+                app-button
+                type="button"
+                variant="outline"
+                size="s"
+                (click)="openAuth()"
+            >
+                {{ "comments.login" | transloco }}
+            </button>
+        </div>
+    }
+
+    @if (store.isLoading() && !store.isLoaded()) {
+        <p class="lesson-comments__state">{{ "comments.loading" | transloco }}</p>
+    } @else if (store.loadError() && !store.isLoaded()) {
+        <div
+            class="lesson-comments__state lesson-comments__state--error"
+            role="alert"
+        >
+            <span>{{ store.loadError() }}</span>
+            <button
+                app-button
+                type="button"
+                variant="clear"
+                size="s"
+                (click)="store.load(lessonId())"
+            >
+                {{ "comments.retry" | transloco }}
+            </button>
+        </div>
+    } @else if (store.isEmpty()) {
+        <p class="lesson-comments__state">{{ "comments.empty" | transloco }}</p>
+    }
+
+    <ul class="lesson-comments__list">
+        @for (thread of store.threads(); track thread.id) {
+            <li class="lesson-comments__thread">
+                <app-comment-item
+                    [comment]="thread"
+                    [now]="now()"
+                    [busy]="store.isBusy(thread.id)"
+                    [editing]="editingId() === thread.id"
+                    [highlighted]="highlightedId() === thread.id"
+                    (likeToggled)="toggleLike(thread)"
+                    (replyRequested)="startReply(thread)"
+                    (editRequested)="startEdit(thread)"
+                    (editSubmitted)="saveEdit(thread, $event)"
+                    (editCancelled)="cancelEdit()"
+                    (removeRequested)="remove(thread)"
+                    (restoreRequested)="restore(thread)"
+                />
+
+                @if (thread.replies.length > 0 || thread.repliesCursor || replyThreadId() === thread.id) {
+                    <div class="lesson-comments__replies">
+                        <ul class="lesson-comments__list">
+                            @for (reply of thread.replies; track reply.id) {
+                                <li>
+                                    <app-comment-item
+                                        [comment]="reply"
+                                        [now]="now()"
+                                        [busy]="store.isBusy(reply.id)"
+                                        [editing]="editingId() === reply.id"
+                                        [highlighted]="highlightedId() === reply.id"
+                                        (likeToggled)="toggleLike(reply)"
+                                        (replyRequested)="startReply(reply)"
+                                        (editRequested)="startEdit(reply)"
+                                        (editSubmitted)="saveEdit(reply, $event)"
+                                        (editCancelled)="cancelEdit()"
+                                        (removeRequested)="remove(reply)"
+                                        (restoreRequested)="restore(reply)"
+                                    />
+                                </li>
+                            }
+                        </ul>
+
+                        @if (thread.repliesCursor) {
+                            <button
+                                type="button"
+                                class="lesson-comments__more-replies"
+                                [disabled]="store.isLoadingReplies(thread.id)"
+                                (click)="loadReplies(thread)"
+                            >
+                                {{
+                                    store.isLoadingReplies(thread.id)
+                                        ? ("common.states.loading" | transloco)
+                                        : ("comments.moreReplies" | transloco: { count: hiddenReplies(thread) })
+                                }}
+                            </button>
+                        }
+
+                        @if (replyThreadId() === thread.id) {
+                            <app-comment-form
+                                [submitLabel]="'comments.reply' | transloco"
+                                [placeholder]="replyPlaceholder()"
+                                [rows]="2"
+                                [cancellable]="true"
+                                [pending]="store.isBusy(replyTargetId() ?? '')"
+                                (submitted)="reply($event)"
+                                (cancelled)="cancelReply()"
+                            />
+                        }
+                    </div>
+                }
+            </li>
+        }
+    </ul>
+
+    @if (store.hasMore()) {
+        <button
+            app-button
+            type="button"
+            variant="outline"
+            size="s"
+            class="lesson-comments__more"
+            [loading]="store.isLoadingMore()"
+            (click)="store.loadMore()"
+        >
+            {{ "comments.loadMore" | transloco }}
+        </button>
+    }
+</section>

@@ -1,0 +1,90 @@
+@use 'media' as m;
+
+:host {
+    display: block;
+}
+
+.subscribe {
+    display: flex;
+    flex-direction: column;
+    gap: var(--unit-3);
+    text-align: left;
+}
+
+.subscribe__label {
+    color: var(--text-secondary);
+    font-size: var(--font-size-sm);
+    cursor: pointer;
+
+    /* Вплотную к полю, как подпись внутри app-input */
+    margin-bottom: calc(var(--unit-1) - var(--unit-3));
+    font-weight: var(--font-weight-medium);
+}
+
+.subscribe__row {
+    display: flex;
+    flex-direction: column;
+    gap: var(--unit-3);
+
+    @include m.media-above('sm') {
+        flex-direction: row;
+
+        /* По верху: поле и кнопка одной высоты (--unit-10), ошибка растёт вниз под полем */
+        align-items: flex-start;
+    }
+}
+
+.subscribe__email {
+    flex: 1;
+    min-width: 0;
+}
+
+/* Кнопка по высоте поля, а не подписи над ним */
+.subscribe__submit {
+    flex-shrink: 0;
+}
+
+.subscribe__consent {
+    color: var(--text-secondary);
+    font-size: var(--font-size-sm);
+}
+
+.subscribe__error {
+    margin: 0;
+    color: var(--status-error);
+    font-size: var(--font-size-sm);
+}
+
+.subscribe__hint {
+    margin: 0;
+    color: var(--text-secondary);
+    font-size: var(--font-size-xs);
+}
+
+.subscribe--sent {
+    align-items: center;
+    padding: var(--unit-6);
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-lg);
+    background: var(--bg-card);
+    text-align: center;
+}
+
+.subscribe__sent-icon {
+    color: var(--brand-primary);
+}
+
+.subscribe__sent-title {
+    margin: 0;
+    color: var(--text-primary);
+    font-size: var(--font-size-lg);
+    font-weight: var(--font-weight-semibold);
+}
+
+.subscribe__sent-text {
+    max-width: 28rem;
+    margin: 0;
+    color: var(--text-secondary);
+    font-size: var(--font-size-sm);
+    overflow-wrap: anywhere;
+}

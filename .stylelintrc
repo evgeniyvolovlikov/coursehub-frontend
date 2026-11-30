@@ -1,0 +1,93 @@
+{
+    "extends": ["stylelint-config-standard-scss"],
+    "plugins": ["stylelint-order"],
+    "rules": {
+        "order/properties-order": [
+            [
+                "position",
+                "top",
+                "right",
+                "bottom",
+                "left",
+                "z-index",
+                "display",
+                "flex-direction",
+                "flex-wrap",
+                "flex-grow",
+                "flex-shrink",
+                "flex-basis",
+                "flex",
+                "justify-content",
+                "align-items",
+                "align-self",
+                "gap",
+                "width",
+                "min-width",
+                "max-width",
+                "height",
+                "min-height",
+                "max-height",
+                "aspect-ratio",
+                "margin",
+                "padding",
+                "border",
+                "border-radius",
+                "background",
+                "color",
+                "font",
+                "font-family",
+                "font-size",
+                "line-height",
+                "letter-spacing",
+                "text-align",
+                "opacity",
+                "visibility",
+                "overflow",
+                "cursor",
+                "transition",
+                "animation",
+                "box-shadow",
+                "transform",
+                "filter"
+            ],
+            {
+                "unspecified": "bottom",
+                "emptyLineBeforeUnspecified": "never"
+            }
+        ],
+
+        "selector-pseudo-class-no-unknown": [
+            true,
+            { "ignorePseudoClasses": ["host", "host-context"] }
+        ],
+        "selector-pseudo-element-no-unknown": [true, { "ignorePseudoElements": ["ng-deep"] }],
+
+        "declaration-no-important": true,
+        "max-nesting-depth": 4,
+        "color-named": "never",
+        "declaration-block-no-redundant-longhand-properties": true,
+
+        "declaration-property-unit-allowed-list": [
+            {
+                "font-size": ["px", "rem", "em"],
+                "line-height": ["px", "rem", "em", "unitless"],
+                "margin": ["px", "rem", "em", "%", "vh", "vw", "dvh"],
+                "padding": ["px", "rem", "em", "%", "vh", "vw", "dvh"],
+                "width": ["px", "rem", "%", "vw", "vh", "dvh", "fr", "auto"],
+                "height": ["px", "rem", "%", "vh", "vw", "dvh", "fr", "auto"]
+            },
+            { "ignore": ["inside-function"] }
+        ],
+
+        "selector-class-pattern": [
+            "^([a-z][a-z0-9]*)(-[a-z0-9]+)*(__[a-z0-9]+(-[a-z0-9]+)*)?(--[a-z0-9]+(-[a-z0-9]+)*)?$",
+            {
+                "message": "Класс должен быть kebab-case с БЭМ: block__element--modifier"
+            }
+        ],
+
+        "scss/selector-no-redundant-nesting-selector": null,
+        "scss/at-mixin-pattern": null,
+        "scss/at-if-no-null": null
+    }
+}

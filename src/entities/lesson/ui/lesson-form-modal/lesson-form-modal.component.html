@@ -1,0 +1,118 @@
+<app-modal
+    [isOpen]="isOpen()"
+    (isOpenChange)="onModalOpenChange($event)"
+    [closeOnBackdropClick]="false"
+    size="m"
+    [ariaLabel]="(editingLessonId() ? 'lessonAdmin.form.titleEdit' : 'lessonAdmin.form.titleNew') | transloco"
+>
+    <form
+        [formGroup]="lessonForm"
+        (ngSubmit)="submitLesson()"
+        class="lesson-form"
+    >
+        <div class="lesson-form__body">
+            <h2 class="lesson-form__title">
+                {{ (editingLessonId() ? "lessonAdmin.form.titleEdit" : "lessonAdmin.form.titleNew") | transloco }}
+            </h2>
+
+            @if (isModuleComputed()) {
+                <div
+                    class="lesson-form__module"
+                    aria-live="polite"
+                >
+                    <span class="lesson-form__module-label">{{ "lessonAdmin.form.module" | transloco }}</span>
+                    @if (computedModule(); as label) {
+                        <span class="lesson-form__module-value">{{ label }}</span>
+                        <span class="lesson-form__module-hint">{{ "lessonAdmin.form.moduleHint" | transloco }}</span>
+                    } @else {
+                        <span class="lesson-form__module-value lesson-form__module-value--warn">
+                            {{ "lessonAdmin.form.outOfRanges" | transloco }}
+                        </span>
+                    }
+                </div>
+            } @else {
+                <!-- Ручного выбора модуля нет: без диапазонов урок ждёт их, а не секцию из списка -->
+                <div
+                    class="lesson-form__module"
+                    aria-live="polite"
+                >
+                    <span class="lesson-form__module-label">{{ "lessonAdmin.form.module" | transloco }}</span>
+                    <span class="lesson-form__module-value lesson-form__module-value--warn">
+                        {{ "lessonAdmin.form.noRanges" | transloco }}
+                    </span>
+                </div>
+            }
+
+            <app-input
+                formControlName="title"
+                [label]="'lessonAdmin.form.name' | transloco"
+            />
+
+            <app-input
+                formControlName="sequenceOrder"
+                type="number"
+                [label]="'lessonAdmin.form.order' | transloco"
+            />
+
+            @if (demoMode) {
+                <app-content-placeholder kind="video" />
+            }
+            <app-input
+                formControlName="videoUrl"
+                [label]="'lessonAdmin.form.video' | transloco"
+                [readonly]="demoMode"
+            />
+
+            <app-input
+                formControlName="durationSeconds"
+                type="number"
+                [label]="'lessonAdmin.form.duration' | transloco"
+            />
+
+            <app-textarea
+                formControlName="description"
+                [label]="'lessonAdmin.form.description' | transloco"
+                [rows]="3"
+            />
+
+            <app-lesson-text-block-form [form]="blockDataGroup" />
+
+            <div class="checkbox-group">
+                <app-checkbox formControlName="isFree">{{ "lessonAdmin.form.free" | transloco }}</app-checkbox>
+                <app-checkbox formControlName="hasCodeEditor">{{
+                    "lessonAdmin.form.codeEditor" | transloco
+                }}</app-checkbox>
+            </div>
+        </div>
+
+        @if (saveError()) {
+            <p
+                class="lesson-form__error"
+                role="alert"
+            >
+                {{ saveError() }}
+            </p>
+        }
+
+        <div class="actions">
+            <button
+                app-button
+                type="button"
+                variant="outline"
+                [disabled]="isMutating()"
+                (click)="closeModal()"
+            >
+                {{ "lessonAdmin.form.cancel" | transloco }}
+            </button>
+
+            <button
+                app-button
+                type="submit"
+                variant="filled"
+                [disabled]="lessonForm.invalid || isMutating()"
+            >
+                {{ (isMutating() ? "common.states.saving" : "lessonAdmin.form.save") | transloco }}
+            </button>
+        </div>
+    </form>
+</app-modal>

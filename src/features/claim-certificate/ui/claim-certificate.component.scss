@@ -1,0 +1,52 @@
+:host {
+    display: block;
+}
+
+.claim-certificate {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--unit-3) var(--unit-4);
+    padding: var(--unit-4) var(--unit-5);
+    border: 1px solid var(--brand-primary);
+    border-radius: var(--radius-md);
+    margin-bottom: var(--unit-4);
+    background-color: var(--brand-light);
+
+    &--issued {
+        padding-block: var(--unit-3);
+        border-color: var(--border-light);
+        background-color: var(--bg-card);
+    }
+
+    &__icon {
+        display: inline-flex;
+        flex: 0 0 auto;
+        color: var(--brand-primary);
+    }
+
+    &__text {
+        display: flex;
+        flex-direction: column;
+        flex: 1 1 16rem;
+        gap: var(--unit-1);
+        min-width: 0;
+    }
+
+    &__title {
+        margin: 0;
+        color: var(--text-primary);
+        font-weight: var(--font-weight-semibold);
+    }
+
+    &__lead {
+        margin: 0;
+        color: var(--text-secondary);
+        font-size: var(--font-size-sm);
+    }
+
+    &__action {
+        flex: 0 0 auto;
+        white-space: nowrap;
+    }
+}

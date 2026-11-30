@@ -1,0 +1,36 @@
+<div
+    class="dropdown"
+    [class.dropdown--open]="isOpen()"
+    (mouseenter)="triggerOnHover() && open()"
+    (mouseleave)="triggerOnHover() && close()"
+>
+    <div
+        #trigger
+        class="dropdown__trigger"
+        role="button"
+        tabindex="0"
+        aria-haspopup="menu"
+        [attr.aria-expanded]="isOpen()"
+        [attr.aria-controls]="shouldRender() ? panelId : null"
+        (click)="!triggerOnHover() && toggle()"
+        (keydown.enter)="!triggerOnHover() && toggle()"
+        (keydown.space)="$event.preventDefault(); !triggerOnHover() && toggle()"
+    >
+        <ng-content select="[dropdownTrigger]"></ng-content>
+    </div>
+
+    @if (shouldRender()) {
+        <div
+            #panel
+            class="dropdown__panel"
+            role="menu"
+            [attr.aria-label]="ariaLabel() ?? ('a11y.menu' | transloco)"
+            [id]="panelId"
+            [class.align-start]="align() === 'start'"
+            [class.align-end]="align() === 'end'"
+            [class.dropdown__panel--sheet]="mobileSheet()"
+        >
+            <ng-content select="[dropdownContent]"></ng-content>
+        </div>
+    }
+</div>

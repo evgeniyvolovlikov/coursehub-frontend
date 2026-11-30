@@ -1,0 +1,109 @@
+@use 'media' as m;
+
+.account-deletion-block {
+    margin: 0; // внешние отступы задаёт родитель (grid)
+
+    .block-header {
+        display: flex;
+        align-items: center;
+        gap: var(--unit-3);
+        margin-bottom: var(--unit-4);
+
+        .block-title {
+            margin: 0;
+            color: var(--text-primary);
+            font-size: var(--font-size-lg);
+            font-weight: var(--font-weight-semibold);
+        }
+    }
+
+    .block-description {
+        display: flex;
+        flex-direction: column;
+        gap: var(--unit-2);
+        margin-bottom: var(--unit-5);
+
+        .text-body {
+            margin: 0;
+            color: var(--text-secondary);
+            font-size: var(--font-size-sm);
+            line-height: var(--line-height-base);
+        }
+    }
+
+    .block-actions {
+        width: 100%;
+
+        button {
+            width: 100%;
+        }
+    }
+}
+
+.modal-content {
+    display: flex;
+    flex-direction: column;
+    gap: var(--unit-4);
+    width: 100%;
+}
+
+.modal-header {
+    display: flex;
+    align-items: center;
+    gap: var(--unit-3);
+
+    .modal-title {
+        margin: 0;
+        color: var(--text-primary);
+        font-size: var(--font-size-xl);
+        font-weight: var(--font-weight-bold);
+    }
+}
+
+/* Иконки красятся через currentColor (у app-icon нет input color) */
+.icon-danger {
+    color: var(--status-error);
+}
+
+.modal-body {
+    margin: 0;
+    color: var(--text-secondary);
+    font-size: var(--font-size-sm);
+    line-height: var(--line-height-base);
+}
+
+.modal-warning {
+    display: flex;
+    align-items: center;
+    gap: var(--unit-2);
+    padding: var(--unit-3);
+    border: 1px solid var(--status-error);
+    border-radius: var(--radius-sm);
+    color: var(--status-error);
+    font-size: var(--font-size-sm);
+    line-height: var(--line-height-normal);
+    background-color: var(--status-error-bg);
+    font-weight: var(--font-weight-medium);
+}
+
+.modal-confirm-question {
+    margin: 0;
+    color: var(--text-primary);
+    font-size: var(--font-size-base);
+    font-weight: var(--font-weight-medium);
+}
+
+.modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: var(--unit-3);
+    margin-top: var(--unit-4);
+
+    @include m.media-below('sm') {
+        flex-direction: column-reverse;
+
+        button {
+            width: 100%;
+        }
+    }
+}

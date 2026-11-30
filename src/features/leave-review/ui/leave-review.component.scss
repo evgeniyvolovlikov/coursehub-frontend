@@ -1,0 +1,96 @@
+:host {
+    display: block;
+}
+
+.leave-review {
+    &__note {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: var(--unit-3);
+        margin: 0;
+        padding: var(--unit-4) var(--unit-5);
+        border: 1px dashed var(--border-light);
+        border-radius: var(--radius-md);
+        color: var(--text-secondary);
+        font-size: var(--font-size-sm);
+
+        p {
+            flex: 1 1 16rem;
+            margin: 0;
+        }
+    }
+
+    &__progress {
+        flex: 1 1 10rem;
+        height: var(--unit-2);
+        accent-color: var(--brand-primary);
+    }
+
+    &__link {
+        color: var(--brand-primary);
+        font-weight: var(--font-weight-medium);
+    }
+
+    &__form,
+    &__mine {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: var(--unit-3);
+        padding: var(--unit-5);
+        border: 1px solid var(--border-light);
+        border-radius: var(--radius-md);
+        background-color: var(--bg-card);
+    }
+
+    &__title {
+        margin: 0;
+        color: var(--text-primary);
+        font-size: var(--font-size-base);
+        font-weight: var(--font-weight-semibold);
+    }
+
+    &__error {
+        color: var(--status-error);
+        font-size: var(--font-size-xs);
+    }
+
+    &__hidden-note {
+        margin: 0;
+        color: var(--status-warning);
+        font-size: var(--font-size-sm);
+    }
+
+    &__consent {
+        font-size: var(--font-size-sm);
+    }
+
+    &__moderation-note {
+        margin: 0;
+        color: var(--text-muted);
+        font-size: var(--font-size-xs);
+    }
+
+    &__footer {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: var(--unit-3);
+    }
+
+    &__counter {
+        color: var(--text-muted);
+        font-size: var(--font-size-xs);
+        font-variant-numeric: tabular-nums;
+
+        &--over {
+            color: var(--status-error);
+        }
+    }
+
+    &__actions {
+        display: flex;
+        gap: var(--unit-2);
+    }
+}

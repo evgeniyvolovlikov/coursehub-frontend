@@ -1,0 +1,111 @@
+<section
+    class="section-list"
+    aria-labelledby="nav-sections-title"
+>
+    <div class="section-list__header">
+        <h3 id="nav-sections-title">{{ "courseAdmin.sectionList.title" | transloco }}</h3>
+        <button
+            app-button
+            type="button"
+            variant="outline"
+            size="m"
+            [disabled]="isMutating()"
+            (click)="addSection.emit()"
+        >
+            {{ "courseAdmin.sectionList.add" | transloco }}
+        </button>
+    </div>
+
+    @if (sections().length) {
+        <ul class="section-list__items">
+            @for (section of sections(); track section.id) {
+                <li
+                    class="nav-item-card"
+                    [class.nav-item-card--active]="section.id === selectedSectionId()"
+                >
+                    <div class="nav-item-card__main">
+                        <span class="nav-item-card__order">#{{ section.orderIndex }}</span>
+                        <button
+                            type="button"
+                            class="nav-item-card__title-btn"
+                            [attr.aria-pressed]="section.id === selectedSectionId()"
+                            (click)="sectionSelect.emit(section.id)"
+                        >
+                            <span class="nav-item-card__title">{{ section.title }}</span>
+                        </button>
+                    </div>
+                    <div class="nav-item-card__right">
+                        <div class="nav-item-card__actions">
+                            <button
+                                app-button
+                                type="button"
+                                variant="filled"
+                                size="s"
+                                [disabled]="isMutating()"
+                                [attr.aria-label]="
+                                    'courseAdmin.sectionList.editAria' | transloco: { title: section.title }
+                                "
+                                (click)="requestEdit.emit(section)"
+                            >
+                                {{ "courseAdmin.sectionList.edit" | transloco }}
+                            </button>
+                            <button
+                                app-button
+                                type="button"
+                                variant="filled"
+                                color="error"
+                                size="s"
+                                [disabled]="isMutating()"
+                                [attr.aria-label]="
+                                    'courseAdmin.sectionList.deleteAria' | transloco: { title: section.title }
+                                "
+                                (click)="requestDeleteSection(section)"
+                            >
+                                {{ "courseAdmin.sectionList.delete" | transloco }}
+                            </button>
+                        </div>
+                    </div>
+                </li>
+            }
+        </ul>
+    } @else {
+        <p class="empty-text">{{ "courseAdmin.sectionList.empty" | transloco }}</p>
+    }
+</section>
+
+@if (deletingSection(); as target) {
+    <app-modal
+        [isOpen]="true"
+        size="s"
+        [ariaLabel]="'courseAdmin.sectionList.confirmTitle' | transloco: { title: target.title }"
+        (isOpenChange)="!$event && cancelDeleteSection()"
+    >
+        <div class="delete-confirm">
+            <h2 class="delete-confirm__title">
+                {{ "courseAdmin.sectionList.confirmTitle" | transloco: { title: target.title } }}
+            </h2>
+            <p class="delete-confirm__text">{{ "courseAdmin.sectionList.confirmText" | transloco }}</p>
+            <div class="delete-confirm__actions">
+                <button
+                    app-button
+                    type="button"
+                    variant="outline"
+                    [disabled]="isMutating()"
+                    (click)="cancelDeleteSection()"
+                >
+                    {{ "courseAdmin.sectionList.cancel" | transloco }}
+                </button>
+                <button
+                    app-button
+                    type="button"
+                    variant="filled"
+                    color="error"
+                    [disabled]="isMutating()"
+                    (click)="confirmDeleteSection()"
+                >
+                    {{ "courseAdmin.sectionList.delete" | transloco }}
+                </button>
+            </div>
+        </div>
+    </app-modal>
+}

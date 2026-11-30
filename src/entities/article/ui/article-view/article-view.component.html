@@ -1,0 +1,56 @@
+<div class="article-view">
+    @if (isLoading()) {
+        <p class="article-view__status">{{ "article.loading" | transloco }}</p>
+    } @else if (error(); as message) {
+        <div class="article-view__status article-view__status--error">
+            <p class="article-view__status-text">{{ message }}</p>
+            <button
+                app-button
+                type="button"
+                variant="outline"
+                size="s"
+                (click)="retry()"
+            >
+                {{ "article.retry" | transloco }}
+            </button>
+        </div>
+    } @else if (article(); as data) {
+        @if (data.lessons.length) {
+            <nav
+                class="article-view__lessons"
+                [attr.aria-label]="'article.lessons' | transloco"
+            >
+                <span class="article-view__lessons-label">
+                    @if (modulesLabel(); as modules) {
+                        {{ "article.inCourseModules" | transloco: { modules } }}
+                    } @else {
+                        {{ "article.inCourse" | transloco }}
+                    }
+                </span>
+                <ul class="article-view__lessons-list">
+                    @for (lesson of data.lessons; track lesson.id) {
+                        <li>
+                            <button
+                                type="button"
+                                class="article-view__lesson"
+                                (click)="lessonSelect.emit(lesson)"
+                            >
+                                <span class="article-view__lesson-number">{{
+                                    "article.lessonNumber" | transloco: { number: lesson.number }
+                                }}</span>
+                                <span class="article-view__lesson-title">{{ lesson.title }}</span>
+                            </button>
+                        </li>
+                    }
+                </ul>
+            </nav>
+        }
+        <!-- Слот для действий со статьёй (просмотры, «нравится»): их даёт виджет-потребитель -->
+        <div class="article-view__actions">
+            <ng-content select="[articleActions]" />
+        </div>
+        <app-article-content [article]="data" />
+    } @else {
+        <p class="article-view__status">{{ "article.notFound" | transloco }}</p>
+    }
+</div>

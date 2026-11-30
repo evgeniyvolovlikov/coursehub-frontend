@@ -1,0 +1,11 @@
+# Генерируемые файлы: форматирует их npm и Dependabot, а не Prettier.
+# Иначе любой PR от Dependabot падает на format:check из-за отступов в lockfile.
+package-lock.json
+
+# Отчёты Playwright
+test-results
+playwright-report
+
+# Тексты статей — контент, а не код: Prettier ломает отступы в примерах шаблонов с @if/@for
+src/shared/content/articles/*.md
+src/shared/content/lessons/*.md

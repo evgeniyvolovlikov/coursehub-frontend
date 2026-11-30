@@ -1,0 +1,39 @@
+@use 'media' as m;
+
+:host {
+    display: block;
+}
+
+.management-container {
+    display: grid;
+    gap: var(--unit-4);
+    min-width: 0;
+    max-width: var(--container-xxl);
+    margin: 0 auto;
+    grid-template-columns: minmax(0, 1fr);
+}
+
+.management-header {
+    display: flex;
+    min-width: 0;
+
+    &__title {
+        color: var(--text-primary);
+        font-size: var(--font-size-xxl);
+    }
+
+    @include m.media-below('sm') {
+        display: block;
+        width: 100%;
+
+        &__title {
+            font-size: var(--font-size-lg);
+        }
+    }
+}
+
+.error-text {
+    margin: 0;
+    color: var(--status-error);
+    font-size: var(--font-size-sm);
+}

@@ -1,0 +1,87 @@
+@use 'field' as field;
+
+:host {
+    display: block;
+    width: 100%;
+}
+
+.app-textarea {
+    display: flex;
+    flex-direction: column;
+    gap: var(--unit-1);
+
+    &__label {
+        color: var(--text-secondary);
+        font-size: var(--font-size-sm);
+        cursor: pointer;
+        font-weight: var(--font-weight-medium);
+    }
+
+    &__required-mark {
+        color: var(--status-error);
+        margin-left: var(--unit-1);
+    }
+
+    &__error {
+        color: var(--status-error);
+        font-size: var(--font-size-xs);
+        font-weight: var(--font-weight-medium);
+    }
+
+    &--error {
+        .app-textarea__field {
+            @include field.error-underline;
+        }
+    }
+
+    &__field {
+        width: 100%;
+        min-height: calc(var(--unit-10) * 2);
+        padding: var(--unit-2) var(--unit-3);
+        border: 1px solid var(--border-light);
+        border-radius: var(--radius-md);
+        color: var(--text-primary);
+        font-family: inherit;
+        font-size: var(--font-size-base);
+        line-height: var(--line-height-normal);
+        transition:
+            border-color var(--transition-fast),
+            box-shadow var(--transition-fast);
+        background-color: var(--bg-card);
+        resize: vertical;
+
+        &::placeholder {
+            color: var(--text-muted);
+        }
+
+        &:focus {
+            outline: none;
+            border-color: var(--border-focus);
+        }
+
+        &:disabled {
+            opacity: var(--opacity-disabled);
+            cursor: not-allowed;
+            background-color: var(--bg-main);
+        }
+
+        &--monospace {
+            color: var(--text-primary);
+            font-family: var(
+                --font-family-mono,
+                ui-monospace,
+                'SFMono-Regular',
+                Menlo,
+                Consolas,
+                monospace
+            );
+            font-size: var(--font-size-sm);
+            background-color: var(--bg-main);
+            border-color: transparent;
+
+            &:focus {
+                border-color: var(--border-focus);
+            }
+        }
+    }
+}

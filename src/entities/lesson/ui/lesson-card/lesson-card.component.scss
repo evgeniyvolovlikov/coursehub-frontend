@@ -1,0 +1,109 @@
+@use 'media' as m;
+
+/*
+ * position: relative — точка отсчёта для .visually-hidden («Статьи урока: …»).
+ * БЫЛО: у скрытого текста (position: absolute) не было позиционированного предка,
+ * он отсчитывался от всей страницы и не обрезался скроллом списка уроков —
+ * 172 урока растягивали документ на ~11 000px пустого скролла.
+ */
+:host {
+    position: relative;
+    display: block;
+    width: 100%;
+}
+
+.lesson-card {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    border-radius: var(--radius-md);
+    transition: background-color var(--transition-fast);
+    padding-right: var(--unit-4);
+
+    @include m.media-below('lg') {
+        padding-right: var(--unit-2);
+    }
+
+    /* Клавиатура получает ту же подсветку, что и мышь */
+    &:has(.lesson-card__button:focus-visible):not(.lesson-card--locked) {
+        background-color: var(--brand-light);
+    }
+
+    @include m.media-hover {
+        &:hover:not(.lesson-card--locked) {
+            background-color: var(--brand-light);
+
+            .lesson-card__button {
+                color: var(--brand-hover);
+            }
+        }
+    }
+
+    &--active {
+        background-color: var(--brand-light);
+
+        .lesson-card__button {
+            color: var(--brand-primary);
+            font-weight: var(--font-weight-medium);
+        }
+    }
+
+    &--locked {
+        opacity: var(--opacity-disabled);
+        cursor: not-allowed;
+    }
+
+    &__button {
+        display: flex;
+        flex-direction: column;
+        flex-grow: 1;
+        justify-content: flex-start;
+        gap: var(--unit-1);
+        padding: var(--unit-2);
+        border: none;
+        background: transparent;
+        color: var(--text-primary);
+        text-align: left;
+        cursor: pointer;
+
+        &:disabled {
+            cursor: not-allowed;
+        }
+    }
+
+    &__title {
+        display: block;
+        width: 100%;
+        font-size: var(--font-size-sm);
+        line-height: var(--line-height-normal);
+        text-align: left;
+    }
+
+    &__codes {
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--unit-1);
+    }
+
+    &__status {
+        display: flex;
+        align-items: center;
+        color: var(--text-muted);
+        font-size: var(--font-size-xs);
+        font-weight: var(--font-weight-bold);
+
+        app-icon {
+            display: flex;
+            color: inherit;
+        }
+
+        &--free {
+            color: var(--brand-primary);
+        }
+
+        &--completed {
+            color: var(--status-success);
+        }
+    }
+}

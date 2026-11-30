@@ -1,0 +1,87 @@
+@use 'media' as m;
+
+:host {
+    display: block;
+}
+
+.username-card {
+    display: flex;
+    flex-direction: column;
+    gap: var(--unit-2);
+
+    &__header {
+        display: flex;
+        align-items: center;
+        gap: var(--unit-2);
+    }
+
+    &__icon {
+        flex-shrink: 0;
+        color: var(--text-primary);
+    }
+
+    &__title {
+        margin: 0;
+        color: var(--text-primary);
+        font-size: var(--font-size-lg);
+        line-height: var(--line-height-tight);
+        font-weight: var(--font-weight-medium);
+    }
+
+    &__description {
+        margin: 0;
+        color: var(--text-muted);
+        font-size: var(--font-size-sm);
+        line-height: var(--line-height-base);
+    }
+
+    &__content {
+        margin-top: var(--unit-2);
+    }
+
+    &__view {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: center;
+        gap: var(--unit-3) var(--unit-4);
+    }
+
+    &__value {
+        margin: 0;
+        color: var(--text-primary);
+        font-size: var(--font-size-base);
+        overflow-wrap: anywhere;
+        font-weight: var(--font-weight-medium);
+    }
+
+    /* Поле растягивается, кнопки — по содержимому; на узком экране всё в колонку */
+    &__form {
+        display: grid;
+        align-items: end;
+        gap: var(--unit-3);
+        grid-template-columns: minmax(0, 1fr);
+
+        @include m.media-above('md') {
+            grid-template-columns: minmax(0, 1fr) auto;
+        }
+    }
+
+    &__error {
+        margin: 0;
+        color: var(--status-error);
+        font-size: var(--font-size-sm);
+        grid-column: 1 / -1;
+    }
+
+    &__actions {
+        display: flex;
+        gap: var(--unit-2);
+
+        @include m.media-below('md') {
+            > button {
+                flex: 1;
+            }
+        }
+    }
+}

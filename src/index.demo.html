@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="ru">
+    <head>
+        <meta charset="utf-8" />
+        <title>CourseHub — демонстрационная платформа</title>
+        <base href="/" />
+        <meta
+            name="viewport"
+            content="width=device-width, initial-scale=1"
+        />
+        <meta
+            name="description"
+            content="Демонстрационная платформа для создания программ, уроков и учебных материалов."
+        />
+        <meta
+            name="robots"
+            content="noindex, nofollow"
+        />
+        <!--
+            Значения по умолчанию для превью ссылок. Страницы заменяют их через SeoService
+            (при SSR — уже в HTML ответа: краулеры соцсетей JS не выполняют).
+        -->
+        <meta
+            property="og:site_name"
+            content="CourseHub"
+        />
+        <meta
+            property="og:type"
+            content="website"
+        />
+        <meta
+            property="og:title"
+            content="CourseHub — демонстрационная платформа"
+        />
+        <meta
+            property="og:description"
+            content="Демонстрационная платформа для создания программ, уроков и учебных материалов."
+        />
+        <meta
+            name="twitter:card"
+            content="summary_large_image"
+        />
+        <meta
+            name="color-scheme"
+            content="light dark"
+        />
+        <link
+            rel="icon"
+            type="image/svg+xml"
+            href="icons/graduation-cap.svg"
+        />
+        <!-- Шрифт первого экрана: качается сразу, а не после разбора CSS (меньше FOUT и CLS) -->
+        <link
+            rel="preload"
+            href="/fonts/Geist-Variable.woff2"
+            as="font"
+            type="font/woff2"
+            crossorigin
+        />
+        <!--
+            Тема ставится ДО загрузки Angular, иначе пользователь тёмной темы при каждом
+            открытии видит вспышку светлой (FOUC). Логика — зеркало ThemeStore:
+            ключ 'ngalg.theme' = THEME_STORAGE_KEY, значения light | dark | system.
+            Скрипт загружается с собственного origin и разрешён CSP демоверсии.
+        -->
+        <script src="/demo-theme.js"></script>
+    </head>
+    <body>
+        <app-root></app-root>
+    </body>
+</html>

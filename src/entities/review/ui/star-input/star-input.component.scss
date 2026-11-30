@@ -1,0 +1,47 @@
+:host {
+    display: inline-flex;
+}
+
+.star-input {
+    display: inline-flex;
+    gap: var(--unit-1);
+
+    &__star {
+        display: inline-flex;
+        padding: var(--unit-1);
+        border: none;
+        border-radius: var(--radius-sm);
+        background: none;
+        color: var(--border-light);
+        cursor: pointer;
+        transition:
+            color var(--transition-fast),
+            transform var(--transition-fast);
+
+        svg {
+            width: 1.75rem;
+            height: 1.75rem;
+            fill: currentcolor;
+        }
+
+        &--on {
+            color: var(--status-warning);
+        }
+
+        /* Увеличение — только для мыши: на тач-экранах :hover «залипает» после тапа */
+        @media (hover: hover) and (pointer: fine) {
+            &:hover:not(:disabled) {
+                transform: scale(1.1);
+            }
+        }
+
+        &:focus-visible {
+            outline: var(--focus-ring-width) solid var(--border-focus);
+            outline-offset: var(--focus-ring-offset);
+        }
+
+        &:disabled {
+            cursor: default;
+        }
+    }
+}

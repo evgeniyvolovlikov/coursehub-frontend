@@ -1,0 +1,95 @@
+@use 'media' as m;
+
+:host {
+    display: block;
+    width: 100%;
+}
+
+.article-header {
+    display: flex;
+    flex-direction: column;
+
+    &__meta {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: center;
+        gap: var(--unit-4);
+        margin-bottom: var(--unit-6);
+    }
+
+    &__tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--unit-2);
+    }
+
+    &__info {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: var(--unit-3);
+        width: 100%;
+    }
+
+    &__reading-time {
+        color: var(--text-secondary);
+        font-size: var(--font-size-sm);
+    }
+
+    &__code {
+        display: flex;
+        align-items: center;
+        gap: var(--unit-2);
+        margin: 0 0 var(--unit-2);
+    }
+
+    &__code-label {
+        color: var(--text-muted);
+        font-size: var(--font-size-sm);
+    }
+
+    &__title {
+        margin: 0 0 var(--unit-4);
+        color: var(--text-primary);
+        font-size: var(--font-size-xxl);
+        line-height: var(--line-height-tight);
+        letter-spacing: -0.02em;
+        font-weight: var(--font-weight-bold);
+
+        @include m.media-above('md') {
+            font-size: var(--font-size-xxxl);
+        }
+    }
+
+    &__lead {
+        margin: 0 0 var(--unit-6);
+        color: var(--text-secondary);
+        font-size: var(--font-size-lg);
+        line-height: var(--line-height-relaxed);
+    }
+
+    &__summary {
+        padding: var(--unit-4);
+        border: 1px solid var(--border-light);
+        border-radius: var(--radius-md);
+        box-shadow: var(--shadow-sm);
+        background-color: var(--bg-card);
+
+        &-label {
+            margin: 0 0 var(--unit-2);
+            color: var(--text-muted);
+            font-size: var(--font-size-xs);
+            letter-spacing: 0.05em;
+            font-weight: var(--font-weight-bold);
+            text-transform: uppercase;
+        }
+
+        &-text {
+            margin: 0;
+            color: var(--text-primary);
+            font-size: var(--font-size-base);
+            line-height: var(--line-height-base);
+        }
+    }
+}

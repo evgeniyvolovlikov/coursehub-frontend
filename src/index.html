@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="ru">
+    <head>
+        <meta charset="utf-8" />
+        <title>CourseHub — платформа создания онлайн-курсов</title>
+        <base href="/" />
+        <meta
+            name="viewport"
+            content="width=device-width, initial-scale=1"
+        />
+        <meta
+            name="description"
+            content="Демонстрационная платформа для создания программ, уроков и учебных материалов."
+        />
+        <!--
+            Значения по умолчанию для превью ссылок. Страницы заменяют их через SeoService
+            (при SSR — уже в HTML ответа: краулеры соцсетей JS не выполняют).
+        -->
+        <meta
+            property="og:site_name"
+            content="CourseHub"
+        />
+        <meta
+            property="og:type"
+            content="website"
+        />
+        <meta
+            property="og:title"
+            content="CourseHub — платформа создания онлайн-курсов"
+        />
+        <meta
+            property="og:description"
+            content="Демонстрационная платформа для создания программ, уроков и учебных материалов."
+        />
+        <meta
+            name="twitter:card"
+            content="summary_large_image"
+        />
+        <meta
+            name="color-scheme"
+            content="light dark"
+        />
+        <link
+            rel="icon"
+            type="image/svg+xml"
+            href="icons/graduation-cap.svg"
+        />
+        <!-- Шрифт первого экрана: качается сразу, а не после разбора CSS (меньше FOUT и CLS) -->
+        <link
+            rel="preload"
+            href="/fonts/Geist-Variable.woff2"
+            as="font"
+            type="font/woff2"
+            crossorigin
+        />
+        <!--
+            Тема ставится ДО загрузки Angular, иначе пользователь тёмной темы при каждом
+            открытии видит вспышку светлой (FOUC). Логика — зеркало ThemeStore:
+            ключ 'ngalg.theme' = THEME_STORAGE_KEY, значения light | dark | system.
+            При строгом CSP (script-src без 'unsafe-inline') добавьте sha256-хэш этого скрипта.
+        -->
+        <script>
+            (function () {
+                var theme = "light";
+                try {
+                    var saved = localStorage.getItem("ngalg.theme");
+                    var prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+                    theme = saved === "dark" || (saved !== "light" && prefersDark) ? "dark" : "light";
+                } catch (e) {}
+                document.documentElement.dataset.theme = theme;
+                document.documentElement.style.colorScheme = theme;
+            })();
+        </script>
+    </head>
+    <body>
+        <app-root></app-root>
+    </body>
+</html>

@@ -1,0 +1,10 @@
+{
+    "extends": "./tsconfig.json",
+    "compilerOptions": {
+        "outDir": "./out-tsc/app",
+        "types": ["node"]
+    },
+    "files": ["src/index.client.ts", "src/index.server.ts", "src/server.ts"],
+    "include": ["src/**/*.d.ts", "src/**/*.ts"],
+    "exclude": ["node_modules", "dist", "src/**/*.spec.ts", "src/**/*.stories.ts", "src/testing/**"]
+}

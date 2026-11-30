@@ -1,0 +1,10 @@
+{
+    "duration": "{count} 分钟",
+    "progress": "已完成 {completed}/{total}",
+    "markWatched": {
+        "label": "已观看",
+        "aria": "将课程“{title}”标记为已观看"
+    },
+    "next": "下一课",
+    "paid": "付费课程"
+}

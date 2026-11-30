@@ -1,0 +1,75 @@
+<div
+    class="app-input"
+    [class.app-input--disabled]="isDisabled()"
+    [class.app-input--error]="showError()"
+>
+    @if (label()) {
+        <label
+            class="app-input__label"
+            [for]="id()"
+        >
+            {{ label() }}
+            @if (isRequired()) {
+                <span
+                    class="app-input__required-mark"
+                    aria-hidden="true"
+                    >*</span
+                >
+            }
+        </label>
+    }
+
+    <div class="app-input__wrapper">
+        <input
+            [id]="id()"
+            class="app-input__field"
+            [type]="inputType()"
+            [value]="value()"
+            [placeholder]="placeholder()"
+            [attr.autocomplete]="autocomplete() ?? null"
+            [disabled]="isDisabled()"
+            [readOnly]="readonly()"
+            [attr.aria-required]="isRequired() || null"
+            [attr.aria-invalid]="showError() || null"
+            [attr.aria-describedby]="describedById()"
+            (input)="onInput($event)"
+            (blur)="onBlur()"
+        />
+
+        @if (type() === "password") {
+            <button
+                type="button"
+                class="app-input__toggle-password"
+                (click)="togglePasswordVisibility($event)"
+                [disabled]="isDisabled()"
+                [attr.aria-pressed]="isPasswordVisible()"
+                [attr.aria-label]="(isPasswordVisible() ? 'a11y.password.hide' : 'a11y.password.show') | transloco"
+            >
+                <span class="icon">
+                    @if (isPasswordVisible()) {
+                        <app-icon
+                            name="eye-opened"
+                            [description]="'a11y.password.shown' | transloco"
+                            size="m"
+                        />
+                    } @else {
+                        <app-icon
+                            name="eye-closed"
+                            [description]="'a11y.password.hidden' | transloco"
+                            size="m"
+                        />
+                    }
+                </span>
+            </button>
+        }
+    </div>
+
+    @if (errorText()) {
+        <span
+            class="app-input__error"
+            [id]="describedById()!"
+        >
+            {{ errorText() }}
+        </span>
+    }
+</div>

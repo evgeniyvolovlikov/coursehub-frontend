@@ -1,0 +1,149 @@
+<div class="leave-review">
+    @if (!isAuthenticated()) {
+        <div class="leave-review__note">
+            <p>{{ "reviews.me.guest" | transloco }}</p>
+            <button
+                app-button
+                type="button"
+                variant="outline"
+                size="s"
+                (click)="openAuth()"
+            >
+                {{ "reviews.me.login" | transloco }}
+            </button>
+        </div>
+    } @else if (me(); as state) {
+        @if (state.reason === "ADMIN") {
+            <p class="leave-review__note">{{ "reviews.me.admin" | transloco }}</p>
+        } @else if (state.reason === "NOT_ENOUGH_PROGRESS") {
+            <div class="leave-review__note">
+                <p id="leave-review-progress">
+                    {{
+                        "reviews.me.progress"
+                            | transloco: { required: state.requiredLessons, completed: state.completedLessons }
+                    }}
+                </p>
+                <progress
+                    class="leave-review__progress"
+                    aria-labelledby="leave-review-progress"
+                    [value]="state.completedLessons"
+                    [max]="state.requiredLessons"
+                ></progress>
+                <a
+                    class="leave-review__link"
+                    [routerLink]="courseLink"
+                    >{{ "reviews.me.toCourse" | transloco }}</a
+                >
+            </div>
+        } @else if (showForm()) {
+            <form
+                class="leave-review__form"
+                aria-labelledby="leave-review-title"
+                [formGroup]="form"
+                (ngSubmit)="submit()"
+            >
+                <h3
+                    id="leave-review-title"
+                    class="leave-review__title"
+                >
+                    {{ "reviews.form.title" | transloco }}
+                </h3>
+                <app-star-input formControlName="rating" />
+                @if (form.controls.rating.touched && form.controls.rating.invalid) {
+                    <span
+                        class="leave-review__error"
+                        role="alert"
+                        >{{ "reviews.form.ratingRequired" | transloco }}</span
+                    >
+                }
+                <app-textarea
+                    formControlName="body"
+                    [placeholder]="'reviews.form.placeholder' | transloco"
+                    [rows]="4"
+                    [errorMessage]="isTooLong() ? ('reviews.form.tooLong' | transloco: { max: maxLength }) : ''"
+                />
+                @if (!demoMode) {
+                    <app-checkbox
+                        class="leave-review__consent"
+                        formControlName="publication"
+                    >
+                        {{ "reviews.form.publication" | transloco }}
+                        <a
+                            [routerLink]="publicationLink"
+                            target="_blank"
+                            rel="noopener"
+                            >{{ "reviews.form.publicationLink" | transloco }}</a
+                        >
+                    </app-checkbox>
+                }
+                <p class="leave-review__moderation-note">{{ "reviews.form.moderationNote" | transloco }}</p>
+                <div class="leave-review__footer">
+                    <span
+                        class="leave-review__counter"
+                        [class.leave-review__counter--over]="isTooLong()"
+                        >{{ bodyLength() }} / {{ maxLength }}</span
+                    >
+                    <div class="leave-review__actions">
+                        @if (isEditing()) {
+                            <button
+                                app-button
+                                type="button"
+                                variant="clear"
+                                size="s"
+                                (click)="cancelEdit()"
+                            >
+                                {{ "reviews.form.cancel" | transloco }}
+                            </button>
+                        }
+                        <button
+                            app-button
+                            type="submit"
+                            variant="filled"
+                            size="s"
+                            [loading]="store.isSaving()"
+                            [disabled]="!canSubmit()"
+                        >
+                            {{ (isEditing() ? "reviews.form.update" : "reviews.form.submit") | transloco }}
+                        </button>
+                    </div>
+                </div>
+            </form>
+        } @else if (state.review; as review) {
+            <div class="leave-review__mine">
+                <h3
+                    id="leave-review-title"
+                    class="leave-review__title"
+                >
+                    {{ "reviews.me.yours" | transloco }}
+                </h3>
+                @if (review.status === "PENDING") {
+                    <p class="leave-review__hidden-note">{{ "reviews.me.pendingNote" | transloco }}</p>
+                } @else if (review.status === "HIDDEN") {
+                    <p class="leave-review__hidden-note">{{ "reviews.me.hiddenNote" | transloco }}</p>
+                }
+                <app-review-item [review]="review" />
+                <div class="leave-review__actions">
+                    <button
+                        app-button
+                        type="button"
+                        variant="outline"
+                        size="s"
+                        (click)="startEdit()"
+                    >
+                        {{ "reviews.me.edit" | transloco }}
+                    </button>
+                    <button
+                        app-button
+                        type="button"
+                        variant="clear"
+                        size="s"
+                        [disabled]="store.isSaving()"
+                        (click)="remove()"
+                    >
+                        {{ "reviews.me.delete" | transloco }}
+                    </button>
+                </div>
+            </div>
+        }
+    }
+</div>

@@ -1,0 +1,70 @@
+<app-modal
+    [isOpen]="isOpen()"
+    (isOpenChange)="onModalOpenChange($event)"
+    [closeOnBackdropClick]="false"
+    size="m"
+    [ariaLabel]="
+        (editingSectionId() ? 'courseAdmin.sectionForm.titleEdit' : 'courseAdmin.sectionForm.titleNew') | transloco
+    "
+>
+    <form
+        [formGroup]="sectionForm"
+        (ngSubmit)="submitSection()"
+        class="course-section-form"
+    >
+        <div class="course-section-form__body">
+            <h2 class="course-section-form__title">
+                {{
+                    (editingSectionId() ? "courseAdmin.sectionForm.titleEdit" : "courseAdmin.sectionForm.titleNew")
+                        | transloco
+                }}
+            </h2>
+
+            <app-input
+                formControlName="title"
+                [label]="'courseAdmin.sectionForm.name' | transloco"
+            />
+
+            <app-input
+                formControlName="slug"
+                [label]="'courseAdmin.sectionForm.slug' | transloco"
+            />
+
+            <app-input
+                formControlName="orderIndex"
+                type="number"
+                [label]="'courseAdmin.sectionForm.order' | transloco"
+            />
+        </div>
+
+        @if (saveError()) {
+            <p
+                class="course-section-form__error"
+                role="alert"
+            >
+                {{ saveError() }}
+            </p>
+        }
+
+        <div class="actions">
+            <button
+                app-button
+                type="button"
+                variant="outline"
+                [disabled]="isMutating()"
+                (click)="closeModal()"
+            >
+                {{ "courseAdmin.sectionForm.cancel" | transloco }}
+            </button>
+
+            <button
+                app-button
+                type="submit"
+                variant="filled"
+                [disabled]="sectionForm.invalid || isMutating()"
+            >
+                {{ (isMutating() ? "common.states.saving" : "courseAdmin.sectionForm.save") | transloco }}
+            </button>
+        </div>
+    </form>
+</app-modal>

@@ -1,0 +1,184 @@
+/* stylelint-disable declaration-no-important */
+*,
+*::before,
+*::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    height: 100%;
+    scroll-behavior: smooth;
+    scrollbar-gutter: stable;
+    text-size-adjust: 100%;
+    tab-size: 4;
+}
+
+body {
+    min-height: 100%;
+    color: var(--text-primary);
+    font-family: var(--font-family-sans);
+    font-size: var(--font-size-base);
+    line-height: var(--line-height-base);
+    transition:
+        background-color var(--transition-base),
+        color var(--transition-base);
+    background-color: var(--bg-main);
+    font-weight: var(--font-weight-regular);
+    font-synthesis: none;
+    text-rendering: optimizelegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: clip;
+}
+
+body.lock-scroll {
+    overflow: hidden;
+    padding-right: calc(100vw - 100%);
+}
+
+/* Не оставлять одно слово на последней строке абзаца (Chrome, Safari; остальные игнорируют) */
+p,
+li,
+figcaption {
+    text-wrap: pretty;
+}
+
+ul[class],
+ol[class] {
+    list-style: none;
+}
+
+a {
+    color: inherit;
+    cursor: pointer;
+    transition:
+        color var(--transition-fast),
+        opacity var(--transition-fast);
+    text-decoration: none;
+}
+
+a:not([class]) {
+    text-decoration: underline;
+    text-decoration-skip-ink: auto;
+    text-underline-offset: 3px;
+}
+
+a:not([class]):hover {
+    text-decoration: none;
+}
+
+img,
+picture,
+video,
+canvas {
+    display: block;
+    max-width: 100%;
+    height: auto;
+}
+
+svg {
+    display: inline-block;
+    max-width: 100%;
+    height: auto;
+    vertical-align: middle;
+    fill: currentcolor;
+}
+
+input,
+button,
+textarea,
+select {
+    border: none;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    appearance: none;
+}
+
+textarea {
+    resize: vertical;
+}
+
+input::-webkit-outer-spin-button,
+input::-webkit-inner-spin-button {
+    margin: 0;
+    appearance: none;
+}
+
+input[type='number'] {
+    appearance: textfield;
+}
+
+button,
+[role='button'] {
+    cursor: pointer;
+    user-select: none;
+    touch-action: manipulation;
+}
+
+button:disabled,
+input:disabled,
+select:disabled,
+textarea:disabled {
+    opacity: var(--opacity-disabled);
+    cursor: not-allowed;
+}
+
+/*
+ * Фокус: кольцо видно только при навигации с клавиатуры (:focus-visible), клик мышью
+ * его не показывает. БЫЛО: outline: none и для :focus-visible — у элементов без своих
+ * стилей фокуса клавиатурный пользователь не видел, где находится (WCAG 2.4.7).
+ * Компоненты со своим кольцом (поля ввода, кнопка) переопределяют это правило.
+ */
+:focus:not(:focus-visible) {
+    outline: none;
+}
+
+:focus-visible {
+    outline: var(--focus-ring-width) solid var(--border-focus);
+    outline-offset: var(--focus-ring-offset);
+}
+
+/*
+ * Текстовые поля показывают фокус цветом своей рамки (стили компонентов полей):
+ * кольцо поверх рамки давало двойной контур. Чекбоксы и радио — с кольцом, как раньше.
+ */
+input:not([type='checkbox'], [type='radio'], [type='range']):focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+    outline: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html:focus-within {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+/*
+ * Текст только для скринридера: визуально скрыт, но остаётся в дереве доступности.
+ * Использовать вместо aria-label на элементах без роли (span, div) — там aria-label
+ * игнорируется большинством скринридеров.
+ */
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    border: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}

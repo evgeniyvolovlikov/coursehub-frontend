@@ -1,0 +1,124 @@
+@use 'media' as m;
+@use '../../landing' as l;
+
+:host {
+    display: block;
+}
+
+.inside {
+    @include l.section;
+}
+
+.inside__container {
+    @include l.container;
+}
+
+/* Состав курса — единая «панель» с ячейками, а не россыпь карточек */
+.inside__contents {
+    display: grid;
+    gap: 1px;
+    margin: 0;
+    padding: 0;
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-md);
+    background: var(--border-light);
+    overflow: hidden;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    list-style: none;
+
+    /* 8 пунктов: 2 × 4 на мобильном, 4 × 2 на десктопе — без «дырки» в последней строке */
+    @include m.media-above('lg') {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+}
+
+.inside__item {
+    @include l.subgrid-card(3, var(--unit-1));
+
+    padding: var(--unit-6);
+    background: var(--bg-card);
+}
+
+.inside__item-icon {
+    color: var(--brand-primary);
+
+    /* В сетке иконка не растягивается на ширину ячейки и стоит слева */
+    justify-self: start;
+    margin-bottom: var(--unit-3);
+
+    @include m.media-below('md') {
+        display: flex;
+        justify-content: flex-start;
+    }
+}
+
+.inside__item-title {
+    color: var(--text-primary);
+    font-size: var(--font-size-lg);
+    font-weight: var(--font-weight-semibold);
+}
+
+.inside__item-text {
+    color: var(--text-secondary);
+    font-size: var(--font-size-sm);
+}
+
+.inside__flow-title {
+    margin: var(--unit-16) 0 var(--unit-8);
+    color: var(--text-primary);
+    font-size: var(--font-size-xl);
+}
+
+.inside__flow {
+    @include l.grid(2, 4);
+
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.inside__step {
+    @include l.subgrid-card(3);
+
+    position: relative;
+    padding-top: var(--unit-14);
+
+    /* Линия между шагами — только когда шаги стоят в одну строку */
+    @include m.media-above('lg') {
+        &:not(:last-child)::before {
+            position: absolute;
+            top: calc(var(--unit-10) / 2 - 1px);
+            right: calc(-1 * var(--unit-6));
+            left: var(--unit-10);
+            height: 2px;
+            background: var(--border-light);
+            content: '';
+        }
+    }
+}
+
+.inside__step-icon {
+    @include l.icon-tile;
+
+    position: absolute;
+    top: 0;
+    left: 0;
+}
+
+.inside__step-num {
+    color: var(--text-secondary);
+    font-family: var(--font-family-mono);
+    font-size: var(--font-size-sm);
+}
+
+.inside__step-title {
+    margin: var(--unit-1) 0 var(--unit-2);
+    color: var(--text-primary);
+    font-size: var(--font-size-lg);
+}
+
+.inside__step-text {
+    margin: 0;
+    color: var(--text-secondary);
+    font-size: var(--font-size-sm);
+}

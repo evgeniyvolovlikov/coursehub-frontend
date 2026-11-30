@@ -1,0 +1,173 @@
+@use 'media' as m;
+
+/* inset вместо 100vw/100vh: на iOS vh больше видимой области (см. drawer) */
+.modal-backdrop {
+    position: fixed;
+    z-index: var(--z-modal-backdrop);
+    margin: 0;
+    padding: 0;
+    border: none;
+    animation: modal-fade-in var(--transition-fast) forwards;
+    inset: 0;
+    background-color: var(--overlay-backdrop);
+    backdrop-filter: blur(4px);
+    appearance: none;
+}
+
+.modal-wrapper {
+    position: fixed;
+    z-index: var(--z-modal);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: max(var(--unit-4), env(safe-area-inset-top, 0px)) var(--unit-4)
+        max(var(--unit-4), env(safe-area-inset-bottom, 0px));
+    inset: 0;
+    pointer-events: none;
+}
+
+/* Окно не выше видимой области: длинное содержимое скроллится внутри */
+.modal-panel {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    max-height: 100%;
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    animation: modal-scale-up 0.2s var(--ease-out) forwards;
+    box-shadow: var(--shadow-md);
+    background-color: var(--bg-card);
+    pointer-events: auto;
+
+    &--size-xs {
+        max-width: 20rem;
+
+        .modal-panel__content {
+            padding: 0 var(--unit-4) var(--unit-4);
+        }
+    }
+
+    &--size-s {
+        max-width: 26rem;
+
+        .modal-panel__content {
+            padding: 0 var(--unit-5) var(--unit-4);
+
+            @include m.media-below('sm') {
+                padding: 0 var(--unit-4) var(--unit-4);
+            }
+        }
+    }
+
+    &--size-m {
+        max-width: 34rem;
+
+        .modal-panel__content {
+            padding: 0 var(--unit-6) var(--unit-4);
+
+            @include m.media-below('sm') {
+                padding: 0 var(--unit-4) var(--unit-4);
+            }
+        }
+    }
+
+    &--size-l {
+        max-width: 46rem;
+
+        .modal-panel__content {
+            padding: 0 var(--unit-8) var(--unit-8);
+
+            @include m.media-below('md') {
+                padding: 0 var(--unit-6) var(--unit-6);
+            }
+
+            @include m.media-below('sm') {
+                padding: 0 var(--unit-4) var(--unit-4);
+            }
+        }
+    }
+
+    &--size-xl {
+        max-width: 64rem;
+
+        .modal-panel__content {
+            padding: 0 var(--unit-10) var(--unit-10);
+
+            @include m.media-below('lg') {
+                padding: 0 var(--unit-8) var(--unit-8);
+            }
+
+            @include m.media-below('md') {
+                padding: 0 var(--unit-6) var(--unit-6);
+            }
+
+            @include m.media-below('sm') {
+                padding: 0 var(--unit-4) var(--unit-4);
+            }
+        }
+    }
+
+    /*
+     * БЫЛО: панель — flex-колонка с align-items: stretch, и кнопка растягивалась
+     * на всю ширину окна: крестик стоял посередине, а подсветка и кольцо фокуса
+     * занимали всю полосу. justify-content/text-align на кнопке не помогали —
+     * содержимое app-button центрируется внутри неё.
+     * СТАЛО: кнопка своего размера, прижата к правому верхнему углу.
+     */
+    &__close {
+        --btn-padding-x: var(--unit-2);
+
+        flex: none;
+        align-self: flex-end;
+        width: auto;
+        margin: var(--unit-3) var(--unit-3) 0 0;
+        color: var(--text-muted);
+
+        &:hover,
+        &:focus-visible {
+            color: var(--text-primary);
+        }
+    }
+}
+
+@keyframes modal-fade-in {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes modal-scale-up {
+    from {
+        opacity: 0;
+        transform: scale(0.95) translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+
+.modal-scroll-locked {
+    overflow: hidden;
+}
+
+.modal-panel__content {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .modal-backdrop,
+    .modal-panel {
+        animation: none;
+    }
+}

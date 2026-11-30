@@ -1,0 +1,41 @@
+:host {
+    display: inline-flex;
+}
+
+.like-button {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--unit-1);
+    padding: var(--unit-1) var(--unit-3);
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-full);
+    color: var(--text-secondary);
+    font-size: var(--font-size-sm);
+    cursor: pointer;
+    transition:
+        color var(--transition-fast),
+        border-color var(--transition-fast);
+    font-weight: var(--font-weight-medium);
+    font-variant-numeric: tabular-nums;
+
+    &:hover:not(:disabled) {
+        color: var(--status-error);
+        border-color: var(--status-error);
+    }
+
+    &:disabled {
+        opacity: 0.6;
+        cursor: default;
+    }
+
+    &:focus-visible {
+        outline: var(--focus-ring-width) solid var(--border-focus);
+        outline-offset: var(--focus-ring-offset);
+    }
+
+    &--active {
+        color: var(--status-error);
+        border-color: currentcolor;
+        background-color: var(--status-error-bg);
+    }
+}

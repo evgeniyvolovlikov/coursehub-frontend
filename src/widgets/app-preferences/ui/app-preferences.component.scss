@@ -1,0 +1,30 @@
+app-language-switcher {
+    --language-switcher-width: 12rem;
+}
+
+.app-preferences__header {
+    display: grid;
+    align-items: center;
+    color: var(--text-primary);
+    grid-template-columns: auto 1fr;
+    column-gap: var(--unit-3);
+    margin-bottom: var(--unit-2);
+}
+
+.app-preferences__icon {
+    display: flex;
+}
+
+.app-preferences__title {
+    margin: 0;
+    color: var(--text-primary);
+    font-size: var(--font-size-lg);
+    font-weight: var(--font-weight-semibold);
+}
+
+.app-preferences__subtitle {
+    margin: var(--unit-1) 0 0;
+    color: var(--text-secondary);
+    font-size: var(--font-size-sm);
+    grid-column: 2;
+}

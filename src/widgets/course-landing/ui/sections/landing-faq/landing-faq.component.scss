@@ -1,0 +1,54 @@
+@use 'media' as m;
+@use '../../landing' as l;
+
+:host {
+    display: block;
+}
+
+.faq {
+    @include l.section;
+}
+
+.faq__container {
+    @include l.container;
+
+    display: grid;
+    align-items: start;
+    gap: var(--unit-8) var(--unit-12);
+    grid-template-columns: minmax(0, 1fr);
+
+    @include m.media-above('lg') {
+        grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.3fr);
+    }
+}
+
+.faq__list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.faq__item {
+    border-bottom: 1px solid var(--border-light);
+}
+
+.faq__question {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    gap: var(--unit-6);
+    padding: var(--unit-5) 0;
+    font-size: var(--font-size-lg);
+    font-weight: var(--font-weight-semibold);
+}
+
+.faq__chevron {
+    @include l.chevron;
+}
+
+.faq__answer {
+    max-width: 42rem;
+    margin: 0 0 var(--unit-5);
+    color: var(--text-secondary);
+    line-height: var(--line-height-relaxed);
+}

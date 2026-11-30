@@ -1,0 +1,187 @@
+:host {
+    display: block;
+}
+
+.newsletter-admin {
+    display: flex;
+    flex-direction: column;
+    gap: var(--unit-6);
+
+    &__header {
+        display: flex;
+        flex-direction: column;
+        gap: var(--unit-1);
+    }
+
+    &__title {
+        margin: 0;
+        color: var(--text-primary);
+        font-size: var(--font-size-xl);
+        font-weight: var(--font-weight-semibold);
+    }
+
+    &__lead,
+    &__hint,
+    &__empty {
+        margin: 0;
+        color: var(--text-secondary);
+        font-size: var(--font-size-sm);
+    }
+
+    &__state {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: var(--unit-3);
+        padding: var(--unit-10) var(--unit-4);
+        color: var(--text-secondary);
+
+        p {
+            margin: 0;
+        }
+    }
+
+    &__warning {
+        margin: 0;
+        padding: var(--unit-3) var(--unit-4);
+        border: 1px solid var(--status-warning);
+        border-radius: var(--radius-md);
+        color: var(--text-primary);
+        font-size: var(--font-size-sm);
+        background-color: var(--status-warning-bg);
+    }
+
+    &__tiles {
+        display: grid;
+        gap: var(--unit-4);
+        margin: 0;
+        padding: 0;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
+        list-style: none;
+    }
+
+    &__tile {
+        display: flex;
+        flex-direction: column;
+        gap: var(--unit-1);
+        padding: var(--unit-4) var(--unit-5);
+        border: 1px solid var(--border-light);
+        border-radius: var(--radius-md);
+        background-color: var(--bg-card);
+    }
+
+    &__tile-label,
+    &__tile-hint {
+        color: var(--text-secondary);
+        font-size: var(--font-size-sm);
+    }
+
+    &__tile-value {
+        color: var(--text-primary);
+        font-size: var(--font-size-xxl);
+        font-variant-numeric: tabular-nums;
+    }
+
+    &__compose,
+    &__history {
+        display: flex;
+        flex-direction: column;
+        gap: var(--unit-4);
+        padding: var(--unit-5);
+        border: 1px solid var(--border-light);
+        border-radius: var(--radius-md);
+        background-color: var(--bg-card);
+    }
+
+    &__history[aria-busy] {
+        opacity: 0.7;
+    }
+
+    &__subtitle {
+        margin: 0;
+        color: var(--text-primary);
+        font-size: var(--font-size-lg);
+        font-weight: var(--font-weight-semibold);
+    }
+
+    &__actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--unit-3);
+    }
+
+    &__campaigns {
+        display: flex;
+        flex-direction: column;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+    }
+
+    &__campaign {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: var(--unit-2);
+        padding: var(--unit-4) 0;
+        border-top: 1px solid var(--border-light);
+
+        &:first-child {
+            border-top: 0;
+        }
+
+        app-progress-bar {
+            align-self: stretch;
+        }
+    }
+
+    &__campaign-head {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: var(--unit-2) var(--unit-3);
+    }
+
+    &__campaign-subject {
+        color: var(--text-primary);
+        overflow-wrap: anywhere;
+    }
+
+    &__campaign-meta {
+        margin: 0;
+        color: var(--text-secondary);
+        font-size: var(--font-size-sm);
+        font-variant-numeric: tabular-nums;
+    }
+
+    &__campaign-error {
+        margin: 0;
+        color: var(--status-error);
+        font-size: var(--font-size-sm);
+        overflow-wrap: anywhere;
+    }
+
+    &__status {
+        padding: 0 var(--unit-2);
+        border-radius: var(--radius-full);
+        color: var(--text-secondary);
+        font-size: var(--font-size-xs);
+        line-height: 1.8;
+        background-color: var(--bg-main);
+
+        &[data-status='SENDING'] {
+            color: var(--brand-primary);
+            background-color: var(--brand-light);
+        }
+
+        &[data-status='SENT'] {
+            color: var(--text-primary);
+            background-color: var(--status-success-bg);
+        }
+
+        &[data-status='FAILED'] {
+            color: var(--status-error);
+            background-color: var(--status-error-bg);
+        }
+    }
+}

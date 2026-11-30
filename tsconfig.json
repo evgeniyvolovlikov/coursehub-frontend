@@ -1,0 +1,57 @@
+{
+    "$schema": "https://json.schemastore.org/tsconfig",
+    "compileOnSave": false,
+    "compilerOptions": {
+        "target": "es2022",
+        "module": "preserve",
+        "moduleResolution": "bundler",
+        "lib": ["es2022", "dom", "dom.iterable"],
+        "strict": true,
+        "noImplicitOverride": true,
+        "noPropertyAccessFromIndexSignature": true,
+        "noImplicitReturns": true,
+        "noFallthroughCasesInSwitch": true,
+        "noUnusedLocals": true,
+        "resolveJsonModule": true,
+        "noUnusedParameters": true,
+        "exactOptionalPropertyTypes": false,
+        "noUncheckedIndexedAccess": true,
+        "esModuleInterop": true,
+        "allowSyntheticDefaultImports": true,
+        "forceConsistentCasingInFileNames": true,
+        "skipLibCheck": true,
+        "isolatedModules": true,
+        "useDefineForClassFields": true,
+        "experimentalDecorators": true,
+        "importHelpers": true,
+        "ignoreDeprecations": "6.0",
+        "baseUrl": ".",
+        "rootDir": ".",
+        "paths": {
+            "@app/*": ["./src/app/*"],
+            "@pages/*": ["./src/pages/*"],
+            "@widgets/*": ["./src/widgets/*"],
+            "@features/*": ["./src/features/*"],
+            "@entities/*": ["./src/entities/*"],
+            "@shared/*": ["./src/shared/*"]
+        }
+    },
+    "angularCompilerOptions": {
+        "strictTemplates": true,
+        "enableI18nLegacyMessageIdFormat": false,
+        "strictInjectionParameters": true,
+        "strictInputAccessModifiers": true,
+        "strictAttributeTypes": true,
+        "strictOutputEventTypes": true,
+        "strictNullInputTypes": true,
+        "extendedDiagnostics": {
+            "defaultCategory": "error"
+        }
+    },
+    "files": [],
+    "references": [
+        { "path": "./tsconfig.app.json" },
+        { "path": "./config/testing/tsconfig.spec.json" },
+        { "path": "./config/storybook/tsconfig.json" }
+    ]
+}

@@ -1,0 +1,72 @@
+<div class="filter-bar">
+    @if (scopeOptions().length > 1) {
+        <div
+            class="filter-bar__scopes"
+            role="radiogroup"
+            [attr.aria-label]="'reference.filter.scopeGroup' | transloco"
+        >
+            @for (option of scopeOptions(); track option.scope) {
+                <button
+                    type="button"
+                    role="radio"
+                    class="filter-bar__scope"
+                    [class.filter-bar__scope--active]="option.scope === shownScope()"
+                    [attr.aria-checked]="option.scope === shownScope()"
+                    (click)="selectScope(option.scope)"
+                >
+                    {{ option.label }}
+                </button>
+            }
+        </div>
+    }
+
+    <div class="filter-bar__search">
+        <label
+            class="filter-bar__search-label"
+            [for]="searchId"
+            >{{ "reference.filter.searchLabel" | transloco }}</label
+        >
+        <input
+            class="filter-bar__search-input"
+            type="search"
+            autocomplete="off"
+            [placeholder]="'reference.filter.searchPlaceholder' | transloco"
+            [id]="searchId"
+            [value]="filter().query"
+            (input)="onSearch($event)"
+        />
+    </div>
+
+    <div
+        class="filter-bar__kinds"
+        role="group"
+        [attr.aria-label]="'reference.filter.kindGroup' | transloco"
+    >
+        @for (kind of kinds; track kind) {
+            <button
+                type="button"
+                [class]="kindClass(kind)"
+                [attr.aria-pressed]="isKindActive(kind)"
+                [attr.title]="kindLabelKey[kind] | transloco"
+                [attr.aria-label]="
+                    'reference.filter.kindCount'
+                        | transloco: { label: (kindLabelKey[kind] | transloco), count: kindCounts()[kind] }
+                "
+                (click)="toggleKind(kind)"
+            >
+                {{ prefix[kind] }}
+                <span class="filter-bar__count">{{ kindCounts()[kind] }}</span>
+            </button>
+        }
+
+        @if (hasActiveFilter()) {
+            <button
+                type="button"
+                class="filter-bar__reset"
+                (click)="reset()"
+            >
+                {{ "reference.filter.reset" | transloco }}
+            </button>
+        }
+    </div>
+</div>

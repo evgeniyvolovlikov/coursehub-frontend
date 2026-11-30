@@ -1,0 +1,59 @@
+<section
+    class="panel-list"
+    [attr.aria-label]="heading()"
+>
+    <h3 class="panel-list__heading">{{ heading() }}</h3>
+
+    @if (hint(); as text) {
+        <p class="panel-list__hint">{{ text }}</p>
+    }
+
+    <ul class="panel-list__items">
+        @for (article of panel().items; track article.id) {
+            <li class="panel-list__item">
+                <button
+                    type="button"
+                    class="panel-list__article"
+                    [class.is-selected]="article.id === selectedArticleId()"
+                    [attr.aria-current]="article.id === selectedArticleId() ? 'true' : null"
+                    (click)="articleSelect.emit(article.id)"
+                >
+                    <app-article-code-badge
+                        [code]="article.code"
+                        [kind]="article.kind"
+                        [planned]="isPlanned(article)"
+                    />
+                    <span class="panel-list__title">{{ article.title }}</span>
+                    @if (isPlanned(article)) {
+                        <span class="panel-list__draft">{{ "reference.draft" | transloco }}</span>
+                    }
+                </button>
+
+                @let lessons = otherLessons(article);
+                @if (lessons.length) {
+                    <div class="panel-list__lessons">
+                        <span class="panel-list__lessons-label">{{ "reference.moreLessons" | transloco }}</span>
+                        @for (lesson of lessons; track lesson) {
+                            <button
+                                type="button"
+                                class="panel-list__lesson"
+                                [attr.aria-label]="'reference.watchInLesson' | transloco: { lesson }"
+                                (click)="lessonSelect.emit(lesson)"
+                            >
+                                {{ lesson }}
+                            </button>
+                        }
+                    </div>
+                }
+            </li>
+        } @empty {
+            <li class="panel-list__empty">
+                @if (panel().scope === "lesson") {
+                    {{ "reference.emptyLesson" | transloco }}
+                } @else {
+                    {{ "reference.emptyModule" | transloco }}
+                }
+            </li>
+        }
+    </ul>
+</section>

@@ -1,0 +1,112 @@
+<div class="manage-course-container">
+    <h2 class="manage-course-container__title">
+        {{ (isEditMode() ? "courseAdmin.manage.titleEdit" : "courseAdmin.manage.titleNew") | transloco }}
+    </h2>
+
+    @if (courseStore.error(); as message) {
+        <p
+            class="error-text"
+            role="alert"
+        >
+            {{ message }}
+        </p>
+    }
+
+    @if (isEditMode() && courseId() && !canEdit()) {
+        <p role="status">{{ "marketplace.editLocked" | transloco }}</p>
+        <button
+            app-button
+            type="button"
+            variant="outline"
+            (click)="handleCancel()"
+        >
+            {{ "marketplace.open" | transloco }}
+        </button>
+    }
+
+    @if (canEdit() && (!isEditMode() || courseId())) {
+        <app-course-form
+            [form]="courseForm"
+            [isEditMode]="isEditMode()"
+            [isSubmitting]="courseStore.saving()"
+            [canPublish]="isAdmin()"
+            (save)="handleSaveCourse()"
+            (cancel)="handleCancel()"
+        />
+    }
+
+    @if (canEdit() && isEditMode() && courseId()) {
+        <app-course-section-manager
+            [sections]="sections()"
+            [selectedSectionId]="selectedSectionId()"
+            [sectionToEdit]="editingSection()"
+            [isMutating]="sectionStore.mutating()"
+            [error]="sectionStore.error()"
+            [maxLessonNumber]="maxLessonNumber()"
+            (sectionSelect)="selectSection($event)"
+            (requestEdit)="handleRequestEditSection($event)"
+            (cancelEdit)="handleCancelEditSection()"
+            (createSection)="handleCreateSection($event)"
+            (updateSection)="handleUpdateSection($event)"
+            (deleteSection)="handleDeleteSection($event)"
+            (replaceModuleRanges)="handleReplaceModuleRanges($event)"
+        />
+
+        <!-- Фильтр уроков: секция выбирается кликом в списке секций выше -->
+        <div
+            class="lesson-filter"
+            role="group"
+            [attr.aria-label]="'courseAdmin.manage.filterAria' | transloco"
+        >
+            <button
+                app-button
+                type="button"
+                size="s"
+                [variant]="isAllSelected() ? 'filled' : 'outline'"
+                [attr.aria-pressed]="isAllSelected()"
+                (click)="showAllLessons()"
+            >
+                {{ "courseAdmin.manage.allLessons" | transloco }}
+            </button>
+
+            @if (unsectionedCount()) {
+                <button
+                    app-button
+                    type="button"
+                    size="s"
+                    [variant]="isUnsectionedSelected() ? 'filled' : 'outline'"
+                    [attr.aria-pressed]="isUnsectionedSelected()"
+                    (click)="showUnsectionedLessons()"
+                >
+                    {{ "courseAdmin.manage.unsectioned" | transloco: { count: unsectionedCount() } }}
+                </button>
+            }
+        </div>
+    }
+
+    @if (canEdit() && isEditMode() && courseStore.slug()) {
+        @if (lessonStore.error(); as message) {
+            <p
+                class="error-text"
+                role="alert"
+            >
+                {{ message }}
+            </p>
+        }
+
+        <app-lesson-manager
+            [lessons]="displayedLessons()"
+            [allLessonNumbers]="lessonNumbers()"
+            [sections]="sections()"
+            [defaultSectionId]="selectedSectionId()"
+            [lessonToEdit]="lessonStore.editingLesson()"
+            [isMutating]="lessonStore.mutating()"
+            [error]="lessonStore.error()"
+            (requestEdit)="handleRequestEdit($event)"
+            (cancelEdit)="handleCancelEdit()"
+            (createLesson)="handleCreateLesson($event)"
+            (updateLesson)="handleUpdateLesson($event)"
+            (deleteLesson)="handleDeleteLesson($event)"
+        />
+    }
+</div>

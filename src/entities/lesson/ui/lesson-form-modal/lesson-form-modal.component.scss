@@ -1,0 +1,87 @@
+@use 'media' as m;
+
+.lesson-form {
+    position: relative;
+
+    &__body {
+        display: flex;
+        flex-direction: column;
+        gap: var(--unit-2);
+    }
+}
+
+.lesson-form__module {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: var(--unit-1) var(--unit-2);
+    padding: var(--unit-2) var(--unit-3);
+    border: 1px dashed var(--border-light);
+    border-radius: var(--radius-md);
+    font-size: var(--font-size-sm);
+}
+
+.lesson-form__module-label {
+    color: var(--text-muted);
+}
+
+.lesson-form__module-value {
+    color: var(--text-primary);
+    font-weight: var(--font-weight-medium);
+
+    &--warn {
+        color: var(--status-warning);
+    }
+}
+
+.lesson-form__module-hint {
+    color: var(--text-muted);
+    font-size: var(--font-size-xs);
+}
+
+.modal-form {
+    display: flex;
+    flex-direction: column;
+    gap: var(--unit-1);
+}
+
+.form-hint {
+    margin: 0;
+    color: var(--text-muted);
+    font-size: var(--font-size-xs);
+    margin-top: calc(var(--unit-2) * -1);
+}
+
+.checkbox-group {
+    display: flex;
+    gap: var(--unit-4);
+    margin-top: var(--unit-2);
+
+    @include m.media-below('sm') {
+        flex-direction: column;
+        gap: var(--unit-2);
+        margin-top: 0;
+    }
+}
+
+.actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: var(--unit-2);
+    padding-top: var(--unit-4);
+
+    @include m.media-below('sm') {
+        flex-direction: column-reverse;
+
+        button {
+            width: 100%;
+        }
+    }
+}
+
+.lesson-form__error {
+    margin: 0;
+    color: var(--status-error);
+    font-size: var(--font-size-sm);
+    padding-top: var(--unit-2);
+}

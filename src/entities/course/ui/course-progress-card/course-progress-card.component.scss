@@ -1,0 +1,32 @@
+.course-progress-card {
+    &__header {
+        display: flex;
+        align-items: center;
+        gap: var(--unit-2);
+    }
+
+    &__title {
+        margin: 0;
+        color: var(--text-primary);
+        font-size: var(--font-size-lg);
+        font-weight: var(--font-weight-medium);
+    }
+
+    &__content {
+        margin-top: var(--unit-4);
+    }
+
+    &__footer {
+        text-align: right;
+        margin-top: var(--unit-6);
+    }
+
+    &__hint {
+        margin: 0 0 var(--unit-2);
+        color: var(--text-secondary);
+        font-size: var(--font-size-sm);
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+}

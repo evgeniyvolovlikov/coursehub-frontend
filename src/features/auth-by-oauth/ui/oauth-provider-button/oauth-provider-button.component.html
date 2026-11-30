@@ -1,0 +1,25 @@
+<button
+    app-button
+    type="button"
+    variant="filled"
+    color="default"
+    fullWidth
+    class="oauth-btn"
+    [attr.data-provider]="config().provider"
+    [disabled]="disabled()"
+    (click)="clickButton.emit()"
+>
+    <span class="provider-layout">
+        <span
+            class="provider-layout__icon-box"
+            [class.provider-layout__icon-box--card]="config().provider === 'google'"
+            aria-hidden="true"
+        >
+            <app-icon
+                [name]="config().icon"
+                size="l"
+            />
+        </span>
+        <span class="provider-layout__text">{{ config().label | transloco }}</span>
+    </span>
+</button>

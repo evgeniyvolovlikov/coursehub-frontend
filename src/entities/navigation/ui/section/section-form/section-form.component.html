@@ -1,0 +1,60 @@
+<app-modal
+    [isOpen]="isOpen()"
+    (isOpenChange)="onModalOpenChange($event)"
+    [closeOnBackdropClick]="false"
+    size="m"
+    [ariaLabel]="(editingSectionId() ? 'navAdmin.section.titleEdit' : 'navAdmin.section.titleNew') | transloco"
+>
+    <form
+        [formGroup]="sectionForm"
+        (ngSubmit)="submitSection()"
+        class="section-form"
+    >
+        <div class="section-form__body">
+            <h2 class="section-form__title">
+                {{ (editingSectionId() ? "navAdmin.section.titleEdit" : "navAdmin.section.titleNew") | transloco }}
+            </h2>
+
+            <app-input
+                formControlName="title"
+                [label]="'navAdmin.section.name' | transloco"
+            />
+
+            <app-input
+                formControlName="orderIndex"
+                type="number"
+                [label]="'navAdmin.order' | transloco"
+            />
+        </div>
+
+        @if (saveError()) {
+            <p
+                class="section-form__error"
+                role="alert"
+            >
+                {{ saveError() }}
+            </p>
+        }
+
+        <div class="actions">
+            <button
+                app-button
+                type="button"
+                variant="outline"
+                [disabled]="isMutating()"
+                (click)="closeModal()"
+            >
+                {{ "navAdmin.cancel" | transloco }}
+            </button>
+
+            <button
+                app-button
+                type="submit"
+                variant="filled"
+                [disabled]="sectionForm.invalid || isMutating()"
+            >
+                {{ (isMutating() ? "common.states.saving" : "navAdmin.save") | transloco }}
+            </button>
+        </div>
+    </form>
+</app-modal>

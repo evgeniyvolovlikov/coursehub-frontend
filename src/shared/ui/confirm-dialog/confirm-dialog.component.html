@@ -1,0 +1,34 @@
+<app-modal
+    [isOpen]="isOpen()"
+    (isOpenChange)="onOpenChange($event)"
+    size="s"
+    [ariaLabel]="request()?.title ?? ('a11y.confirmation' | transloco)"
+>
+    @if (request(); as req) {
+        <div class="confirm-dialog">
+            <h2 class="confirm-dialog__title">{{ req.title }}</h2>
+            <p class="confirm-dialog__message">{{ req.message }}</p>
+
+            <div class="confirm-dialog__actions">
+                <button
+                    app-button
+                    type="button"
+                    variant="outline"
+                    (click)="answer(false)"
+                >
+                    {{ req.cancelLabel ?? ("common.actions.cancel" | transloco) }}
+                </button>
+
+                <button
+                    app-button
+                    type="button"
+                    variant="filled"
+                    [color]="req.tone === 'danger' ? 'error' : 'primary'"
+                    (click)="answer(true)"
+                >
+                    {{ req.confirmLabel ?? ("common.actions.confirm" | transloco) }}
+                </button>
+            </div>
+        </div>
+    }
+</app-modal>

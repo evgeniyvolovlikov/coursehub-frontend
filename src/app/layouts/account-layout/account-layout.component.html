@@ -1,0 +1,39 @@
+<a
+    class="account-layout__skip-link"
+    href="#account-content"
+>
+    {{ "a11y.skipToContent" | transloco }}
+</a>
+
+<div class="account-layout">
+    <header class="account-layout__header">
+        <div class="account-layout__hero-container">
+            @if (userStore.profile(); as user) {
+                <app-profile-auth-card [profile]="user" />
+            } @else {
+                <div
+                    class="account-layout__hero-skeleton"
+                    aria-hidden="true"
+                ></div>
+            }
+        </div>
+    </header>
+
+    <main
+        id="account-content"
+        class="account-layout__main"
+        tabindex="-1"
+    >
+        <div class="account-layout__container">
+            <aside
+                class="account-layout__sidebar"
+                [attr.aria-label]="'a11y.accountSections' | transloco"
+            >
+                <app-account-navigation />
+            </aside>
+            <div class="account-layout__content">
+                <router-outlet />
+            </div>
+        </div>
+    </main>
+</div>

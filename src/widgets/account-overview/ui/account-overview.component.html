@@ -1,0 +1,61 @@
+<div class="account-overview">
+    @if (!demoMode) {
+        <app-update-username-card />
+    }
+
+    @if (catalogLoading()) {
+        <p role="status">{{ "marketplace.loading" | transloco }}</p>
+    } @else if (catalogFailed()) {
+        <div role="alert">
+            <p>{{ "marketplace.error" | transloco }}</p>
+            <button
+                app-button
+                type="button"
+                variant="outline"
+                (click)="loadCatalog()"
+            >
+                {{ "marketplace.retry" | transloco }}
+            </button>
+        </div>
+    } @else if (!demoMode && courseOptions().length) {
+        <app-select
+            [formControl]="courseControl"
+            [label]="'marketplace.selectCourse' | transloco"
+            [placeholder]="'marketplace.selectCourse' | transloco"
+            [options]="courseOptions()"
+        />
+    } @else if (!courseOptions().length) {
+        <p>{{ (demoMode ? "templateLanding.unavailable" : "marketplace.empty") | transloco }}</p>
+    }
+
+    @if (progress(); as progressStats) {
+        <app-course-progress-card
+            [navigateTo]="coursePath()"
+            [progress]="progressStats"
+            [queryParams]="continueQuery()"
+            [resumeHint]="continueHint()"
+        />
+    } @else if (loading()) {
+        <div class="account-overview__state">{{ "account.overview.loading" | transloco }}</div>
+    } @else if (error(); as message) {
+        <div class="account-overview__state">{{ message }}</div>
+    } @else if (courseSlug()) {
+        <div class="account-overview__state">{{ "account.overview.empty" | transloco }}</div>
+    }
+
+    @if (showLikes()) {
+        <app-liked-list
+            [likes]="likes()"
+            [loading]="likesLoading()"
+            [error]="likesError()"
+        />
+    }
+
+    @if (showCertificates()) {
+        <app-certificate-list
+            [certificates]="certificates()"
+            [loading]="certificatesLoading()"
+            [error]="certificatesError()"
+        />
+    }
+</div>

@@ -1,0 +1,62 @@
+<!-- impeccable-disable broken-image -- src задаётся Angular-биндингом [src]/[ngSrc], статический анализ его не видит -->
+<div
+    class="avatar"
+    [class.avatar--sm]="size() === 'sm'"
+    [class.avatar--md]="size() === 'md'"
+    [class.avatar--lg]="size() === 'lg'"
+>
+    <!--
+        Имя рядом показано текстом — картинка декоративная и скрыта от скринридера
+        (иначе имя звучало дважды). Без имени аватар сам называет себя «Пользователь».
+    -->
+    <div
+        class="avatar__wrapper"
+        [attr.role]="name() ? null : 'img'"
+        [attr.aria-label]="name() ? null : ('a11y.user' | transloco)"
+        [attr.aria-hidden]="name() ? true : null"
+    >
+        @if (showImage()) {
+            @if (isImageLoading()) {
+                <div
+                    class="avatar__skeleton"
+                    aria-hidden="true"
+                ></div>
+            }
+
+            <img
+                [src]="src()"
+                alt=""
+                loading="lazy"
+                [class.avatar__img--hidden]="isImageLoading()"
+                (load)="onImageLoad()"
+                (error)="onImageError()"
+            />
+        } @else {
+            <span
+                class="avatar__initials"
+                aria-hidden="true"
+            >
+                {{ initials() }}
+            </span>
+        }
+    </div>
+
+    <div class="avatar__content">
+        @if (name()) {
+            <span class="avatar__label">{{ label() }}</span>
+            <span
+                class="avatar__text"
+                [attr.title]="name()"
+                >{{ name() }}</span
+            >
+        }
+    </div>
+
+    @if (withChevron()) {
+        <app-icon
+            name="chevron-down"
+            size="s"
+            aria-hidden="true"
+        />
+    }
+</div>

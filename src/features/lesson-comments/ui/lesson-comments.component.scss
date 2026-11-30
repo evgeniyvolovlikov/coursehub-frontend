@@ -1,0 +1,97 @@
+@use 'media' as m;
+
+:host {
+    display: block;
+}
+
+.lesson-comments {
+    display: flex;
+    flex-direction: column;
+    gap: var(--unit-4);
+
+    &__title {
+        margin: 0;
+        color: var(--text-primary);
+        font-size: var(--font-size-lg);
+        font-weight: var(--font-weight-semibold);
+    }
+
+    &__guest {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: var(--unit-3);
+        padding: var(--unit-3) var(--unit-4);
+        border: 1px dashed var(--border-light);
+        border-radius: var(--radius-md);
+    }
+
+    &__hint,
+    &__state {
+        margin: 0;
+        color: var(--text-muted);
+        font-size: var(--font-size-sm);
+    }
+
+    &__state--error {
+        display: flex;
+        align-items: center;
+        gap: var(--unit-2);
+        color: var(--status-error);
+    }
+
+    &__list {
+        display: flex;
+        flex-direction: column;
+        gap: var(--unit-4);
+        margin: 0;
+        padding: 0;
+        list-style: none;
+    }
+
+    &__thread {
+        display: flex;
+        flex-direction: column;
+        gap: var(--unit-3);
+    }
+
+    /* Один уровень вложенности: ответы — под линией слева от ветки */
+    &__replies {
+        display: flex;
+        flex-direction: column;
+        gap: var(--unit-3);
+        margin-left: var(--unit-2);
+        padding-left: var(--unit-4);
+        border-left: 2px solid var(--border-light);
+
+        @include m.media-below('sm') {
+            margin-left: 0;
+            padding-left: var(--unit-3);
+        }
+    }
+
+    &__more-replies {
+        align-self: flex-start;
+        padding: 0;
+        border: none;
+        background: none;
+        color: var(--brand-primary);
+        font-size: var(--font-size-sm);
+        cursor: pointer;
+        font-weight: var(--font-weight-medium);
+
+        &:focus-visible {
+            outline: var(--focus-ring-width) solid var(--border-focus);
+            outline-offset: var(--focus-ring-offset);
+        }
+
+        &:disabled {
+            color: var(--text-muted);
+            cursor: default;
+        }
+    }
+
+    &__more {
+        align-self: center;
+    }
+}

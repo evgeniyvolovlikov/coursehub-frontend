@@ -1,0 +1,199 @@
+@use 'media' as m;
+
+:host {
+    display: block;
+}
+
+.lesson-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--unit-4);
+
+    &__header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: var(--unit-3);
+
+        @include m.media-below('md') {
+            flex-direction: column;
+            align-items: stretch;
+            gap: var(--unit-2);
+
+            button {
+                width: 100%;
+            }
+        }
+    }
+
+    /* Список элементов — <ul>: сбрасываем отступы и маркеры */
+    &__items {
+        display: flex;
+        flex-direction: column;
+        gap: var(--unit-3);
+        margin: 0;
+        padding: 0;
+        list-style: none;
+
+        @include m.media-below('md') {
+            gap: var(--unit-2);
+        }
+    }
+}
+
+.lesson-item-card {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--unit-4);
+    padding: var(--unit-4);
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-md);
+    transition: border-color var(--transition-fast);
+    background-color: var(--bg-card);
+
+    @include m.media-below('md') {
+        flex-direction: column;
+        align-items: stretch;
+        gap: var(--unit-2);
+        padding: var(--unit-3);
+    }
+
+    &__main {
+        display: flex;
+        flex: 1;
+        align-items: center;
+        gap: var(--unit-3);
+        min-width: 0;
+
+        @include m.media-below('md') {
+            gap: var(--unit-2);
+        }
+    }
+
+    &__order {
+        flex-shrink: 0;
+        color: var(--text-muted);
+        font-size: var(--font-size-sm);
+        font-weight: var(--font-weight-bold);
+    }
+
+    &__module {
+        flex-shrink: 0;
+        padding: 0 var(--unit-1);
+        border: 1px solid var(--border-light);
+        border-radius: var(--radius-sm);
+        color: var(--text-muted);
+        font-family: var(--font-family-mono);
+        font-size: var(--font-size-xs);
+    }
+
+    &__codes {
+        display: flex;
+        flex-wrap: wrap;
+        flex-shrink: 0;
+        gap: var(--unit-1);
+    }
+
+    &__title {
+        overflow: hidden;
+        font-weight: var(--font-weight-semibold);
+        white-space: nowrap;
+        text-overflow: ellipsis;
+
+        @include m.media-below('md') {
+            display: -webkit-box;
+            overflow: hidden;
+            -webkit-box-orient: vertical;
+            -webkit-line-clamp: 2;
+            white-space: normal;
+        }
+    }
+
+    &__right {
+        display: flex;
+        flex-shrink: 0;
+        align-items: center;
+        gap: var(--unit-4);
+
+        @include m.media-below('md') {
+            flex-direction: column;
+            align-items: stretch;
+            gap: var(--unit-2);
+            padding-top: var(--unit-2);
+            border-top: 1px dashed var(--border-light);
+        }
+    }
+
+    &__meta {
+        color: var(--text-muted);
+        font-size: var(--font-size-xs);
+        white-space: nowrap;
+    }
+
+    &__actions {
+        display: flex;
+        align-items: center;
+        gap: var(--unit-2);
+
+        @include m.media-below('md') {
+            width: 100%;
+
+            button {
+                flex: 1;
+            }
+        }
+    }
+}
+
+.empty-text {
+    margin: var(--unit-2) 0;
+    color: var(--text-muted);
+    font-size: var(--font-size-sm);
+}
+
+.delete-confirm {
+    display: flex;
+    flex-direction: column;
+    gap: var(--unit-2);
+    width: 100%;
+
+    &__title {
+        margin: 0;
+        color: var(--text-primary);
+        font-family: var(--font-family-sans);
+        font-size: var(--font-size-lg);
+        line-height: var(--line-height-tight);
+        font-weight: var(--font-weight-semibold);
+
+        @include m.media-below('md') {
+            font-size: var(--font-size-base, 1rem);
+        }
+    }
+
+    &__text {
+        margin: 0;
+        color: var(--text-secondary);
+        font-family: var(--font-family-sans);
+        font-size: var(--font-size-sm);
+        line-height: var(--line-height-normal);
+        text-align: left;
+        font-weight: var(--font-weight-regular);
+    }
+
+    &__actions {
+        display: flex;
+        justify-content: flex-end;
+        gap: var(--unit-3);
+        margin-top: var(--unit-4);
+
+        @include m.media-below('md') {
+            flex-direction: column-reverse;
+            gap: var(--unit-2);
+
+            button {
+                width: 100%;
+            }
+        }
+    }
+}

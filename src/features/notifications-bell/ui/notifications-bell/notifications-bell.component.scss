@@ -1,0 +1,46 @@
+:host {
+    display: inline-flex;
+    align-items: center;
+
+    /* Панель шире меню профиля: в строке уведомления — имя, цитата и урок */
+    --dropdown-panel-min-width: 20rem;
+
+    /* Стрелка панели — на середину колокольчика: половина ширины (1.25rem) минус 9px стрелки */
+    --dropdown-arrow-offset: calc(1.25rem - 9px);
+}
+
+.bell {
+    position: relative;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    width: var(--unit-10);
+    height: var(--unit-10);
+    border-radius: var(--radius-full);
+    color: var(--text-secondary);
+    transition: color var(--transition-fast);
+
+    &:hover,
+    &:focus-visible {
+        color: var(--text-primary);
+    }
+
+    &__badge {
+        position: absolute;
+        top: var(--unit-1);
+        right: 0;
+        display: inline-flex;
+        justify-content: center;
+        align-items: center;
+        min-width: 1.125rem;
+        height: 1.125rem;
+        padding: 0 var(--unit-1);
+        border-radius: var(--radius-full);
+        color: var(--status-on-error);
+        font-size: 0.6875rem;
+        line-height: 1;
+        background-color: var(--status-error);
+        font-weight: var(--font-weight-bold);
+        font-variant-numeric: tabular-nums;
+    }
+}

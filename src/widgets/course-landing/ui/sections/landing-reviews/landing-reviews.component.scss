@@ -1,0 +1,57 @@
+@use 'media' as m;
+@use '../../landing' as l;
+
+:host {
+    display: block;
+}
+
+.reviews {
+    @include l.section;
+}
+
+.reviews__container {
+    @include l.container;
+}
+
+/* Слева — сводка, справа — лента; на узком экране — друг под другом */
+.reviews__layout {
+    display: grid;
+    align-items: start;
+    gap: var(--unit-8) var(--unit-12);
+    grid-template-columns: minmax(0, 1fr);
+
+    @include m.media-above('lg') {
+        grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    }
+}
+
+.reviews__summary {
+    @include m.media-above('lg') {
+        position: sticky;
+        top: var(--unit-6);
+    }
+}
+
+.reviews__state {
+    margin: 0;
+    color: var(--text-muted);
+    font-size: var(--font-size-sm);
+}
+
+.reviews__feed {
+    display: flex;
+    flex-direction: column;
+    gap: var(--unit-4);
+}
+
+.reviews__list {
+    display: grid;
+    gap: var(--unit-4);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.reviews__more {
+    align-self: center;
+}

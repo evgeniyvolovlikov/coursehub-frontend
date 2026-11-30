@@ -1,0 +1,109 @@
+@use 'media' as m;
+
+:host {
+    display: block;
+}
+
+.review-summary {
+    display: grid;
+    align-items: center;
+    gap: var(--unit-6) var(--unit-10);
+    grid-template-columns: minmax(0, 1fr);
+
+    @include m.media-above('md') {
+        grid-template-columns: auto minmax(0, 1fr);
+    }
+
+    &__score {
+        display: grid;
+        gap: var(--unit-1) var(--unit-2);
+        place-items: baseline start;
+        grid-template-columns: auto auto;
+    }
+
+    &__average {
+        color: var(--text-primary);
+        font-size: 3rem;
+        line-height: 1;
+        font-weight: var(--font-weight-bold);
+        font-variant-numeric: tabular-nums;
+    }
+
+    &__out-of {
+        color: var(--text-muted);
+        font-size: var(--font-size-sm);
+    }
+
+    &__score app-star-rating,
+    &__count {
+        grid-column: 1 / -1;
+    }
+
+    &__count {
+        color: var(--text-secondary);
+        font-size: var(--font-size-sm);
+    }
+
+    &__bars {
+        display: flex;
+        flex-direction: column;
+        gap: var(--unit-1);
+        margin: 0;
+        padding: 0;
+        list-style: none;
+    }
+
+    &__bar {
+        display: grid;
+        align-items: center;
+        gap: var(--unit-3);
+        width: 100%;
+        padding: var(--unit-1) var(--unit-2);
+        border: 1px solid transparent;
+        border-radius: var(--radius-sm);
+        background: none;
+        color: var(--text-secondary);
+        font: inherit;
+        font-size: var(--font-size-sm);
+        cursor: pointer;
+        grid-template-columns: 2.5rem minmax(0, 1fr) 2.5rem;
+        font-variant-numeric: tabular-nums;
+
+        &:hover:not(:disabled) {
+            background-color: var(--bg-main);
+        }
+
+        &:focus-visible {
+            outline: var(--focus-ring-width) solid var(--border-focus);
+            outline-offset: var(--focus-ring-offset);
+        }
+
+        &:disabled {
+            opacity: 0.6;
+            cursor: default;
+        }
+
+        &--active {
+            color: var(--text-primary);
+            border-color: var(--status-warning);
+        }
+    }
+
+    &__bar-count {
+        text-align: right;
+    }
+
+    &__track {
+        height: var(--unit-2);
+        border-radius: var(--radius-full);
+        overflow: hidden;
+        background-color: var(--border-light);
+    }
+
+    &__fill {
+        display: block;
+        height: 100%;
+        border-radius: inherit;
+        background-color: var(--status-warning);
+    }
+}

@@ -1,0 +1,109 @@
+@use 'media' as m;
+
+:host {
+    display: block;
+    width: 100%;
+
+    @include m.media-below('lg') {
+        padding: var(--unit-4);
+    }
+}
+
+.account-nav {
+    display: flex;
+    gap: var(--unit-2);
+    width: 100%;
+    flex-flow: row nowrap;
+
+    @include m.media-above('lg') {
+        flex-direction: column;
+        gap: var(--unit-2);
+    }
+
+    @include m.media-below('lg') {
+        width: 100%;
+        padding: var(--unit-2) var(--unit-4);
+        border: 1px solid var(--border-light);
+        border-radius: var(--radius-md);
+        transition:
+            box-shadow var(--transition-base),
+            border-color var(--transition-base);
+        box-shadow: var(--shadow-sm);
+
+        /* У админа 6 пунктов: на узком экране листаются внутри меню, а не всей страницей */
+        overflow-x: auto;
+        scrollbar-width: none;
+        background-color: var(--bg-card);
+    }
+
+    &__link {
+        display: flex;
+        flex-direction: column;
+        flex-grow: 1;
+        flex-basis: auto;
+        justify-content: center;
+        align-items: center;
+        gap: var(--unit-1);
+        padding: var(--unit-2) var(--unit-1);
+        border-radius: var(--radius-md);
+        color: var(--text-primary);
+        transition:
+            background-color var(--transition-fast),
+            color var(--transition-fast);
+        text-decoration: none;
+
+        @include m.media-above('lg') {
+            flex-direction: row;
+            flex-grow: 0;
+            flex-basis: auto;
+            justify-content: flex-start;
+            align-items: center;
+            gap: var(--unit-3);
+            padding: var(--unit-2) var(--unit-3);
+        }
+
+        /* Без смены насыщенности шрифта: она меняла ширину пункта, и меню «прыгало» */
+        &:hover,
+        &:focus-visible {
+            color: var(--brand-hover);
+            background-color: var(--border-light);
+
+            .account-nav__icon {
+                color: var(--brand-hover);
+            }
+        }
+
+        &.is-active {
+            color: var(--brand-primary);
+            background-color: var(--brand-light);
+            font-weight: var(--font-weight-medium);
+
+            .account-nav__icon {
+                color: var(--brand-primary);
+            }
+        }
+    }
+
+    &__icon {
+        display: flex;
+        flex-shrink: 0;
+        justify-content: center;
+        align-items: center;
+        width: var(--font-size-xl);
+        height: var(--font-size-xl);
+        color: var(--text-muted);
+        transition: color var(--transition-fast);
+    }
+
+    &__label {
+        font-size: var(--font-size-xs);
+        white-space: nowrap;
+
+        @include m.media-above('lg') {
+            min-width: 0;
+            font-size: var(--font-size-base);
+            overflow-wrap: anywhere;
+            white-space: normal;
+        }
+    }
+}

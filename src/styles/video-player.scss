@@ -1,0 +1,75 @@
+/* stylelint-disable declaration-property-unit-allowed-list */
+
+/*
+ * Тема video.js на токенах проекта. Отдельный ленивый бандл:
+ * angular.json → styles → { input: "src/styles/video-player.scss", bundleName: "video-player", inject: false }.
+ * Подключается из VIDEO_JS_LOADER при первом показе плеера — лендинг и каталог его не грузят.
+ *
+ */
+@use 'video.js/dist/video-js.css';
+
+.video-js {
+    font-family: inherit;
+    background-color: var(--bg-code);
+}
+
+/* Кнопка Play — круглая, в цвет бренда */
+.video-js.vjs-big-play-centered .vjs-big-play-button {
+    width: 2.4em;
+    height: 2.4em;
+    border: 0;
+    border-radius: var(--radius-full);
+    color: var(--brand-on-primary);
+    line-height: 2.4em;
+    transition: background-color var(--transition-fast);
+    margin-top: -1.2em;
+    margin-left: -1.2em;
+    background-color: var(--brand-primary);
+}
+
+.video-js:hover .vjs-big-play-button,
+.video-js .vjs-big-play-button:focus-visible {
+    background-color: var(--brand-hover, var(--brand-primary));
+}
+
+.video-js .vjs-control-bar {
+    background-color: rgb(2 6 23 / 80%);
+}
+
+.video-js .vjs-play-progress,
+.video-js .vjs-volume-level {
+    background-color: var(--brand-primary);
+}
+
+.video-js .vjs-load-progress div {
+    background-color: rgb(255 255 255 / 25%);
+}
+
+/* Меню скорости и качества */
+.video-js .vjs-menu li.vjs-selected,
+.video-js .vjs-menu li.vjs-selected:hover,
+.video-js .vjs-menu li.vjs-selected:focus {
+    color: var(--brand-on-primary);
+    background-color: var(--brand-primary);
+}
+
+/* Видимый фокус для клавиатуры: по умолчанию video.js гасит outline */
+.video-js .vjs-control:focus-visible,
+.video-js .vjs-big-play-button:focus-visible,
+.video-js .vjs-menu-item:focus-visible {
+    outline: var(--focus-ring-width) solid var(--border-focus);
+    outline-offset: calc(-1 * var(--focus-ring-width));
+}
+
+.vjs-playback-rate .vjs-playback-rate-value {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 1.1em;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .video-js .vjs-big-play-button {
+        transition: none;
+    }
+}

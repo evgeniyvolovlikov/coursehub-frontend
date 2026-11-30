@@ -1,0 +1,31 @@
+:host {
+    display: inline-flex;
+}
+
+.star-rating {
+    display: inline-flex;
+    gap: 2px;
+
+    --star-size: 1.125rem;
+
+    &--s {
+        --star-size: 0.875rem;
+    }
+
+    &--l {
+        --star-size: 1.5rem;
+    }
+
+    &__star {
+        width: var(--star-size);
+        height: var(--star-size);
+    }
+
+    &__empty {
+        fill: var(--border-light);
+    }
+
+    &__full {
+        fill: var(--status-warning);
+    }
+}

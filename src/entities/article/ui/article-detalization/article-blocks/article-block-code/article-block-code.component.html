@@ -1,0 +1,10 @@
+<div class="code-snippet">
+    <div class="code-snippet__header">
+        <span class="code-snippet__filename">
+            {{ data().filename || (data().language | lowercase) }}
+        </span>
+    </div>
+    <pre
+        class="code-snippet__body"
+    ><code [class]="'code-snippet__code language-' + data().language">{{ data().code }}</code></pre>
+</div>

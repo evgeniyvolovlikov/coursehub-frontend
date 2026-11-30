@@ -1,0 +1,266 @@
+@use 'media' as m;
+@use '../../landing' as l;
+
+:host {
+    display: block;
+}
+
+.hero {
+    /* Точечная сетка «как миллиметровка IDE» — фактура без градиентной заливки */
+    padding: var(--unit-10) 0 var(--unit-16);
+    background-image: radial-gradient(var(--border-light) 1px, transparent 1px);
+    background-size: 28px 28px;
+    background-position: -14px -14px;
+    scroll-margin-top: var(--unit-4);
+
+    @include m.media-above('md') {
+        padding: var(--unit-16) 0 calc(var(--unit-16) * 1.5);
+    }
+}
+
+.hero__container {
+    @include l.container;
+}
+
+.hero__grid {
+    display: grid;
+    align-items: center;
+    gap: var(--unit-12);
+    grid-template-columns: minmax(0, 1fr);
+
+    @include m.media-above('lg') {
+        gap: var(--unit-14);
+
+        /* Текстовой колонке — больше места: обе кнопки помещаются в одну строку */
+        grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    }
+}
+
+.hero__content {
+    animation: hero-fade-up var(--transition-slow) both;
+}
+
+.hero__kicker {
+    margin: 0;
+    color: var(--brand-primary);
+    font-family: var(--font-family-mono);
+    font-size: var(--font-size-sm);
+    letter-spacing: 0.02em;
+    font-variant-numeric: tabular-nums;
+}
+
+.hero__title {
+    margin: var(--unit-6) 0;
+    color: var(--text-primary);
+    font-size: clamp(2.5rem, 5.4vw, 4.5rem);
+    line-height: 1.04;
+    letter-spacing: -0.03em;
+    font-weight: var(--font-weight-bold);
+    text-wrap: balance;
+}
+
+.hero__accent {
+    color: var(--brand-primary);
+}
+
+.hero__subtitle {
+    max-width: 36rem;
+    margin: 0 0 var(--unit-8);
+    color: var(--text-secondary);
+    font-size: var(--font-size-lg);
+    line-height: var(--line-height-relaxed);
+    text-wrap: pretty;
+
+    @include m.media-above('md') {
+        font-size: var(--font-size-xl);
+    }
+}
+
+.hero__actions {
+    display: flex;
+    flex-direction: column;
+    gap: var(--unit-3);
+    max-width: 36rem;
+
+    > a {
+        /* nowrap: текст кнопки не ломается на две строки */
+        white-space: nowrap;
+    }
+
+    @include m.media-above('sm') {
+        flex-flow: row wrap;
+
+        /*
+         * Кнопки одной ширины: делят строку поровну (basis 0), а не помещаются —
+         * переносятся и обе растягиваются на всю строку. Только в строке: в колонке
+         * (телефон) basis 0 задавал бы ВЫСОТУ и сплющивал кнопки до высоты текста
+         */
+        > a {
+            flex: 1 1 0;
+        }
+    }
+}
+
+.hero__micro {
+    margin: var(--unit-4) 0 0;
+    color: var(--text-secondary);
+    font-size: var(--font-size-sm);
+}
+
+.hero__sample {
+    max-width: 100%;
+    height: auto;
+    min-height: var(--unit-10);
+    padding: var(--unit-2) var(--unit-4);
+    text-align: center;
+    margin-top: var(--unit-3);
+    overflow-wrap: anywhere;
+}
+
+.hero__author {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--unit-2) var(--unit-4);
+    margin-top: var(--unit-10);
+}
+
+/*
+ * Рейтинг курса рядом с автором: появляется после загрузки сводки и не сдвигает
+ * кнопки «Начать» — строка автора и так ниже них.
+ */
+.hero__rating {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--unit-2);
+    padding: var(--unit-1) var(--unit-3);
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-full);
+    background: var(--bg-card);
+    color: var(--text-secondary);
+    font-size: var(--font-size-sm);
+    transition: border-color var(--transition-fast);
+    text-decoration: none;
+
+    &:hover {
+        border-color: var(--status-warning);
+    }
+
+    &:focus-visible {
+        outline: var(--focus-ring-width) solid var(--border-focus);
+        outline-offset: var(--focus-ring-offset);
+    }
+}
+
+.hero__rating-value {
+    color: var(--text-primary);
+    font-weight: var(--font-weight-bold);
+    font-variant-numeric: tabular-nums;
+}
+
+.hero__author-role {
+    color: var(--text-secondary);
+    font-size: var(--font-size-sm);
+}
+
+/* ---------- Граф сигналов ---------- */
+
+.hero__graph {
+    width: 100%;
+    max-width: 26rem;
+    margin: 0 auto;
+
+    @include m.media-above('lg') {
+        max-width: none;
+    }
+}
+
+/* ---------- Цифры курса ---------- */
+
+.hero__stats {
+    display: grid;
+    margin: var(--unit-16) 0 0;
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-xl);
+    background: var(--bg-card);
+    overflow: hidden;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    @include m.media-above('md') {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+}
+
+.hero__stat {
+    /*
+     * dt идёт первым для смысла «подпись → значение», визуально число сверху (order).
+     * Содержимое прижато к верху: числа всех ячеек на одной линии, подписи под ними
+     * тоже начинаются с одной линии — даже если одна подпись в две строки
+     */
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    gap: var(--unit-1);
+    padding: var(--unit-5) var(--unit-6);
+    border-top: 1px solid var(--border-light);
+    border-left: 1px solid var(--border-light);
+
+    &:nth-child(-n + 2) {
+        border-top: 0;
+    }
+
+    &:nth-child(odd) {
+        border-left: 0;
+    }
+
+    @include m.media-above('md') {
+        border-top: 0;
+
+        &:nth-child(odd) {
+            border-left: 1px solid var(--border-light);
+        }
+
+        &:first-child {
+            border-left: 0;
+        }
+    }
+}
+
+.hero__stat-value {
+    margin: 0;
+    color: var(--text-primary);
+    font-family: var(--font-family-mono);
+    font-size: var(--font-size-xxl);
+    line-height: var(--line-height-tight);
+    letter-spacing: -0.02em;
+    order: -1;
+    font-weight: var(--font-weight-medium);
+
+    @include m.media-above('md') {
+        font-size: calc(var(--font-size-xxxl) * 1.125);
+    }
+}
+
+.hero__stat-label {
+    color: var(--text-secondary);
+    font-size: var(--font-size-sm);
+}
+
+@keyframes hero-fade-up {
+    from {
+        opacity: 0;
+        transform: translateY(24px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .hero__content {
+        animation: none;
+    }
+}

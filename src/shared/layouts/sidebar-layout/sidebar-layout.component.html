@@ -1,0 +1,10 @@
+<div class="sidebar-layout">
+    <aside class="sidebar-layout__sidebar">
+        <ng-content select="[sidebar]" />
+    </aside>
+
+    <!-- div, а не section: у области контента нет своего заголовка — landmark-ом она не является -->
+    <div class="sidebar-layout__content">
+        <ng-content />
+    </div>
+</div>

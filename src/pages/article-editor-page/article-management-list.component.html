@@ -1,0 +1,101 @@
+<app-card>
+    <section
+        class="article-management"
+        aria-labelledby="article-management-title"
+    >
+        <header class="article-management__header">
+            <h2
+                id="article-management-title"
+                class="article-management__title"
+            >
+                {{ "articleManagement.title" | transloco }}
+            </h2>
+            <p class="article-management__hint">{{ "articleManagement.hint" | transloco }}</p>
+        </header>
+
+        @if (loading()) {
+            <p role="status">{{ "marketplace.loading" | transloco }}</p>
+        } @else if (failed()) {
+            <p role="alert">{{ "articleManagement.error" | transloco }}</p>
+            <div class="article-management__actions">
+                <button
+                    app-button
+                    type="button"
+                    variant="outline"
+                    (click)="load()"
+                >
+                    {{ "common.actions.retry" | transloco }}
+                </button>
+            </div>
+        } @else {
+            <ul class="article-management__list">
+                @for (article of items(); track article.id) {
+                    <li class="article-management__entry">
+                        <app-card>
+                            <div class="article-management__item">
+                                <div class="article-management__details">
+                                    <h3 class="article-management__name">
+                                        {{ article.code ? article.code + " · " : "" }}{{ article.title }}
+                                    </h3>
+                                    <p class="article-management__status">
+                                        {{ "articleForm.status." + article.status | transloco }}
+                                    </p>
+                                </div>
+                                <div class="article-management__actions">
+                                    <a
+                                        app-button
+                                        variant="outline"
+                                        [routerLink]="routes.ARTICLE_EDIT(article.id)"
+                                    >
+                                        {{ "routes.editArticle" | transloco }}
+                                    </a>
+                                    <a
+                                        app-button
+                                        variant="outline"
+                                        [routerLink]="routes.ARTICLE_DETAILS(article.id)"
+                                    >
+                                        {{ "articleManagement.preview" | transloco }}
+                                    </a>
+                                    <button
+                                        app-button
+                                        type="button"
+                                        variant="outline"
+                                        color="error"
+                                        [disabled]="deleting()"
+                                        (click)="remove(article)"
+                                    >
+                                        {{ "common.actions.delete" | transloco }}
+                                    </button>
+                                </div>
+                            </div>
+                        </app-card>
+                    </li>
+                } @empty {
+                    <li class="article-management__hint">{{ "articleManagement.empty" | transloco }}</li>
+                }
+            </ul>
+            @if (total() > pageSize) {
+                <div class="article-management__pagination">
+                    <button
+                        app-button
+                        type="button"
+                        variant="outline"
+                        [disabled]="offset() === 0"
+                        (click)="load(offset() - pageSize)"
+                    >
+                        {{ "articleManagement.previous" | transloco }}
+                    </button>
+                    <button
+                        app-button
+                        type="button"
+                        variant="outline"
+                        [disabled]="offset() + pageSize >= total()"
+                        (click)="load(offset() + pageSize)"
+                    >
+                        {{ "articleManagement.next" | transloco }}
+                    </button>
+                </div>
+            }
+        }
+    </section>
+</app-card>

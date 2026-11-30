@@ -1,0 +1,29 @@
+<!--
+    *transloco — одна подписка на весь шаблон (дешевле десятка пайпов),
+    prefix: 'lesson' — короткие ключи t('duration') вместо t('lesson.duration').
+    Пользовательский контент (title, description) приходит с бекенда и не переводится.
+-->
+<header
+    class="lesson-header"
+    *transloco="let t; prefix: 'lesson'"
+>
+    <div class="lesson-header__top">
+        <h1 class="lesson-header__title">
+            <span class="lesson-header__number">{{ lesson().sequenceOrder }}.</span>
+            {{ lesson().title }}
+        </h1>
+        <p class="lesson-header__duration">
+            <app-icon
+                name="clock"
+                aria-hidden="true"
+            />
+            {{ t("duration", { count: minutes() }) }}
+        </p>
+    </div>
+
+    @if (lesson().description) {
+        <p class="lesson-header__description">
+            {{ lesson().description }}
+        </p>
+    }
+</header>
